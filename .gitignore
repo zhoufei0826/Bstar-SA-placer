@@ -1,0 +1,23 @@
+# Local working notes, intermediate artifacts and reports are not part of the
+# published code repository.
+/zcode_note/
+/current_state.md
+/work/
+*.wlf
+*.pptx
+*.docx
+*.pdf
+
+# Unrelated course files that happen to live in the same directory.
+/arbiter_*.v
+/arbiter_*.v.bak
+/tb_arbiter.v
+
+# Build products and per-run scratch files.
+/project/bin/*.exe
+/project/results/raw/parts/
+/project/results/raw/screen_parts/
+/project/results/raw/tuning_parts/
+/project/results/raw/variant_parts/
+/project/results/raw/portfolio_parts/
+/project/results/raw/anytime_traces/
