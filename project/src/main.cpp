@@ -63,6 +63,25 @@ void parseProbs(const std::string& s, double out[4]) {
     for (int i = 0; i < 4; ++i) out[i] = v[i];
 }
 
+int parsePostComponents(const std::string& s) {
+    if (s == "full") return 7;
+    if (s == "none") return 0;
+    if (s == "swap-only") return 1;
+    if (s == "insert-only") return 2;
+    if (s == "rotate-only") return 4;
+    int mask = 0;
+    std::string tmp = s;
+    for (char& c : tmp) if (c == ',') c = ' ';
+    std::istringstream is(tmp);
+    std::string tok;
+    while (is >> tok) {
+        if (tok == "swap") mask |= 1;
+        else if (tok == "insert") mask |= 2;
+        else if (tok == "rotate") mask |= 4;
+    }
+    return mask;
+}
+
 Algo parseAlgo(const std::string& s) {
     if (s == "baseline" || s == "0") return Algo::Baseline;
     if (s == "static" || s == "static_tuned" || s == "1") return Algo::StaticTuned;
@@ -113,6 +132,7 @@ int main(int argc, char** argv) {
                 else if (k == "post_frac") cfg.postFrac = std::atof(v.c_str());
                 else if (k == "post_patience") cfg.postPatience = std::atoi(v.c_str());
                 else if (k == "post_mode") cfg.postMode = std::atoi(v.c_str());
+                else if (k == "post_components") cfg.postComponents = parsePostComponents(v);
                 else if (k == "post_swap_frac") cfg.postSwapFrac = std::atof(v.c_str());
                 else if (k == "composite_mode") cfg.compositeMode = std::atoi(v.c_str());
                 else if (k == "adapt_start") cfg.adaptStart = std::atof(v.c_str());
@@ -165,6 +185,7 @@ int main(int argc, char** argv) {
             else if (a == "--post-frac") cfg.postFrac = std::atof(need("--post-frac").c_str());
             else if (a == "--post-patience") cfg.postPatience = std::atoi(need("--post-patience").c_str());
             else if (a == "--post-mode") cfg.postMode = std::atoi(need("--post-mode").c_str());
+            else if (a == "--post-components") cfg.postComponents = parsePostComponents(need("--post-components"));
             else if (a == "--post-swap-frac") cfg.postSwapFrac = std::atof(need("--post-swap-frac").c_str());
             else if (a == "--composite") cfg.compositeMode = std::atoi(need("--composite").c_str());
             else if (a == "--adapt-start") cfg.adaptStart = std::atof(need("--adapt-start").c_str());

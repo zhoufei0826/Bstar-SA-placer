@@ -223,6 +223,7 @@ struct SAConfig {
     double postFrac = 0.0;  // or: postEvals = postFrac * budget (if postEvals == 0)
     int postPatience = 0; // stop after this many non-improving evals (0 => postEvals)
     int postMode = 0;     // 0 = random greedy, 1 = systematic best-insertion pass
+    int postComponents = 7;  // bitmask: 1 = swap, 2 = insert, 4 = rotate (7 = full)
     double postSwapFrac = 0.0;  // fraction of the post budget spent on pair swaps first
 };
 

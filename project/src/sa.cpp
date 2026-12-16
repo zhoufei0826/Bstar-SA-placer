@@ -406,6 +406,9 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
     if (postBudget > 0) {
         tree.restore(bestL, bestR, bestP, bestM, bestRot, bestRoot);
         tree.decode(inst, pl);
+        const bool doSwap = (cfg.postComponents & 1) != 0;
+        const bool doInsert = (cfg.postComponents & 2) != 0;
+        const bool doRotate = (cfg.postComponents & 4) != 0;
 
         auto applyImprovement = [&](const Metrics& pm, const Placement& pp) {
             bestCost = pm.cost;
@@ -419,7 +422,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
         // complementary to insertion, because a swap moves two modules at once
         // and can fix HPWL-dominated defects that single-module insertion
         // cannot reach without passing through a worse layout.
-        if (cfg.postSwapFrac > 0.0) {
+        if (doSwap && cfg.postSwapFrac > 0.0) {
             const long long swapBudget =
                 static_cast<long long>(cfg.postSwapFrac * postBudget);
             bool improved = true;
@@ -442,7 +445,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
             }
         }
 
-        if (cfg.postMode == 1) {
+        if (cfg.postMode == 1 && doInsert) {
             // Systematic best-insertion: for each node (in random order) test
             // both orientations and every (node, side) insertion slot, keep the
             // best strictly improving move, and repeat until no node improves.
@@ -459,7 +462,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                     const bool nonSquare = std::fabs(inst.mods[m].w - inst.mods[m].h) > 1e-9;
 
                     // (a) rotation in place
-                    if (nonSquare) {
+                    if (doRotate && nonSquare) {
                         tree.rot[m] = tree.rot[m] ? 0 : 1;
                         tree.decode(inst, candPl);
                         const Metrics pm = computeMetrics(inst, candPl, cw);
@@ -477,7 +480,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                     double bestLocal = bestCost;
                     int bestU = -1, bestSide = 0;
                     bool bestRotate = false;
-                    const int rotTries = nonSquare ? 2 : 1;
+                    const int rotTries = (doRotate && nonSquare) ? 2 : 1;
                     for (int rt = 0; rt < rotTries && postUsed < postBudget; ++rt) {
                         if (rt == 1) tree.rot[m] = tree.rot[m] ? 0 : 1;
                         for (int u = 0; u < inst.n && postUsed < postBudget; ++u) {
@@ -513,7 +516,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                     }
                 }
             }
-        } else {
+        } else if (doInsert) {
             const long long patience = cfg.postPatience > 0 ? cfg.postPatience : postBudget;
             long long noImp = 0;
             while (postUsed < postBudget && noImp < patience) {
@@ -532,6 +535,26 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                 } else {
                     tree.undoMove(pmv);
                     ++noImp;
+                }
+            }
+        }
+
+        if (doRotate && !doInsert) {
+            bool anyPass = true;
+            while (postUsed < postBudget && anyPass) {
+                anyPass = false;
+                for (int m = 0; m < inst.n && postUsed < postBudget; ++m) {
+                    if (std::fabs(inst.mods[m].w - inst.mods[m].h) <= 1e-9) continue;
+                    tree.rot[m] = tree.rot[m] ? 0 : 1;
+                    tree.decode(inst, candPl);
+                    const Metrics pm = computeMetrics(inst, candPl, cw);
+                    ++postUsed;
+                    tree.rot[m] = tree.rot[m] ? 0 : 1;
+                    if (pm.cost < bestCost - 1e-12) {
+                        tree.rot[m] = tree.rot[m] ? 0 : 1;
+                        applyImprovement(pm, candPl);
+                        anyPass = true;
+                    }
                 }
             }
         }
