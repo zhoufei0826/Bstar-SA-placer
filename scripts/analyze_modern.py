@@ -183,7 +183,7 @@ def main() -> int:
         q = studentized_range.ppf(0.95, k, np.inf) / np.sqrt(2)
         cd = float(q * np.sqrt(k * (k + 1) / (6.0 * n)))
         fr = pd.DataFrame({"method": methods, "mean_rank": mean_ranks,
-                           "mean_cost": mat.mean(axis=1)}).sort_values("mean_rank")
+                           "mean_cost": mat.mean(axis=1)}).sort_values("mean_rank").reset_index(drop=True)
         fr.to_csv(os.path.join(OUT, "modern_friedman.csv"), index=False)
         info = {"chi2": float(stat), "p": float(p), "cd": cd, "k": k, "n": n}
 

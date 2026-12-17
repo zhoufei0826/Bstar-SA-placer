@@ -1,0 +1,11 @@
+method,mean_rank,mean_cost
+hybrid_swap,1.25,0.5956420124999999
+static_swap,2.0,0.59747835
+static_post,3.5,0.6006519
+static_ref,4.75,0.6018465499999999
+adaptive_best2,4.75,0.6017619000000001
+adaptive_official,5.5,0.60373305
+baseline,7.25,0.6050214375
+eps0,7.25,0.6070723625
+parquet,9.25,0.61302145
+sp,9.5,0.6179818

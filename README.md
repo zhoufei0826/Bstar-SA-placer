@@ -283,6 +283,49 @@ The systematic pass reaches the same cost as random greedy with about 56k vs 98k
 Friedman p = 0.25. The prior and band account for most of the improvement over `best2`, but the
 hybrid policy remains slightly behind using the tuned static probabilities directly.
 
+### 3.6 Modern-design benchmark group (Ariane, BlackParrot, MemPool, NVDLA; 20 seeds)
+
+The modern group is converted from the open-source NanGate45 MacroPlacement netlists
+(`data/modern/`); each instance has 128–324 hard macros and 578–15116 nets. Ten methods are
+compared with the same budget and `--check`:
+
+| Method | ariane | blackparrot | mempool | nvdla | overall | ws (%) | time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hybrid_swap` | 0.6015 | 0.5934 | 0.5985 | 0.5892 | **0.5956** | 4.87 | 81.8 |
+| `static_swap` | 0.6074 | 0.5927 | 0.5997 | 0.5902 | 0.5975 | 5.07 | 85.7 |
+| `static_post` | 0.6084 | 0.5968 | 0.6062 | 0.5912 | 0.6007 | 5.21 | 71.9 |
+| `adaptive_best2` | 0.6082 | 0.5996 | 0.6070 | 0.5922 | 0.6018 | 5.17 | 62.6 |
+| `static_ref` | 0.6092 | 0.5987 | 0.6078 | 0.5917 | 0.6018 | 5.22 | 63.3 |
+| `adaptive_official` | 0.6061 | 0.6053 | 0.6084 | 0.5951 | 0.6037 | 5.34 | 54.4 |
+| `baseline` | 0.6104 | 0.6060 | 0.6115 | 0.5922 | 0.6050 | 5.30 | 63.8 |
+| `eps0` | 0.6093 | 0.6051 | 0.6103 | 0.6036 | 0.6071 | 5.64 | 64.3 |
+| `parquet` | 0.6228 | 0.6110 | 0.6221 | 0.5961 | 0.6130 | 6.87 | 67.5 |
+| `sp` | 0.6279 | 0.6082 | 0.6164 | 0.6195 | 0.6180 | 7.06 | 76.8 |
+
+Paired tests (Wilcoxon + Holm, 80 pairs per comparison):
+
+- `hybrid_swap` vs `static_ref`: −0.00620, 60/20 wins, p = 2.9e-7, 3/4 instances significant;
+- `static_swap` vs `static_ref`: −0.00437, 80/0 wins, p = 7.8e-15, 4/4 significant;
+- `hybrid_swap` vs `static_swap`: −0.00184, 43/37 wins, p = 0.136, 0/4 significant;
+- `static_post` vs `static_ref`: −0.00119, 80/0 wins, p = 7.8e-15, 4/4 significant;
+- `adaptive_best2` vs `static_ref`: −0.00008, p = 0.98 (tie);
+- `adaptive_official` vs `static_ref`: +0.00189, p = 0.057;
+- `baseline` vs `static_ref`: +0.00317, p = 0.013;
+- `eps0` vs `static_ref`: +0.00523, p = 2.4e-4;
+- `parquet` vs `static_ref`: +0.01117, p = 1.4e-11;
+- `sp` vs `static_ref`: +0.01614, p = 3.0e-14.
+
+Friedman / Nemenyi (10 methods, N = 4): chi2 = 31.26, p = 2.7e-4, CD = 6.77.
+Mean ranks: `hybrid_swap` 1.25, `static_swap` 2.00, `static_post` 3.50, `static_ref` 4.75,
+`adaptive_best2` 4.75, `adaptive_official` 5.50, `baseline` 7.25, `eps0` 7.25,
+`parquet` 9.25, `sp` 9.50.
+
+On the modern designs `hybrid_swap` is the best overall configuration (it is also the only
+method below 0.596); `static_swap` is second. The two are statistically tied on the paired
+test, while both significantly beat `static_ref`, `baseline`, `eps0`, `parquet`, and `sp`.
+The modern group favors `hybrid_swap` slightly, whereas the 11-instance MCNC+GSRC table has
+`static_swap` ahead by 0.0007 (also not significant).
+
 ---
 
 ## 4. Repository layout

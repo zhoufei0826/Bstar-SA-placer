@@ -264,6 +264,46 @@ swap-frac 从 0 到 0.75，cost 从 0.7711 降到 0.7694（约 0.5 后饱和）�
 Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hybrid 仍略逊于直接使用
 调优静态概率。
 
+### 3.6 现代设计基准组（Ariane、BlackParrot、MemPool、NVDLA；20 种子）
+
+现代设计组由开源 NanGate45 MacroPlacement 网表转换而来（`data/modern/`）；每个实例含
+128–324 个硬宏和 578–15116 条网络。10 个方法在相同预算与 `--check` 下对比：
+
+| 方法 | ariane | blackparrot | mempool | nvdla | 总体 | 空白率 (%) | 时间 (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hybrid_swap` | 0.6015 | 0.5934 | 0.5985 | 0.5892 | **0.5956** | 4.87 | 81.8 |
+| `static_swap` | 0.6074 | 0.5927 | 0.5997 | 0.5902 | 0.5975 | 5.07 | 85.7 |
+| `static_post` | 0.6084 | 0.5968 | 0.6062 | 0.5912 | 0.6007 | 5.21 | 71.9 |
+| `adaptive_best2` | 0.6082 | 0.5996 | 0.6070 | 0.5922 | 0.6018 | 5.17 | 62.6 |
+| `static_ref` | 0.6092 | 0.5987 | 0.6078 | 0.5917 | 0.6018 | 5.22 | 63.3 |
+| `adaptive_official` | 0.6061 | 0.6053 | 0.6084 | 0.5951 | 0.6037 | 5.34 | 54.4 |
+| `baseline` | 0.6104 | 0.6060 | 0.6115 | 0.5922 | 0.6050 | 5.30 | 63.8 |
+| `eps0` | 0.6093 | 0.6051 | 0.6103 | 0.6036 | 0.6071 | 5.64 | 64.3 |
+| `parquet` | 0.6228 | 0.6110 | 0.6221 | 0.5961 | 0.6130 | 6.87 | 67.5 |
+| `sp` | 0.6279 | 0.6082 | 0.6164 | 0.6195 | 0.6180 | 7.06 | 76.8 |
+
+配对检验（Wilcoxon + Holm，每次比较 80 对）：
+
+- `hybrid_swap` vs `static_ref`：−0.00620，胜 60/20，p = 2.9e-7，3/4 实例显著；
+- `static_swap` vs `static_ref`：−0.00437，胜 80/0，p = 7.8e-15，4/4 显著；
+- `hybrid_swap` vs `static_swap`：−0.00184，胜 43/37，p = 0.136，0/4 显著；
+- `static_post` vs `static_ref`：−0.00119，胜 80/0，p = 7.8e-15，4/4 显著；
+- `adaptive_best2` vs `static_ref`：−0.00008，p = 0.98（打平）；
+- `adaptive_official` vs `static_ref`：+0.00189，p = 0.057；
+- `baseline` vs `static_ref`：+0.00317，p = 0.013；
+- `eps0` vs `static_ref`：+0.00523，p = 2.4e-4；
+- `parquet` vs `static_ref`：+0.01117，p = 1.4e-11；
+- `sp` vs `static_ref`：+0.01614，p = 3.0e-14。
+
+Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.77。
+平均秩：`hybrid_swap` 1.25、`static_swap` 2.00、`static_post` 3.50、`static_ref` 4.75、
+`adaptive_best2` 4.75、`adaptive_official` 5.50、`baseline` 7.25、`eps0` 7.25、
+`parquet` 9.25、`sp` 9.50。
+
+在现代设计组上 `hybrid_swap` 是总体最优配置（也是唯一低于 0.596 的方法），`static_swap` 第二；
+二者在配对检验中打平，但都显著优于 `static_ref`、`baseline`、`eps0`、`parquet` 与 `sp`。
+现代组略微偏向 `hybrid_swap`，而 11 实例 MCNC+GSRC 主表中 `static_swap` 领先 0.0007（同样不显著）。
+
 ---
 
 ## 4. 目录结构
