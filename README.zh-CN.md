@@ -1,0 +1,427 @@
+# B*-Tree 宏模块布局：静态调优 SA、自适应算子选择与系统化退火后压缩
+
+[English](README.md) | **简体中文**
+
+基于 B*-Tree 与模拟退火（SA）的 VLSI 宏模块布局 C++17 实现与实验研究。仓库包含求解器、
+两个外部风格基线、基准数据，以及用于比较算子选择规则、退火后压缩策略、固定轮廓与多目标设置的
+完整实验/分析流水线。
+
+---
+
+## 1. 概述
+
+**问题定义。** 给定一组可旋转的硬矩形宏模块、网表以及（可选的）固定端子坐标，构造一个合法的
+布局，使归一化加权代价最小：
+
+```
+cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
+```
+
+其中 `A` 为包围盒面积，`HPWL` 为以模块几何中心计算的半周长线长，`A0` 为模块面积之和，
+`HPWL0` 为种子 0 规范初始布局的 HPWL。固定轮廓模式下代价为
+`HPWL / HPWL0 + 10 * (overflow_x + overflow_y)`，轮廓为边长
+`sqrt((1 + util) * A0)` 的正方形。
+
+**仓库范围。**
+
+- B*-Tree 表示与 O(n) 轮廓（skyline）解码器，以及精确的算子 apply/undo；
+- 四组规范 SA：`baseline`、`static`（调优后的固定算子概率）、`adaptive`（带探索下限的滑动窗口
+  算子选择）、`eps0`（强制 `eps = 0` 的消融）；
+- 退火后压缩：系统化两两交换、最佳插入、朝向遍历，通过组件位掩码选择；
+- 自适应扩展：`best2` 收益、先验引导的后期自适应与概率带宽、复合扰动、停滞重启；
+- 两个额外基线：Parquet 风格 fast-SA 与 Sequence-Pair SA；
+- 基准：MCNC 5 个（`apte`、`xerox`、`hp`、`ami33`、`ami49`）+ GSRC 6 个
+  （`n10`、`n30`、`n50`、`n100`、`n200`、`n300`）= **11 个实例**；
+- 评估：30 种子主表、固定轮廓 util 0.10–0.8、`alpha` 扫描与 Pareto 前沿、组件消融、
+  压缩预算敏感性、anytime 收敛轨迹，以及配对 Wilcoxon/Holm + Friedman/Nemenyi 统计检验。
+
+**主要实证结果（11 实例，30 种子）。**
+
+| 配置 | 平均 cost | 相对 `static_ref` |
+|---|---:|---:|
+| `static_swap`（静态 SA + 完整压缩） | **0.7693** | −0.00439（11/11 Holm 显著） |
+| `hybrid_swap`（先验+带宽自适应 + 完整压缩） | 0.7700 | −0.00370 |
+| `adaptive_swap`（best2 自适应 + 完整压缩） | 0.7706 | −0.00311 |
+| `static_post`（静态 SA + 插入压缩） | 0.7715 | −0.00220 |
+| `static_ref`（静态 SA，无压缩） | 0.7737 | 0 |
+| `baseline`（三算子均匀 1/3） | 0.7752 | +0.00148 |
+| `sp`（Sequence-Pair SA 基线） | 0.7762 | +0.00251 |
+| `adaptive_official`（滑动窗口自适应） | 0.7779 | +0.00424 |
+| `parquet`（Parquet 风格 fast-SA 基线） | 0.7827 | +0.00897 |
+| `eps0`（无探索下限的自适应） | 0.7827 | +0.00902 |
+
+`static_swap` 与 `hybrid_swap` 统计打平（配对差 +0.00069，Wilcoxon p = 0.413）；
+`static_swap` 是总体最优配置。系统化退火后压缩是主要的质量杠杆，而自适应算子选择在先验良好
+且带概率带宽时可以达到静态水平。
+
+---
+
+## 2. 算法
+
+### 2.1 表示与解码
+
+B*-Tree 为每个模块保存一个节点（`moduleOf[node]`）和每个模块的朝向位。轮廓（skyline）解码器
+按深度优先顺序放置节点：
+
+- 根节点位于 `x = 0, y = 0`；
+- 左孩子位于 `x_parent + w_parent`，右孩子位于 `x_parent`；
+- `y` 取模块水平跨度内的最大轮廓高度；
+- 更新 skyline 时在 `hi` 处保留断点，避免右邻居继承模块高度。
+
+给定树时解码与节点数线性相关，且始终产生包围盒内无重叠的布局。算子 apply/undo 为 O(1) 的树
+指针操作，每次评价重新解码。
+
+### 2.2 代价函数与归一化
+
+`computeMetrics()` 计算包围盒面积、空白率（`1 - A0/A`）、HPWL 与归一化代价。HPWL 使用模块
+几何中心；端子按当前包围盒线性缩放（`term_mode = scale`）或保持固定（`fixed`）。`A0` 与
+`HPWL0` 每个实例只计算一次（来自种子 0 规范初始布局），所有算法共享。
+
+### 2.3 模拟退火调度与预算
+
+- 评价预算：`E = 100000 + 2000 * n`（所有算法相同）。
+- 温度：100 级几何降温，`T_end = 1e-4 * T0`，`lambda = (1e-4)^(1/99)`。
+- 初始温度：300 次探测移动，`T0 = 平均正向变差 / ln(1/0.90)`。
+- 算子选择：`baseline` 均匀随机，`static` 固定概率，`adaptive` / `eps0` 自适应；
+  接受准则为标准 Metropolis。
+- 每次评价都会更新最优解，并与树根一起快照保存。
+
+### 2.4 基础算子
+
+| 编号 | 算子 | 说明 |
+|---:|---|---|
+| 0 | rotate | 翻转一个模块的朝向 |
+| 1 | swap | 交换两个树节点所对应的模块 |
+| 2 | delete-insert | 删除至多有一个孩子的节点、提升其孩子，再把该节点重新插入随机 `(node, side)` 位置 |
+| 3 | composite | 删插后追加旋转（通过 `--n-ops 4` 或 `--composite 1/2/3` 启用） |
+
+`--composite 1` 旋转被移动模块；`--composite 2` 旋转随机模块；`--composite 3` 为交换 + 旋转。
+`--n-ops 4` 把复合算子作为第 4 个臂。
+
+### 2.5 四组规范 SA
+
+| `--algo` | 算子选择 |
+|---|---|
+| `baseline` | 三个基础算子均匀随机 |
+| `static` | 固定概率 `0.20 / 0.60 / 0.20`（rotate / swap / delete-insert），在 `apte`、`xerox`、`hp`、`n100` 上调优 |
+| `adaptive` | 每个算子维护滑动窗口收益；每 `K = 100` 次评价更新概率，探索下限 `eps = 0.05` |
+| `eps0` | 同 `adaptive`，但强制 `eps = 0`（探索下限消融） |
+
+自适应细节：滑动窗口按**评价次数**计（`config/default.conf` 中 `W = 5000`），而不是按算子
+调用次数。默认收益为被接受移动的相对改进；`--reward best|best2|Tabs|Trel` 可选其他定义
+（全局最优改进、平方最优改进、温度加权变体）。概率映射为
+`p_i = eps + (1 - 3*eps) * w_i / sum(w)`，当所有收益为 0 时回退均匀。
+
+### 2.6 混合自适应选择
+
+`--prior a,b,c --adapt-start F --band B` 实现先验引导的自适应策略：
+
+- 从调优静态先验 `(0.20, 0.60, 0.20)` 起步；
+- 前 `F` 比例预算保持先验（`--adapt-start 0.4`）；
+- 之后正常更新概率，但在归一化前把每个概率限制在
+  `[prior_i - B, prior_i + B]`（`--band 0.10`）。
+
+这样在运行前期保留调优静态配比的低方差，同时允许后期有限自适应。
+
+### 2.7 退火后压缩
+
+SA 循环结束后恢复最优树，进入确定性爬山阶段，使用额外预算
+（`--post-frac 0.4`，即 `0.4E` 次评价）。只接受严格改进的移动，因此最终代价不会劣于 SA 最优。
+组件由 `--post-components` 选择：
+
+- `1` — **swap**：系统化枚举所有模块对 `a < b` 交换其在树中的位置，重复多轮直到无改进或
+  交换预算耗尽；
+- `2` — **insert**：按随机顺序对每个节点尝试原地旋转，以及两种朝向下所有 `(node, side)`
+  插入位置，保留最优改进移动；
+- `4` — **rotate**：朝向遍历（与 insert 同时启用时并入插入遍历；单独启用时作为独立遍历）；
+- `full` = `7`（默认）、`none` = `0`、`swap-only` = `1`、`insert-only` = `2`、
+  `rotate-only` = `4`，或逗号列表（如 `insert,rotate`）。
+
+`--post-swap-frac` 控制压缩预算中先分配给交换阶段的比例；`--post-mode 0` 使用随机贪心移动
+而非系统化遍历。
+
+### 2.8 其他变体
+
+| 选项 | 变体 | 发现 |
+|---|---|---|
+| `--composite 1/2/3` | 删插 + 旋转，或交换 + 旋转 | 无增益：额外旋转稀释了调优的 swap 比例，且与压缩阶段的朝向搜索重叠 |
+| `--restart-frac F --reheat-frac R --kick N [--restart-mode hard]` | 停滞软/硬重启：恢复最优、施加扰动、回温并重算剩余降温 | 中性：反复丢弃当前探索状态抵消了多样性收益 |
+| `--trace-frac F` + `scripts/analyze_anytime.py` | anytime 收敛指标（AUC、胜率、time-to-target） | 自适应与静态曲线统计上不可区分（AUC +0.05%）；自适应约在 87% 预算时达到静态最终代价 |
+
+### 2.9 外部风格基线
+
+| `--algo` | 实现 |
+|---|---|
+| `parquet` | B*-Tree 上的 Parquet 风格 fast-SA：12 个温度阶段，目标 worsening-move 接受率 `0.90 -> 0.001`；每阶段用 300 次探测移动做对数空间二分校准 `T`；移动概率 `0.25 / 0.50 / 0.25` |
+| `sp` | Sequence-Pair SA：`(Gamma+, Gamma-)` 表示 + 最长路解码（O(n^2)）；移动为旋转、`Gamma+` 内交换、`Gamma-` 内交换、双序列交换；100 级几何降温；移动概率 `0.20 / 0.30 / 0.30 / 0.20` |
+
+两个基线使用与 B*-Tree 求解器相同的实例加载、代价函数、评价预算、`T0` 标定与 `--check`
+合法性检查。
+
+---
+
+## 3. 结果
+
+所有 P0 新实验使用同一二进制（MSYS2 UCRT64 g++ 16.2.0）与 `config/default.conf`，
+每次运行均带 `--check`。逐运行原始 CSV 在 `results/p0/` 与 `results/ablation/raw/`；
+汇总见 `results/p0/summary/P0_REPORT.md`。
+
+### 3.1 30 种子主表（11 实例，16 方法）
+
+| 方法 | 平均 cost | 空白率 | Δ vs `static_ref` | Δ vs `static_swap` |
+|---|---:|---:|---:|---:|
+| `static_swap` | **0.7693** | 7.04% | −0.00439 | 0 |
+| `hybrid_swap` | 0.7700 | 7.23% | −0.00370 | +0.00069 |
+| `adaptive_swap` | 0.7706 | 7.41% | −0.00311 | +0.00128 |
+| `static_post` | 0.7715 | 7.16% | −0.00220 | +0.00220 |
+| `hybrid_post` | 0.7720 | 7.34% | −0.00170 | +0.00269 |
+| `adaptive_post` | 0.7731 | 7.55% | −0.00058 | +0.00381 |
+| `adaptive_restart` | 0.7736 | 7.53% | −0.00008 | +0.00432 |
+| `static_ref` | 0.7737 | 7.27% | 0 | +0.00439 |
+| `hybrid` | 0.7745 | 7.42% | +0.00083 | +0.00522 |
+| `baseline` | 0.7752 | 7.30% | +0.00148 | +0.00587 |
+| `adaptive_best2` | 0.7757 | 7.66% | +0.00198 | +0.00637 |
+| `sp`（Sequence-Pair SA） | 0.7762 | 7.28% | +0.00251 | +0.00690 |
+| `adaptive_composite` | 0.7773 | 7.67% | +0.00359 | +0.00798 |
+| `adaptive_official` | 0.7779 | 7.50% | +0.00424 | +0.00863 |
+| `parquet`（Parquet 风格 fast-SA） | 0.7827 | 8.43% | +0.00897 | +0.01336 |
+| `eps0` | 0.7827 | 7.95% | +0.00902 | +0.01341 |
+
+关键配对检验（Wilcoxon + Holm，每次比较 330 对）：
+
+- `static_swap` vs `static_ref`：−0.00439，胜 215/0，p = 5.0e-37，11/11 实例显著；
+- `hybrid_swap` vs `static_ref`：−0.00370，胜 197/129，p = 2.8e-5，2/11 显著；
+- `hybrid_swap` vs `static_swap`：+0.00069，胜 155/163，p = 0.413，0/11 显著（打平）；
+- `adaptive_official` vs `static_ref`：+0.00424，p = 2.4e-7，3/11 显著；
+- `eps0` vs `static_ref`：+0.00902，p = 5.3e-16，6/11 显著；
+- `sp` vs `static_ref`：+0.00251，p = 0.221；
+- `parquet` vs `static_ref`：+0.00897，p = 2.9e-14，4/11 显著。
+
+Friedman / Nemenyi（16 方法，N = 11）：chi2 = 69.19，p = 6.2e-9，CD = 6.96。
+平均秩：`static_swap` 3.68、`hybrid_swap` 4.55、`static_post` 5.05、
+`adaptive_swap` 5.55、`hybrid_post` 5.64、…、`adaptive_official` 12.0、`eps0` 13.09。
+
+### 3.2 固定轮廓结果（GSRC 6 实例，30 种子）
+
+| util | baseline cost / 可行率 | static cost / 可行率 | adaptive cost / 可行率 | eps0 cost / 可行率 |
+|---|---:|---:|---:|---:|
+| 0.10 | 0.7633 / 61.7% | **0.7217** / 60.0% | 0.7453 / **63.3%** | 0.7667 / 59.2% |
+| 0.25 | 0.4335 / 95.0% | **0.4260** / **99.2%** | 0.4357 / 95.8% | 0.4365 / 97.5% |
+| 0.50 | 0.4423 / 99.1% | **0.4382** / 99.4% | 0.4440 / 99.4% | 0.4434 / 99.4% |
+| 0.60 | 0.4363 / 98.8% | **0.4347** / 99.1% | 0.4409 / 99.1% | 0.4434 / 99.7% |
+| 0.70 | 0.4364 / 100% | **0.4332** / 100% | 0.4392 / 100% | 0.4417 / 100% |
+| 0.80 | 0.4341 / 100% | **0.4316** / 100% | 0.4381 / 100% | 0.4391 / 100% |
+
+静态 SA 在每个利用率下 cost 均最低。自适应在最紧轮廓（util 0.10）可行率最高
+（63.3% vs 60.0%），但在 util 0.5–0.8 的 cost 上显著差于静态。
+
+### 3.3 α 扫描与 Pareto 前沿（20 种子）
+
+| α | baseline | static_ref | static_swap | hybrid_swap |
+|---:|---:|---:|---:|---:|
+| 0.00（纯 HPWL） | 0.4078 | 0.4066 | **0.4037** | 0.4038 |
+| 0.25 | 0.6039 | 0.6044 | 0.6000 | **0.5987** |
+| 0.50 | 0.7747 | 0.7737 | 0.7695 | **0.7693** |
+| 0.75 | 0.9286 | 0.9263 | 0.9217 | **0.9212** |
+| 1.00（纯面积） | 1.0626 | 1.0590 | 1.0581 | **1.0573** |
+
+`static_swap` 与 `hybrid_swap` 在每个 `alpha` 下均领先，并主导逐实例的
+（面积, HPWL）Pareto 前沿（各 35 个非支配点；baseline 20 个、`static_ref` 4 个）。
+
+### 3.4 组件消融与压缩敏感性
+
+静态 SA + 0.4E 压缩预算，11 实例，30 种子：
+
+| 层级 | 平均 cost | 空白率 | 平均 post_gain | 平均 post_evals |
+|---|---:|---:|---:|---:|
+| 无压缩 | 0.7737 | 7.27% | 0 | 0 |
+| 仅交换 | 0.7705 | 7.09% | 0.00320 | 38459 |
+| 仅插入 | 0.7713 | 7.12% | 0.00245 | 49219 |
+| 仅朝向 | 0.7737 | 7.26% | 0.00003 | 131 |
+| 插入 + 朝向 | 0.7709 | 7.12% | 0.00282 | 55533 |
+| **完整（交换 + 插入 + 朝向）** | **0.7693** | **7.04%** | **0.00439** | 56265 |
+
+Friedman chi2 = 49.25，p = 2.0e-9，CD = 2.27；full vs none：胜 143/0，11/11 显著
+（p = 2.3e-24）；full vs swap-only：9/11 显著。压缩预算敏感性（20 种子）：
+post-frac 从 0.1 到 0.6，cost 从 0.7705 降到 0.7691（边际递减；0.4 已拿到约 93% 收益）；
+swap-frac 从 0 到 0.75，cost 从 0.7711 降到 0.7694（约 0.5 后饱和）。
+系统化遍历用约 56k 次评价达到与随机贪心（约 98k 次评价）相同的代价。
+
+### 3.5 hybrid 组件消融（30 种子）
+
+| 配置 | 平均 cost | Δ vs `static_ref` | Δ vs `adaptive_best2` |
+|---|---:|---:|---:|
+| `static_ref` | **0.7737** | 0 | −0.00198（p = 0.010） |
+| `hybrid`（prior + band + late） | 0.7745 | +0.00083 | **−0.00115（p = 0.087）** |
+| `prior_band` | 0.7747 | +0.00099 | −0.00099（p = 0.088） |
+| `late` | 0.7753 | +0.00157 | −0.00041 |
+| `late_prior` | 0.7753 | +0.00162 | −0.00036 |
+| `prior` | 0.7755 | +0.00183 | −0.00015 |
+| `adaptive_best2` | 0.7757 | +0.00198 | 0 |
+
+Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hybrid 仍略逊于直接使用
+调优静态概率。
+
+---
+
+## 4. 目录结构
+
+```
+.
+├─ data/
+│   ├─ mcnc/                   apte, xerox, hp, ami33, ami49（*.block + *.nets）
+│   └─ gsrc/                   n10, n30, n50, n100, n200, n300（*.hardblocks + *.nets + *.pl）
+├─ include/floorplan.h         核心数据结构与接口
+├─ src/
+│   ├─ instance.cpp            MCNC / GSRC 基准读取
+│   ├─ btree.cpp               B*-Tree、轮廓解码、算子（apply/undo）
+│   ├─ cost.cpp                合法性检查、HPWL、面积/空白率/代价
+│   ├─ sa.cpp                  SA 驱动：规范组、自适应/hybrid、压缩
+│   ├─ parquet_sa.cpp          Parquet 风格 fast-SA 基线
+│   ├─ sp_sa.cpp               Sequence-Pair SA 基线
+│   └─ main.cpp                单次运行命令行入口
+├─ tests/test_floorplan.cpp    79 项断言：解码、算子、代价、解析器、SA/基线
+├─ config/
+│   ├─ default.conf            共享实验配置
+│   └─ static_probs.conf       调优静态概率（0.20, 0.60, 0.20）
+├─ scripts/
+│   ├─ tune_static.py          调参集上的静态概率网格搜索
+│   ├─ run_experiments.py      四组规范批量驱动
+│   ├─ run_variant.py          任意变体 / 种子区间驱动（支持 trace）
+│   ├─ run_ablation.py         组件消融运行器（写原始 CSV）
+│   ├─ analyze_ablation.py     组件消融统计与 CD 图
+│   ├─ analyze_anytime.py      anytime 收敛分析
+│   ├─ run_p0_all.py           P0 实验套件一键驱动
+│   ├─ analyze_p0.py           P0 汇总、配对检验、Friedman/Nemenyi、图
+│   └─ convert_gsrc.py         UCSC/GSRC 到仓库格式的转换器（含自检）
+├─ results/
+│   ├─ main11/                 11 实例主表（20 种子）+ 变体
+│   ├─ fixed_outline/          固定轮廓 util 0.10/0.25（960 次）
+│   ├─ ablation/               组件消融汇总 + raw/（30 种子）
+│   ├─ p0/                     P0 套件：sota、fixed_outline 0.5-0.8、alpha、hybrid_ablation、
+│   │                          compaction_sensitivity、main30、summary/P0_REPORT.md
+│   ├─ raw/                    早期 10 实例与筛选结果
+│   └─ summary/                汇总表、图
+├─ docs/
+│   └─ PLAN.md                 研究路线图与 P0/P1 实验计划
+├─ Makefile / build.sh / build.bat
+└─ README.md
+```
+
+## 5. 构建与测试
+
+需要 C++17 编译器（开发环境为 MSYS2 UCRT64 g++ 16.2.0）。
+
+```bash
+# Windows
+build.bat
+# Git Bash / MSYS2
+./build.sh
+# 或
+make
+```
+
+产物：`bin/floorplan.exe` 与 `bin/test_floorplan.exe`。
+
+> 构建时静态链接 C++ 运行时（`-static-libgcc -static-libstdc++`），避免 PATH 中其他
+> MinGW 安装的 `libstdc++-6.dll` 版本不匹配。
+
+运行测试：
+
+```bash
+./bin/test_floorplan.exe data
+```
+
+79 项断言覆盖：手算解码坐标、右孩子放置、旋转、500 棵随机树、算子 apply/undo 精确还原、
+代价手算、MCNC/GSRC 解析器、自适应概率约束、SA 不变量、确定性，以及两个额外基线。
+
+## 6. 数据
+
+| 家族 | 实例 | 格式 |
+|---|---|---|
+| MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block`（轮廓、模块尺寸、端子坐标）+ `*.nets` |
+| GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks`（hardrectilinear 矩形）+ `*.nets` + `*.pl`（端子坐标） |
+
+- MCNC 数据为经典 `*.block` / `*.nets` 布局；GSRC 为 UCSC bookshelf 布局
+  （`NumHardRectilinearBlocks`、`hardrectilinear`、`NetDegree`、`.pl`）。
+- GSRC `n10` 由官方 GSRC 文件通过 `scripts/convert_gsrc.py` 转换
+  （`python scripts/convert_gsrc.py --selftest` 运行合成样例与 n10 往返检查）。
+- GSRC `n30` / `n50` 已与第二个独立来源交叉核对（模块尺寸与总面积一致：
+  208591 / 198579）。
+- 所有算法读取同一份文件；`A0` 与 `HPWL0` 每个实例计算一次并共享。
+
+## 7. 用法
+
+单次运行：
+
+```bash
+./bin/floorplan.exe --instance data/gsrc/n100.hardblocks --name n100 \
+    --algo static --seed 1 --config config/default.conf --check
+```
+
+`--algo` 可取 `baseline`、`static`、`adaptive`、`eps0`、`parquet`、`sp`。
+
+常用选项：
+
+| 选项 | 含义 |
+|---|---|
+| `--seed N` | 随机种子 |
+| `--evals N` | 覆盖评价预算（默认 `100000 + 2000*n`） |
+| `--alpha F` | 代价权重（默认 0.5） |
+| `--outline-util U` / `--outline-pen P` | 固定轮廓利用率与溢出惩罚 |
+| `--probs a,b,c[,d]` | 静态 / SP 移动概率 |
+| `--K N`、`--window N`、`--window-frac F`、`--eps F` | 自适应更新周期、滑动窗口、探索下限 |
+| `--reward call\|best\|best2\|Tabs\|Trel` | 自适应收益定义 |
+| `--prior a,b,c`、`--adapt-start F`、`--band F` | 先验引导的后期自适应与概率带宽 |
+| `--n-ops 3\|4`、`--composite 1\|2\|3` | 算子集扩展 |
+| `--restart-frac F`、`--reheat-frac F`、`--kick N`、`--restart-mode soft\|hard` | 停滞重启 |
+| `--post-frac F`、`--post-mode 0\|1`、`--post-swap-frac F`、`--post-components MASK` | 退火后压缩 |
+| `--term-mode scale\|fixed` | HPWL 端子处理 |
+| `--trace F`、`--trace-stride N`、`--trace-frac F` | 收敛 / 算子轨迹 |
+| `--placement F` | 写出最优布局（模块 w h x y rot） |
+| `--out-csv F` | 追加一行结果 |
+| `--check`、`--quiet` | 合法性检查与静默模式 |
+
+批量示例：
+
+```bash
+# 四组规范（20 种子，11 实例）
+python scripts/run_experiments.py --seeds 20 --workers 14
+
+# 单个变体、指定种子区间
+python scripts/run_variant.py --name hybrid_swap --algo adaptive \
+  --extra "--reward best2 --prior 0.20,0.60,0.20 --adapt-start 0.4 --band 0.10 \
+           --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full" \
+  --seeds 1-30 --out results/p0/main30/hybrid_swap.csv --workers 14
+
+# 完整 P0 套件（main30、SOTA、固定轮廓 0.5-0.8、alpha、hybrid 消融、压缩、消融原始数据）
+python scripts/run_p0_all.py --stage all --workers 14
+
+# 汇总与统计
+python scripts/analyze_p0.py
+python scripts/analyze_ablation.py
+```
+
+## 8. 参数
+
+| 参数 | 取值 |
+|---|---|
+| 代价 | `alpha * A/A0 + (1 - alpha) * HPWL/HPWL0`，`alpha = 0.5` |
+| 归一化 | `A0 = sum(模块面积)`，`HPWL0 = 种子 0 初始布局的 HPWL` |
+| 初始温度 | 300 次探测移动；`T0 = 平均正向变差 / ln(1/0.90)` |
+| 温度调度 | 100 级，`lambda = (1e-4)^(1/99)`，`T_end = 1e-4 * T0` |
+| 预算 | `100000 + 2000*n` 次评价 |
+| 自适应更新周期 | `K = 100` 次评价 |
+| 自适应窗口 | `W = 5000` 次评价（`config/default.conf`） |
+| 探索下限 | `eps = 0.05`（`eps0` 强制 0） |
+| 静态概率 | `0.20 / 0.60 / 0.20`（`config/static_probs.conf`） |
+| 调参集 / 测试集 | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
+| 种子数 | `results/main11` 20 种子；P0 主表/SOTA/固定轮廓/hybrid/消融 30 种子；alpha/压缩敏感性 20 种子 |
+
+## 9. 环境
+
+| 用途 | 工具 |
+|---|---|
+| 核心求解器 | C++17，g++ 16.2.0（MSYS2 UCRT64），`-O2`，静态 C++ 运行时 |
+| 构建 | Makefile / build.sh / build.bat |
+| 实验与分析 | Python 3.13.9（Anaconda），pandas 2.3.3，NumPy 2.3.5，Matplotlib 3.10.6，SciPy 1.16.3 |

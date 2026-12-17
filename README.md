@@ -1,5 +1,7 @@
 # B*-Tree Macro Floorplanning: Static-Tuned SA, Adaptive Operator Selection, and Systematic Post-Annealing Compaction
 
+**English** | [简体中文](README.zh-CN.md)
+
 C++17 implementation and experimental study of simulated-annealing (SA) based VLSI macro
 floorplanning on B*-trees. The repository contains the solver, two external-style baselines,
 benchmark data, and the full experiment/analysis pipeline used to compare operator-selection
