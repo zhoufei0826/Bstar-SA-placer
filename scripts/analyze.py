@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "results", "raw")
 OUT = os.path.join(ROOT, "results", "summary")
 
-INST_ORDER = ["apte", "xerox", "hp", "ami33", "ami49", "n10", "n30", "n50", "n100", "n200", "n300"]
+INST_ORDER = ["apte", "xerox", "hp", "ami33", "ami49", "n10", "n30", "n50", "n100", "n200", "n300", "ariane", "blackparrot", "mempool", "nvdla"]
 ALGO_ORDER = ["baseline", "static", "adaptive", "eps0"]
 ALGO_LABEL = {
     "baseline": "Baseline SA",

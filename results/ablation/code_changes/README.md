@@ -9,8 +9,8 @@ Added `--post-components` (default `full`), a bitmask over post-annealing moves:
 Accepted values: `full`, `none`, `swap-only`, `insert-only`, `rotate-only`,
 or a comma-separated list such as `insert,rotate`.
 
-Default behaviour is unchanged: `make test` passes 79/79 (69 original + 10
-new SOTA-baseline assertions) and the historical `static_swap` result
+Default behaviour is unchanged: `make test` passes 95/95 (69 original + 10
+SOTA-baseline assertions + 16 modern-data assertions) and the historical `static_swap` result
 (n100 seed 1, cost 0.710976) is reproduced exactly.
 
 Files:

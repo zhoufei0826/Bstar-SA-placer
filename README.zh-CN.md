@@ -31,7 +31,9 @@ cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
 - 自适应扩展：`best2` 收益、先验引导的后期自适应与概率带宽、复合扰动、停滞重启；
 - 两个额外基线：Parquet 风格 fast-SA 与 Sequence-Pair SA；
 - 基准：MCNC 5 个（`apte`、`xerox`、`hp`、`ami33`、`ami49`）+ GSRC 6 个
-  （`n10`、`n30`、`n50`、`n100`、`n200`、`n300`）= **11 个实例**；
+  （`n10`、`n30`、`n50`、`n100`、`n200`、`n300`）+ 现代设计 4 个
+  （`ariane`、`blackparrot`、`mempool`、`nvdla`）。主表使用 MCNC+GSRC 11 个实例；
+  现代设计组由开源 NanGate45 设计转换而来，单独评估。
 - 评估：30 种子主表、固定轮廓 util 0.10–0.8、`alpha` 扫描与 Pareto 前沿、组件消融、
   压缩预算敏感性、anytime 收敛轨迹，以及配对 Wilcoxon/Holm + Friedman/Nemenyi 统计检验。
 
@@ -270,7 +272,8 @@ Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hy
 .
 ├─ data/
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49（*.block + *.nets）
-│   └─ gsrc/                   n10, n30, n50, n100, n200, n300（*.hardblocks + *.nets + *.pl）
+│   ├─ gsrc/                   n10, n30, n50, n100, n200, n300（*.hardblocks + *.nets + *.pl）
+│   └─ modern/                 ariane, blackparrot, mempool, nvdla（转换的 NanGate45 设计）
 ├─ include/floorplan.h         核心数据结构与接口
 ├─ src/
 │   ├─ instance.cpp            MCNC / GSRC 基准读取
@@ -280,7 +283,7 @@ Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hy
 │   ├─ parquet_sa.cpp          Parquet 风格 fast-SA 基线
 │   ├─ sp_sa.cpp               Sequence-Pair SA 基线
 │   └─ main.cpp                单次运行命令行入口
-├─ tests/test_floorplan.cpp    79 项断言：解码、算子、代价、解析器、SA/基线
+├─ tests/test_floorplan.cpp    95 项断言：解码、算子、代价、解析器、SA/基线、现代设计数据
 ├─ config/
 │   ├─ default.conf            共享实验配置
 │   └─ static_probs.conf       调优静态概率（0.20, 0.60, 0.20）
@@ -293,6 +296,9 @@ Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hy
 │   ├─ analyze_anytime.py      anytime 收敛分析
 │   ├─ run_p0_all.py           P0 实验套件一键驱动
 │   ├─ analyze_p0.py           P0 汇总、配对检验、Friedman/Nemenyi、图
+│   ├─ run_modern_all.py       现代设计基准套件驱动
+│   ├─ analyze_modern.py       现代设计汇总、配对检验、图
+│   ├─ convert_macroplacement.py  MacroPlacement 网表到仓库格式的转换器
 │   └─ convert_gsrc.py         UCSC/GSRC 到仓库格式的转换器（含自检）
 ├─ results/
 │   ├─ main11/                 11 实例主表（20 种子）+ 变体
@@ -300,6 +306,7 @@ Friedman p = 0.25。相对 `best2` 的改进主要来自 prior 与 band，但 hy
 │   ├─ ablation/               组件消融汇总 + raw/（30 种子）
 │   ├─ p0/                     P0 套件：sota、fixed_outline 0.5-0.8、alpha、hybrid_ablation、
 │   │                          compaction_sensitivity、main30、summary/P0_REPORT.md
+│   ├─ modern/                 现代设计基准结果 + summary/
 │   ├─ raw/                    早期 10 实例与筛选结果
 │   └─ summary/                汇总表、图
 ├─ docs/
@@ -332,7 +339,7 @@ make
 ./bin/test_floorplan.exe data
 ```
 
-79 项断言覆盖：手算解码坐标、右孩子放置、旋转、500 棵随机树、算子 apply/undo 精确还原、
+95 项断言覆盖：手算解码坐标、右孩子放置、旋转、500 棵随机树、算子 apply/undo 精确还原、
 代价手算、MCNC/GSRC 解析器、自适应概率约束、SA 不变量、确定性，以及两个额外基线。
 
 ## 6. 数据
@@ -341,13 +348,19 @@ make
 |---|---|---|
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block`（轮廓、模块尺寸、端子坐标）+ `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks`（hardrectilinear 矩形）+ `*.nets` + `*.pl`（端子坐标） |
+| 现代设计 | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`，由 MacroPlacement NanGate45 网表转换 |
 
-- MCNC 数据为经典 `*.block` / `*.nets` 布局；GSRC 为 UCSC bookshelf 布局
+- MCNC 数据为经典 `*.block` / `*.nets` 布局；GSRC 与现代设计为 UCSC bookshelf 布局
   （`NumHardRectilinearBlocks`、`hardrectilinear`、`NetDegree`、`.pl`）。
 - GSRC `n10` 由官方 GSRC 文件通过 `scripts/convert_gsrc.py` 转换
   （`python scripts/convert_gsrc.py --selftest` 运行合成样例与 n10 往返检查）。
 - GSRC `n30` / `n50` 已与第二个独立来源交叉核对（模块尺寸与总面积一致：
   208591 / 198579）。
+- 现代设计组由开源 [TILOS-AI-Institute/MacroPlacement](https://github.com/TILOS-AI-Institute/MacroPlacement)
+  NanGate45 网表通过 `scripts/convert_macroplacement.py` 转换：硬宏作为可移动模块；
+  标准单元簇（soft macro）作为固定端子（初始坐标）；网络由 pin 连通分量投影到硬宏与软宏
+  端子；度数 > 100 的全局网络与不含硬宏的网络被剔除。逐实例统计与转换规则见
+  `data/modern/README.md`。
 - 所有算法读取同一份文件；`A0` 与 `HPWL0` 每个实例计算一次并共享。
 
 ## 7. 用法
@@ -397,6 +410,10 @@ python scripts/run_variant.py --name hybrid_swap --algo adaptive \
 # 完整 P0 套件（main30、SOTA、固定轮廓 0.5-0.8、alpha、hybrid 消融、压缩、消融原始数据）
 python scripts/run_p0_all.py --stage all --workers 14
 
+# 现代设计基准组（Ariane、BlackParrot、MemPool、NVDLA；10 方法，20 种子）
+python scripts/run_modern_all.py --seeds 1-20 --workers 14
+python scripts/analyze_modern.py
+
 # 汇总与统计
 python scripts/analyze_p0.py
 python scripts/analyze_ablation.py
@@ -416,7 +433,7 @@ python scripts/analyze_ablation.py
 | 探索下限 | `eps = 0.05`（`eps0` 强制 0） |
 | 静态概率 | `0.20 / 0.60 / 0.20`（`config/static_probs.conf`） |
 | 调参集 / 测试集 | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
-| 种子数 | `results/main11` 20 种子；P0 主表/SOTA/固定轮廓/hybrid/消融 30 种子；alpha/压缩敏感性 20 种子 |
+| 种子数 | `results/main11` 与现代设计组 20 种子；P0 主表/SOTA/固定轮廓/hybrid/消融 30 种子；alpha/压缩敏感性 20 种子 |
 
 ## 9. 环境
 

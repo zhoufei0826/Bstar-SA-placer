@@ -1,0 +1,19 @@
+{
+  "canvas_w": 1347.1,
+  "canvas_area": 1506097.566312155,
+  "name": "ariane",
+  "source_netlist": "netlist.pb.txt",
+  "source_plc": "initial.plc",
+  "hard_macros": 133,
+  "soft_macro_terminals": 107,
+  "port_terminals": 0,
+  "terminals": 107,
+  "nets": 578,
+  "pins": 3921,
+  "max_net_degree_filter": 100,
+  "dropped_high_degree_nets": 1,
+  "dropped_no_hard_nets": 1279,
+  "hard_macro_area": 1018355.7300000001,
+  "hard_macro_utilization": 0.6761552191426454,
+  "parse_seconds": 1.04
+}

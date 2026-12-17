@@ -1,0 +1,19 @@
+{
+  "canvas_w": 3373.26,
+  "canvas_area": 12972571.78581456,
+  "name": "mempool",
+  "source_netlist": "netlist.pb.txt",
+  "source_plc": "initial.plc",
+  "hard_macros": 324,
+  "soft_macro_terminals": 311,
+  "port_terminals": 0,
+  "terminals": 311,
+  "nets": 15116,
+  "pins": 30852,
+  "max_net_degree_filter": 100,
+  "dropped_high_degree_nets": 1,
+  "dropped_no_hard_nets": 8381,
+  "hard_macro_area": 3078071.136,
+  "hard_macro_utilization": 0.23727532110216226,
+  "parse_seconds": 5.93
+}

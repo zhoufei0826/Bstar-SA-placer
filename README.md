@@ -36,7 +36,9 @@ placement. For fixed-outline runs the cost is
   composite perturbation, and stagnation restart.
 - Two additional baselines: a Parquet-style fast-SA schedule and a Sequence-Pair SA solver.
 - Benchmarks: MCNC 5 (`apte`, `xerox`, `hp`, `ami33`, `ami49`) + GSRC 6
-  (`n10`, `n30`, `n50`, `n100`, `n200`, `n300`) = **11 instances**.
+  (`n10`, `n30`, `n50`, `n100`, `n200`, `n300`) + modern 4 (`ariane`, `blackparrot`,
+  `mempool`, `nvdla`). The main 11-instance table uses MCNC+GSRC; the modern group is
+  converted from open-source NanGate45 designs and evaluated separately.
 - Evaluation: 30-seed main table, fixed-outline utilizations 0.10–0.8, `alpha` sweep and Pareto
   fronts, component ablation, compaction-budget sensitivity, anytime convergence traces, and
   paired Wilcoxon/Holm + Friedman/Nemenyi statistics.
@@ -289,7 +291,8 @@ hybrid policy remains slightly behind using the tuned static probabilities direc
 .
 ├─ data/
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49 (*.block + *.nets)
-│   └─ gsrc/                   n10, n30, n50, n100, n200, n300 (*.hardblocks + *.nets + *.pl)
+│   ├─ gsrc/                   n10, n30, n50, n100, n200, n300 (*.hardblocks + *.nets + *.pl)
+│   └─ modern/                 ariane, blackparrot, mempool, nvdla (converted NanGate45 designs)
 ├─ include/floorplan.h         core data structures and interfaces
 ├─ src/
 │   ├─ instance.cpp            MCNC / GSRC benchmark readers
@@ -299,7 +302,7 @@ hybrid policy remains slightly behind using the tuned static probabilities direc
 │   ├─ parquet_sa.cpp          Parquet-style fast-SA baseline
 │   ├─ sp_sa.cpp               Sequence-Pair SA baseline
 │   └─ main.cpp                single-run command-line driver
-├─ tests/test_floorplan.cpp    79 assertions: decoder, operators, cost, parsers, SA/baselines
+├─ tests/test_floorplan.cpp    95 assertions: decoder, operators, cost, parsers, SA/baselines, modern data
 ├─ config/
 │   ├─ default.conf            shared experiment configuration
 │   └─ static_probs.conf       tuned static probabilities (0.20, 0.60, 0.20)
@@ -312,6 +315,9 @@ hybrid policy remains slightly behind using the tuned static probabilities direc
 │   ├─ analyze_anytime.py      anytime convergence analysis
 │   ├─ run_p0_all.py           one-click driver for the P0 experiment suite
 │   ├─ analyze_p0.py           P0 aggregation, paired tests, Friedman/Nemenyi, figures
+│   ├─ run_modern_all.py       modern-design benchmark suite driver
+│   ├─ analyze_modern.py       modern-design aggregation, paired tests, figures
+│   ├─ convert_macroplacement.py  MacroPlacement netlist -> repository format converter
 │   └─ convert_gsrc.py         UCSC/GSRC -> repository format converter (with selftest)
 ├─ results/
 │   ├─ main11/                 11-instance main table (20 seeds) + variants
@@ -319,6 +325,7 @@ hybrid policy remains slightly behind using the tuned static probabilities direc
 │   ├─ ablation/               component ablation summary + raw/ (30 seeds)
 │   ├─ p0/                     P0 suite: sota, fixed_outline 0.5-0.8, alpha, hybrid_ablation,
 │   │                          compaction_sensitivity, main30, summary/P0_REPORT.md
+│   ├─ modern/                 modern-design benchmark results + summary/
 │   ├─ raw/                    early 10-instance and screening results
 │   └─ summary/                aggregate tables, figures
 ├─ docs/
@@ -351,7 +358,7 @@ Run the test suite:
 ./bin/test_floorplan.exe data
 ```
 
-The 79 assertions cover hand-checked decoder coordinates, right-child placement, rotation,
+The 95 assertions cover hand-checked decoder coordinates, right-child placement, rotation,
 500 random trees, exact operator apply/undo, cost hand calculations, MCNC/GSRC parsers,
 adaptive probability constraints, SA invariants, determinism, and the two extra baselines.
 
@@ -361,14 +368,22 @@ adaptive probability constraints, SA invariants, determinism, and the two extra 
 |---|---|---|
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block` (outline, module sizes, terminal coordinates) + `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks` (hardrectilinear rectangles) + `*.nets` + `*.pl` (terminal coordinates) |
+| Modern | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`, converted from MacroPlacement NanGate45 netlists |
 
-- MCNC data follows the classic `*.block` / `*.nets` layout; GSRC follows the UCSC bookshelf
-  layout (`NumHardRectilinearBlocks`, `hardrectilinear`, `NetDegree`, `.pl`).
+- MCNC data follows the classic `*.block` / `*.nets` layout; GSRC and modern data follow the
+  UCSC bookshelf layout (`NumHardRectilinearBlocks`, `hardrectilinear`, `NetDegree`, `.pl`).
 - GSRC `n10` is converted from the official GSRC files with `scripts/convert_gsrc.py`
   (`python scripts/convert_gsrc.py --selftest` runs a synthetic conversion and an n10
   round-trip check).
 - GSRC `n30` / `n50` were cross-checked against a second independent source (module dimensions
   and total area agree: 208591 / 198579).
+- The modern group is converted from the open-source
+  [TILOS-AI-Institute/MacroPlacement](https://github.com/TILOS-AI-Institute/MacroPlacement)
+  NanGate45 netlists with `scripts/convert_macroplacement.py`: hard macros become movable
+  modules; standard-cell clusters (soft macros) become fixed terminals at their initial
+  coordinates; nets are connected components of pin links projected onto hard macros and soft
+  terminals; global nets with degree > 100 and nets without hard macros are dropped. See
+  `data/modern/README.md` for the per-instance statistics and conversion rules.
 - All algorithms read the same files; `A0` and `HPWL0` are computed once per instance and shared.
 
 ## 7. Usage
@@ -418,6 +433,10 @@ python scripts/run_variant.py --name hybrid_swap --algo adaptive \
 # full P0 suite (main30, SOTA, fixed-outline 0.5-0.8, alpha, hybrid ablation, compaction, ablation raw)
 python scripts/run_p0_all.py --stage all --workers 14
 
+# modern-design benchmark group (Ariane, BlackParrot, MemPool, NVDLA; 10 methods, 20 seeds)
+python scripts/run_modern_all.py --seeds 1-20 --workers 14
+python scripts/analyze_modern.py
+
 # aggregation and statistics
 python scripts/analyze_p0.py
 python scripts/analyze_ablation.py
@@ -437,7 +456,7 @@ python scripts/analyze_ablation.py
 | Exploration floor | `eps = 0.05` (`eps0` forces 0) |
 | Static probabilities | `0.20 / 0.60 / 0.20` (`config/static_probs.conf`) |
 | Tuning / test split | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
-| Seeds | 20 for `results/main11`; 30 for P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
+| Seeds | 20 for `results/main11` and `results/modern`; 30 for P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
 
 ## 9. Environment
 
