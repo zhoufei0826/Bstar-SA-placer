@@ -14,10 +14,14 @@
 /tb_arbiter.v
 
 # Build products and per-run scratch files.
-/project/bin/*.exe
-/project/results/raw/parts/
-/project/results/raw/screen_parts/
-/project/results/raw/tuning_parts/
-/project/results/raw/variant_parts/
-/project/results/raw/portfolio_parts/
-/project/results/raw/anytime_traces/
+/bin/*.exe
+__pycache__/
+*.pyc
+/results/raw/parts/
+/results/raw/screen_parts/
+/results/raw/tuning_parts/
+/results/raw/variant_parts/
+/results/raw/portfolio_parts/
+/results/raw/anytime_traces/
+/results/**/_parts/
+/results/**/parts/
