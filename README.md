@@ -1,204 +1,446 @@
-# B*-Tree + 自适应邻域模拟退火的 VLSI 宏模块布局优化
+# B*-Tree Macro Floorplanning: Static-Tuned SA, Adaptive Operator Selection, and Systematic Post-Annealing Compaction
 
-本项目实现报告《基于 B*-Tree 与改进模拟退火的 VLSI 宏模块布局优化》中的全部算法与实验流程：
-
-- B*-Tree 布局表示与轮廓（skyline）解码器，线性时间、无重叠、紧凑打包；
-- 标准模拟退火（SA）基线：旋转 / 交换 / 删除-重插入三种算子，各 1/3 概率；
-- 静态调优 SA：在调参集上网格搜索得到一组固定概率；
-- 自适应邻域 SA（本文方法）：按滑动窗口收益动态更新三种算子的选择概率，并保留 ε 探索下限；
-- ε = 0 消融版本；
-- 在 MCNC 与 GSRC 公开基准上，每个实例 20 个随机种子、四组算法完全同预算对照；
-- 批量调度、统计汇总与全部图表生成脚本。
-
-所有参数（代价函数、温度调度、K、ε、预算等）均已冻结，定义见报告第十三章，并与
-`config/default.conf` 一一对应。
+C++17 implementation and experimental study of simulated-annealing (SA) based VLSI macro
+floorplanning on B*-trees. The repository contains the solver, two external-style baselines,
+benchmark data, and the full experiment/analysis pipeline used to compare operator-selection
+rules, post-annealing compaction strategies, and fixed-outline / multi-objective settings.
 
 ---
 
-## 1. 目录结构
+## 1. Overview
+
+**Problem.** Given a set of rotatable hard rectangular macro blocks, a netlist, and (optionally)
+fixed terminal coordinates, construct a legal floorplan that minimizes a normalized weighted cost
+
+```
+cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
+```
+
+where `A` is the bounding-box area, `HPWL` is half-perimeter wirelength over module centers,
+`A0` is the sum of module areas, and `HPWL0` is the HPWL of the canonical seed-0 initial
+placement. For fixed-outline runs the cost is
+`HPWL / HPWL0 + 10 * (overflow_x + overflow_y)` with a square outline of side
+`sqrt((1 + util) * A0)`.
+
+**Scope of the repository.**
+
+- B*-tree representation with an O(n) contour/skyline decoder and exact apply/undo operators.
+- Four canonical SA groups: `baseline`, `static` (tuned fixed operator probabilities),
+  `adaptive` (sliding-window operator selection with an exploration floor), and `eps0`
+  (ablation with `eps = 0`).
+- Post-annealing compaction: systematic all-pairs swap, best-insertion, and orientation passes,
+  selectable through a component bitmask.
+- Adaptive extensions: `best2` reward, prior-guided late adaptation with a probability band,
+  composite perturbation, and stagnation restart.
+- Two additional baselines: a Parquet-style fast-SA schedule and a Sequence-Pair SA solver.
+- Benchmarks: MCNC 5 (`apte`, `xerox`, `hp`, `ami33`, `ami49`) + GSRC 6
+  (`n10`, `n30`, `n50`, `n100`, `n200`, `n300`) = **11 instances**.
+- Evaluation: 30-seed main table, fixed-outline utilizations 0.10–0.8, `alpha` sweep and Pareto
+  fronts, component ablation, compaction-budget sensitivity, anytime convergence traces, and
+  paired Wilcoxon/Holm + Friedman/Nemenyi statistics.
+
+**Main empirical findings (11 instances, 30 seeds).**
+
+| Configuration | Mean cost | Relative to `static_ref` |
+|---|---:|---:|
+| `static_swap` (static SA + full compaction) | **0.7693** | −0.00439 (11/11 Holm significant) |
+| `hybrid_swap` (prior+band adaptive + full compaction) | 0.7700 | −0.00370 |
+| `adaptive_swap` (best2 adaptive + full compaction) | 0.7706 | −0.00311 |
+| `static_post` (static SA + insertion compaction) | 0.7715 | −0.00220 |
+| `static_ref` (static SA, no compaction) | 0.7737 | 0 |
+| `baseline` (uniform 1/3 operator probabilities) | 0.7752 | +0.00148 |
+| `sp` (Sequence-Pair SA baseline) | 0.7762 | +0.00251 |
+| `adaptive_official` (sliding-window adaptive) | 0.7779 | +0.00424 |
+| `parquet` (Parquet-style fast-SA baseline) | 0.7827 | +0.00897 |
+| `eps0` (adaptive without exploration floor) | 0.7827 | +0.00902 |
+
+`static_swap` and `hybrid_swap` are statistically tied (paired difference +0.00069,
+Wilcoxon p = 0.413); `static_swap` is the best overall configuration. Systematic post-annealing
+compaction is the main quality lever, while adaptive operator selection reaches static-level
+performance when it is anchored by a good prior and a probability band.
+
+---
+
+## 2. Algorithms
+
+### 2.1 Representation and decoder
+
+A B*-tree stores one node per module (`moduleOf[node]`) and a per-module orientation bit.
+The contour (skyline) decoder places nodes in depth-first order:
+
+- root at `x = 0`, `y = 0`;
+- left child at `x_parent + w_parent`, right child at `x_parent`;
+- `y = max contour height` over the module's horizontal span;
+- the skyline is updated with breakpoints, keeping a breakpoint at `hi` so the right
+  neighbor does not inherit the module height.
+
+The decoder is linear in the number of nodes for a fixed tree and always produces a
+non-overlapping placement inside its bounding box. Operators are applied and undone in O(1)
+(tree pointers) and the tree is re-decoded for each evaluation.
+
+### 2.2 Cost function and normalization
+
+`computeMetrics()` evaluates bounding-box area, dead space (`1 - A0/A`), HPWL, and the
+normalized cost. HPWL uses module geometric centers; terminals are rescaled linearly to the
+current bounding box (`term_mode = scale`) or kept fixed (`fixed`). `A0` and `HPWL0` are
+computed once per instance from the canonical seed-0 initial placement and shared by every
+algorithm.
+
+### 2.3 Simulated annealing schedule and budget
+
+- Evaluation budget: `E = 100000 + 2000 * n` (identical for all algorithms).
+- Temperature: 100 geometric levels, `T_end = 1e-4 * T0`, `lambda = (1e-4)^(1/99)`.
+- Initial temperature: 300 probe moves; `T0 = mean positive delta / ln(1/0.90)`.
+- Move selection: uniform for `baseline`, fixed probabilities for `static`, adaptive for
+  `adaptive` / `eps0`; SA acceptance is the standard Metropolis rule.
+- Best-so-far is tracked over every evaluated candidate and snapshotted together with the tree
+  root.
+
+### 2.4 Base operators
+
+| Index | Operator | Description |
+|---:|---|---|
+| 0 | rotate | Toggle the orientation of one module |
+| 1 | swap | Swap the modules assigned to two tree nodes |
+| 2 | delete-insert | Remove a node with at most one child, promote its child, re-insert the node at a random `(node, side)` slot |
+| 3 | composite | Delete-insert followed by a rotation (opt-in via `--n-ops 4` or `--composite 1/2/3`) |
+
+`--composite 1` rotates the moved module; `--composite 2` rotates a random module;
+`--composite 3` performs swap + rotate. `--n-ops 4` adds the composite operator as a fourth arm.
+
+### 2.5 Canonical SA groups
+
+| `--algo` | Operator selection |
+|---|---|
+| `baseline` | Uniform random over the three base operators |
+| `static` | Fixed probabilities `0.20 / 0.60 / 0.20` (rotate / swap / delete-insert), tuned on `apte`, `xerox`, `hp`, `n100` |
+| `adaptive` | Sliding-window reward per operator; probabilities updated every `K = 100` evaluations with exploration floor `eps = 0.05` |
+| `eps0` | Same as `adaptive` with `eps` forced to 0 (ablation of the exploration floor) |
+
+Adaptive details: the sliding window is measured in **evaluations** (`W = 5000` in
+`config/default.conf`), not operator calls. The default reward is the relative improvement of
+an accepted move; `--reward best|best2|Tabs|Trel` selects alternatives (improvement of the
+global best, squared best improvement, temperature-weighted variants). The probability mapping
+is `p_i = eps + (1 - 3*eps) * w_i / sum(w)`, falling back to uniform when all rewards are zero.
+
+### 2.6 Hybrid adaptive selection
+
+`--prior a,b,c --adapt-start F --band B` implements a prior-guided adaptive policy:
+
+- start from the tuned static prior `(0.20, 0.60, 0.20)`;
+- keep the prior for the first `F` fraction of the budget (`--adapt-start 0.4`);
+- afterwards update probabilities as usual, but clamp each probability to
+  `[prior_i - B, prior_i + B]` before renormalizing (`--band 0.10`).
+
+This keeps the low variance of the tuned static mix early in the run while allowing limited
+late adaptation.
+
+### 2.7 Post-annealing compaction
+
+After the SA loop, the best tree is restored and a deterministic hill-climbing phase spends an
+extra budget (`--post-frac 0.4`, i.e. `0.4E` evaluations). Only strictly improving moves are
+accepted, so the final cost never exceeds the SA best. Components are selected by
+`--post-components`:
+
+- `1` — **swap**: systematic all-pairs swap of module assignments (`a < b`), repeat passes
+  until no improvement or the swap budget is exhausted;
+- `2` — **insert**: for each node in random order, try rotation in place and every
+  `(node, side)` insertion slot in both orientations, keep the best improving move;
+- `4` — **rotate**: orientation pass (integrated into insertion when both are enabled, or a
+  standalone pass when insertion is disabled);
+- `full` = `7` (default), `none` = `0`, `swap-only` = `1`, `insert-only` = `2`,
+  `rotate-only` = `4`, or a comma list such as `insert,rotate`.
+
+`--post-swap-frac` controls how much of the post budget is allocated to the swap phase before
+insertion; `--post-mode 0` uses random greedy moves instead of the systematic passes.
+
+### 2.8 Additional variants
+
+| Option | Variant | Finding |
+|---|---|---|
+| `--composite 1/2/3` | Delete-insert + rotation, or swap + rotation | No gain: the extra rotation dilutes the tuned swap share and overlaps with compaction's orientation search |
+| `--restart-frac F --reheat-frac R --kick N [--restart-mode hard]` | Stagnation soft/hard restart: restore best, kick, reheat and re-plan remaining cooling | Neutral: repeatedly discarding the current exploration state offsets the diversity gain |
+| `--trace-frac F` + `scripts/analyze_anytime.py` | Anytime convergence metrics (AUC, win rate, time-to-target) | Adaptive and static curves are statistically indistinguishable (AUC +0.05%); adaptive reaches static's final cost at about 87% of the budget |
+
+### 2.9 External-style baselines
+
+| `--algo` | Implementation |
+|---|---|
+| `parquet` | Parquet-style fast SA on B*-trees: 12 temperature stages with target worsening-move acceptance rates `0.90 -> 0.001`; each stage calibrates `T` by log-space bisection with 300 probe moves; move probabilities `0.25 / 0.50 / 0.25` |
+| `sp` | Sequence-Pair SA: `(Gamma+, Gamma-)` representation with longest-path decoding (O(n^2)); moves rotate, swap in `Gamma+`, swap in `Gamma-`, swap in both sequences; 100-level geometric cooling; move probabilities `0.20 / 0.30 / 0.30 / 0.20` |
+
+Both baselines use the same instance loader, cost function, evaluation budget, `T0`
+calibration, and `--check` legality test as the B*-tree solver.
+
+---
+
+## 3. Results
+
+All new P0 experiments were run with the same binary (`MSYS2 UCRT64 g++ 16.2.0`) and
+`config/default.conf`; every run uses `--check`. Raw per-run CSVs are under `results/p0/`
+and `results/ablation/raw/`; the consolidated report is
+`results/p0/summary/P0_REPORT.md`.
+
+### 3.1 30-seed main table (11 instances, 16 methods)
+
+| Method | Mean cost | Dead space | Delta vs `static_ref` | Delta vs `static_swap` |
+|---|---:|---:|---:|---:|
+| `static_swap` | **0.7693** | 7.04% | −0.00439 | 0 |
+| `hybrid_swap` | 0.7700 | 7.23% | −0.00370 | +0.00069 |
+| `adaptive_swap` | 0.7706 | 7.41% | −0.00311 | +0.00128 |
+| `static_post` | 0.7715 | 7.16% | −0.00220 | +0.00220 |
+| `hybrid_post` | 0.7720 | 7.34% | −0.00170 | +0.00269 |
+| `adaptive_post` | 0.7731 | 7.55% | −0.00058 | +0.00381 |
+| `adaptive_restart` | 0.7736 | 7.53% | −0.00008 | +0.00432 |
+| `static_ref` | 0.7737 | 7.27% | 0 | +0.00439 |
+| `hybrid` | 0.7745 | 7.42% | +0.00083 | +0.00522 |
+| `baseline` | 0.7752 | 7.30% | +0.00148 | +0.00587 |
+| `adaptive_best2` | 0.7757 | 7.66% | +0.00198 | +0.00637 |
+| `sp` (Sequence-Pair SA) | 0.7762 | 7.28% | +0.00251 | +0.00690 |
+| `adaptive_composite` | 0.7773 | 7.67% | +0.00359 | +0.00798 |
+| `adaptive_official` | 0.7779 | 7.50% | +0.00424 | +0.00863 |
+| `parquet` (Parquet-style fast-SA) | 0.7827 | 8.43% | +0.00897 | +0.01336 |
+| `eps0` | 0.7827 | 7.95% | +0.00902 | +0.01341 |
+
+Key paired tests (Wilcoxon + Holm, 330 pairs per comparison):
+
+- `static_swap` vs `static_ref`: −0.00439, 215/0 wins, p = 5.0e-37, 11/11 instances significant;
+- `hybrid_swap` vs `static_ref`: −0.00370, 197/129, p = 2.8e-5, 2/11 significant;
+- `hybrid_swap` vs `static_swap`: +0.00069, 155/163, p = 0.413, 0/11 significant (tie);
+- `adaptive_official` vs `static_ref`: +0.00424, p = 2.4e-7, 3/11 significant;
+- `eps0` vs `static_ref`: +0.00902, p = 5.3e-16, 6/11 significant;
+- `sp` vs `static_ref`: +0.00251, p = 0.221;
+- `parquet` vs `static_ref`: +0.00897, p = 2.9e-14, 4/11 significant.
+
+Friedman / Nemenyi (16 methods, N = 11): chi2 = 69.19, p = 6.2e-9, CD = 6.96.
+Mean ranks: `static_swap` 3.68, `hybrid_swap` 4.55, `static_post` 5.05,
+`adaptive_swap` 5.55, `hybrid_post` 5.64, ..., `adaptive_official` 12.0, `eps0` 13.09.
+
+### 3.2 Fixed-outline results (GSRC 6 instances, 30 seeds)
+
+| util | baseline cost / feasible | static cost / feasible | adaptive cost / feasible | eps0 cost / feasible |
+|---|---:|---:|---:|---:|
+| 0.10 | 0.7633 / 61.7% | **0.7217** / 60.0% | 0.7453 / **63.3%** | 0.7667 / 59.2% |
+| 0.25 | 0.4335 / 95.0% | **0.4260** / **99.2%** | 0.4357 / 95.8% | 0.4365 / 97.5% |
+| 0.50 | 0.4423 / 99.1% | **0.4382** / 99.4% | 0.4440 / 99.4% | 0.4434 / 99.4% |
+| 0.60 | 0.4363 / 98.8% | **0.4347** / 99.1% | 0.4409 / 99.1% | 0.4434 / 99.7% |
+| 0.70 | 0.4364 / 100% | **0.4332** / 100% | 0.4392 / 100% | 0.4417 / 100% |
+| 0.80 | 0.4341 / 100% | **0.4316** / 100% | 0.4381 / 100% | 0.4391 / 100% |
+
+Static SA has the lowest cost at every utilization. Adaptive has the highest feasibility at the
+tightest outline (util 0.10: 63.3% vs 60.0%), but is significantly worse than static on cost at
+util 0.5–0.8.
+
+### 3.3 Alpha sweep and Pareto fronts (20 seeds)
+
+| alpha | baseline | static_ref | static_swap | hybrid_swap |
+|---:|---:|---:|---:|---:|
+| 0.00 (HPWL only) | 0.4078 | 0.4066 | **0.4037** | 0.4038 |
+| 0.25 | 0.6039 | 0.6044 | 0.6000 | **0.5987** |
+| 0.50 | 0.7747 | 0.7737 | 0.7695 | **0.7693** |
+| 0.75 | 0.9286 | 0.9263 | 0.9217 | **0.9212** |
+| 1.00 (area only) | 1.0626 | 1.0590 | 1.0581 | **1.0573** |
+
+`static_swap` and `hybrid_swap` lead at every `alpha` and dominate the per-instance
+(area, HPWL) Pareto fronts (35 non-dominated points each, vs 20 for baseline and 4 for
+`static_ref`).
+
+### 3.4 Component ablation and compaction sensitivity
+
+Static SA + 0.4E compaction budget, 11 instances, 30 seeds:
+
+| Level | Mean cost | Dead space | Mean post_gain | Mean post_evals |
+|---|---:|---:|---:|---:|
+| No compaction | 0.7737 | 7.27% | 0 | 0 |
+| Swap only | 0.7705 | 7.09% | 0.00320 | 38459 |
+| Insertion only | 0.7713 | 7.12% | 0.00245 | 49219 |
+| Orientation only | 0.7737 | 7.26% | 0.00003 | 131 |
+| Insertion + orientation | 0.7709 | 7.12% | 0.00282 | 55533 |
+| **Full (swap + insert + orient.)** | **0.7693** | **7.04%** | **0.00439** | 56265 |
+
+Friedman chi2 = 49.25, p = 2.0e-9, CD = 2.27; full vs none: 143/0 wins, 11/11 significant
+(p = 2.3e-24); full vs swap-only: 9/11 significant. Compaction budget sensitivity (20 seeds):
+post-frac 0.1 → 0.6 improves cost 0.7705 → 0.7691 (diminishing returns; 0.4 captures about
+93% of the gain), and swap-frac 0 → 0.75 improves 0.7711 → 0.7694 (saturates around 0.5).
+The systematic pass reaches the same cost as random greedy with about 56k vs 98k evaluations.
+
+### 3.5 Hybrid component ablation (30 seeds)
+
+| Config | Mean cost | Delta vs `static_ref` | Delta vs `adaptive_best2` |
+|---|---:|---:|---:|
+| `static_ref` | **0.7737** | 0 | −0.00198 (p = 0.010) |
+| `hybrid` (prior + band + late) | 0.7745 | +0.00083 | **−0.00115 (p = 0.087)** |
+| `prior_band` | 0.7747 | +0.00099 | −0.00099 (p = 0.088) |
+| `late` | 0.7753 | +0.00157 | −0.00041 |
+| `late_prior` | 0.7753 | +0.00162 | −0.00036 |
+| `prior` | 0.7755 | +0.00183 | −0.00015 |
+| `adaptive_best2` | 0.7757 | +0.00198 | 0 |
+
+Friedman p = 0.25. The prior and band account for most of the improvement over `best2`, but the
+hybrid policy remains slightly behind using the tuned static probabilities directly.
+
+---
+
+## 4. Repository layout
 
 ```
 .
 ├─ data/
-│   ├─ mcnc/    apte, xerox, hp, ami33, ami49        (*.block + *.nets)
-│   └─ gsrc/    n10, n30, n50, n100, n200, n300     (*.hardblocks + *.nets + *.pl)
-├─ include/floorplan.h        核心数据结构与接口
+│   ├─ mcnc/                   apte, xerox, hp, ami33, ami49 (*.block + *.nets)
+│   └─ gsrc/                   n10, n30, n50, n100, n200, n300 (*.hardblocks + *.nets + *.pl)
+├─ include/floorplan.h         core data structures and interfaces
 ├─ src/
-│   ├─ instance.cpp           基准实例读取（MCNC / GSRC 两种格式）
-│   ├─ btree.cpp              B*-Tree、轮廓解码、算子（apply/undo）
-│   ├─ cost.cpp               合法性检查、HPWL、面积/空白率/归一化代价
-│   ├─ sa.cpp                 SA 驱动（四组规范算法 + 改进变体）
-│   ├─ parquet_sa.cpp         SOTA 基线 1：Parquet 风格 fast-SA
-│   ├─ sp_sa.cpp              SOTA 基线 2：Sequence-Pair SA
-│   └─ main.cpp               单次运行命令行入口
-├─ tests/test_floorplan.cpp   解码手算、随机树合法性、算子还原、代价、解析器、SA 不变量
+│   ├─ instance.cpp            MCNC / GSRC benchmark readers
+│   ├─ btree.cpp               B*-tree, contour decoder, operators (apply/undo)
+│   ├─ cost.cpp                legality check, HPWL, area/dead-space/cost
+│   ├─ sa.cpp                  SA driver: canonical groups, adaptive/hybrid, compaction
+│   ├─ parquet_sa.cpp          Parquet-style fast-SA baseline
+│   ├─ sp_sa.cpp               Sequence-Pair SA baseline
+│   └─ main.cpp                single-run command-line driver
+├─ tests/test_floorplan.cpp    79 assertions: decoder, operators, cost, parsers, SA/baselines
 ├─ config/
-│   ├─ default.conf           全局实验配置
-│   └─ static_probs.conf      由 scripts/tune_static.py 生成
+│   ├─ default.conf            shared experiment configuration
+│   └─ static_probs.conf       tuned static probabilities (0.20, 0.60, 0.20)
 ├─ scripts/
-│   ├─ run_experiments.py     四组规范算法批量调度
-│   ├─ run_variant.py         任意变体批量运行（支持 trace）
-│   ├─ tune_static.py         静态概率网格搜索
-│   ├─ analyze.py             统计汇总 + 图表
-│   ├─ analyze_anytime.py     anytime（收敛速度）分析
-│   ├─ run_ablation.py        组件消融运行器
-│   ├─ analyze_ablation.py    组件消融分析
-│   ├─ convert_gsrc.py        GSRC/UCSC 数据格式转换（n10 等）
-│   └─ analyze_p0.py          P0 实验汇总与统计检验
+│   ├─ tune_static.py          grid search of static probabilities on the tuning set
+│   ├─ run_experiments.py      canonical four-group batch driver
+│   ├─ run_variant.py          arbitrary variant / seed-range driver (supports traces)
+│   ├─ run_ablation.py         component-ablation runner (writes raw CSVs)
+│   ├─ analyze_ablation.py     component-ablation statistics and CD plot
+│   ├─ analyze_anytime.py      anytime convergence analysis
+│   ├─ run_p0_all.py           one-click driver for the P0 experiment suite
+│   ├─ analyze_p0.py           P0 aggregation, paired tests, Friedman/Nemenyi, figures
+│   └─ convert_gsrc.py         UCSC/GSRC -> repository format converter (with selftest)
 ├─ results/
-│   ├─ main11/                11 实例主表（MCNC 5 + GSRC 6，20 种子）
-│   ├─ fixed_outline/         固定轮廓（util 0.10/0.25，960 次）
-│   ├─ ablation/              组件消融（swap/insert/rotate/full）
-│   ├─ p0/                    P0 补充实验（SOTA、固定轮廓 0.5–0.8、α/Pareto、
-│   │                         hybrid 消融、压缩敏感性、30 种子主表）
-│   ├─ raw/                   早期 10 实例与筛选实验原始数据
-│   └─ summary/               汇总表、REPORT_TABLES.md、fig_*.png
+│   ├─ main11/                 11-instance main table (20 seeds) + variants
+│   ├─ fixed_outline/          fixed-outline util 0.10/0.25 (960 runs)
+│   ├─ ablation/               component ablation summary + raw/ (30 seeds)
+│   ├─ p0/                     P0 suite: sota, fixed_outline 0.5-0.8, alpha, hybrid_ablation,
+│   │                          compaction_sensitivity, main30, summary/P0_REPORT.md
+│   ├─ raw/                    early 10-instance and screening results
+│   └─ summary/                aggregate tables, figures
 ├─ docs/
-│   └─ PLAN.md                A 类期刊补充实验与创新性路线图
-├─ Makefile / build.bat / build.sh
+│   └─ PLAN.md                 research roadmap and P0/P1 experiment plan
+├─ Makefile / build.sh / build.bat
 └─ README.md
 ```
 
-## 2. 构建
+## 5. Build and test
 
-需要支持 C++17 的 g++（本机为 MSYS2 UCRT64 g++ 16.2.0）。
+Requires a C++17 compiler (developed with MSYS2 UCRT64 g++ 16.2.0).
 
 ```bash
 # Windows
 build.bat
-# 或 Git Bash / MSYS2
+# Git Bash / MSYS2
 ./build.sh
-# 或
+# or
 make
 ```
 
-产物：`bin/floorplan.exe`（主程序）、`bin/test_floorplan.exe`（测试）。
+Products: `bin/floorplan.exe` and `bin/test_floorplan.exe`.
 
-> 构建时使用 `-static-libgcc -static-libstdc++` 静态链接 C++ 运行时。
-> 原因：本机 PATH 中存在多套 MinGW 运行时（Git 自带的 `libstdc++-6.dll`），
-> 动态链接时会加载到不匹配的版本并崩溃。静态链接可避免该问题，且不改变程序语义。
+> The build links the C++ runtime statically (`-static-libgcc -static-libstdc++`). This avoids
+> loading a mismatched `libstdc++-6.dll` from another MinGW installation on `PATH`.
 
-## 3. 数据
-
-| 家族 | 实例 | 来源与格式 |
-|---|---|---|
-| MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | 经典 `*.block`（Outline / NumBlocks / 模块宽高 / 端子坐标）+ `*.nets` |
-| GSRC | n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks`（hardrectilinear 矩形）+ `*.nets` + `*.pl`（端子坐标） |
-
-说明：
-
-- 全部数据取自公开 GitHub 镜像（MCNC：`Ashley990921/B-Star-Tree/input_pa2`；
-  GSRC：`romulus0914/fixed-outline_floorplanning/testcase`、`weijianluo114-ux/SA_Btree_Floorplanning/testcase`），
-  文件原样保存于 `data/`，未做任何预处理；四种算法读取同一份文件。
-- GSRC **n30 / n50** 已补齐（30 / 50 块，349 / 485 条网络，212 / 209 个端子），
-  并与第二个独立来源 `ddddbqq/efloor/benchmarks/gsrc`（UCSC bookshelf 格式）逐块核对：
-  30 / 50 个模块的宽高完全一致，模块总面积一致（208591 / 198579）。
-- 加载器与实例名无关，`data/gsrc/n30.*`、`n50.*` 放入后直接可跑。
-- GSRC 的端子坐标来自 `.pl`；MCNC 的端子坐标直接写在 `*.block` 中。
-
-## 4. 运行
-
-单次运行：
-
-```bash
-./bin/floorplan.exe --instance data/mcnc/apte.block --algo adaptive --seed 1 \
-    --config config/default.conf --check
-```
-
-输出一行摘要，例如：
-
-```
-apte     adaptive  seed=1   n=9   evals=118000 area=... ws=0.0395 hpwl=... cost=... t=...ms legal
-```
-
-`--algo` 取 `baseline | static | adaptive | eps0`。常用选项：
-
-| 选项 | 含义 |
-|---|---|
-| `--seed N` | 随机种子（实验使用 1–20） |
-| `--evals N` | 覆盖评价预算（默认 `100000 + 2000·n`） |
-| `--alpha F` | 代价权重（默认 0.5） |
-| `--K N` / `--window N` / `--eps F` | 自适应参数（默认 100 / 50 / 0.05） |
-| `--probs a,b,c` | 静态概率（static 组） |
-| `--term-mode scale\|fixed` | 端子坐标缩放 / 固定（默认 scale） |
-| `--out-csv F` | 追加一行原始结果 |
-| `--trace F` / `--trace-stride N` | 输出收敛与算子概率轨迹 |
-| `--placement F` | 输出最优布局（模块 w h x y rot） |
-| `--check` | 对最优布局做两两重叠检测并写入结果 |
-
-完整实验（20 种子 × 4 算法 × 10 实例 = 800 次运行；runs.csv 640 行 + gsrc30_*.csv 160 行）：
-
-```bash
-python scripts/tune_static.py          # 先在调参集上确定静态概率
-python scripts/run_experiments.py --seeds 20 --workers 15
-python scripts/analyze.py              # 生成 results/summary/ 下的表与图
-```
-
-### 4.1 自适应改进变体（2026-12 追加）
-
-在四个原始开关之外，新增以下**默认关闭**的选项（不改变历史结果）：
-
-| 选项 | 含义 |
-|---|---|
-| `--n-ops 4` | 第 4 个算子：删插 + 旋转（复合扰动） |
-| `--composite 1\|2\|3` | 用复合扰动替换 3 算子中的"删插"臂：1=删插+旋转被移动模块；2=删插+旋转随机模块；3=交换+旋转 |
-| `--restart-frac F --reheat-frac F --kick N [--restart-mode hard]` | 停滞软/硬重启：恢复最优 + N 次扰动，回温并重算剩余降温速率 |
-| `--post-frac F --post-mode 1` | 退火后系统化压缩：对每个模块枚举朝向 × 插入位置 |
-| `--post-swap-frac F` | 压缩预算中先做系统化两两交换的比例（1.0 = 全部交换） |
-| `--adapt-start F` | 混合自适应：前 F 比例预算保持静态先验，之后才更新概率 |
-| `--band F` | 自适应概率限制在先验 ±F 内再归一化 |
-| `--trace-frac F` | 每 F·预算记录一次 anytime 轨迹 |
-
-批量运行任意变体与 anytime 分析：
-
-```bash
-python scripts/run_variant.py --name hybrid_swap --algo adaptive \
-  --extra "--reward best2 --prior 0.20,0.60,0.20 --adapt-start 0.4 --band 0.10 \
-           --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0" \
-  --out results/raw/variants/hybrid_swap.csv --seeds 20 --workers 12
-
-python scripts/analyze_anytime.py --variants static_ref adaptive_best2 adaptive_hybrid \
-  --ref static_ref --trace-root results/raw/anytime_traces
-```
-
-关键结果（10 实例 × 20 种子，归一化代价，越小越好）：原始静态 0.7698；
-静态 + 交换压缩 0.7654；混合自适应 + 交换压缩 0.7651。
-即改进后的自适应**显著优于原始静态**（−0.0048，3/10 实例 95% CI 不含 0），
-但与"同样做交换压缩的静态"统计上打平（−0.0003，CI 跨 0）。
-完整数据见 `results/raw/variants/` 与 `results/summary/variants_vs_static.md`。
-
-## 5. 参数摘要
-
-| 参数 | 取值 |
-|---|---|
-| 代价函数 | `0.5·(A/A0) + 0.5·(HPWL/HPWL0)`，A0 = Σ模块面积，HPWL0 = 种子 0 规范初始布局的 HPWL |
-| HPWL 口径 | 模块几何中心；端子按当前包围盒线性缩放（`term_mode = scale`） |
-| 初始温度 | 300 次随机探测，T0 = 平均变差量 / ln(1/0.90) |
-| 温度级数 / 终止 | 100 级，λ = (1e-4)^(1/99) ≈ 0.9116，T_end = 1e-4·T0 |
-| 评价预算 | 100000 + 2000·n（n = 模块数），四组完全相同 |
-| 自适应窗口 | W = 50 次调用 / 算子 |
-| 概率更新周期 | K = 100 次评价 |
-| 探索下限 | ε = 0.05（消融组 ε = 0） |
-| 收益定义 | 被接受且改善：r = (C_before − C_after)/C_before；否则 0 |
-| 概率映射 | p_i = ε + (1−3ε)·w_i/Σw；Σw=0 时回退均匀 |
-| 静态概率 | (0.20, 0.60, 0.20)，调参集网格搜索 |
-| 调参集 / 测试集 | apte, xerox, hp, n100 / ami33, ami49, n30, n50, n200, n300 |
-
-## 6. 测试
+Run the test suite:
 
 ```bash
 ./bin/test_floorplan.exe data
 ```
 
-覆盖：手算小实例坐标、右孩子放置、旋转、500 棵随机树解码合法性、
-三种算子 apply/undo 精确还原、代价函数手算、两种格式解析器、
-自适应概率公式与约束、四组 SA 的合法性/预算/概率不变量、同种子确定性。
+The 79 assertions cover hand-checked decoder coordinates, right-child placement, rotation,
+500 random trees, exact operator apply/undo, cost hand calculations, MCNC/GSRC parsers,
+adaptive probability constraints, SA invariants, determinism, and the two extra baselines.
 
-## 7. 环境
+## 6. Data
 
-| 用途 | 工具 |
+| Family | Instances | Format |
+|---|---|---|
+| MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block` (outline, module sizes, terminal coordinates) + `*.nets` |
+| GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks` (hardrectilinear rectangles) + `*.nets` + `*.pl` (terminal coordinates) |
+
+- MCNC data follows the classic `*.block` / `*.nets` layout; GSRC follows the UCSC bookshelf
+  layout (`NumHardRectilinearBlocks`, `hardrectilinear`, `NetDegree`, `.pl`).
+- GSRC `n10` is converted from the official GSRC files with `scripts/convert_gsrc.py`
+  (`python scripts/convert_gsrc.py --selftest` runs a synthetic conversion and an n10
+  round-trip check).
+- GSRC `n30` / `n50` were cross-checked against a second independent source (module dimensions
+  and total area agree: 208591 / 198579).
+- All algorithms read the same files; `A0` and `HPWL0` are computed once per instance and shared.
+
+## 7. Usage
+
+Single run:
+
+```bash
+./bin/floorplan.exe --instance data/gsrc/n100.hardblocks --name n100 \
+    --algo static --seed 1 --config config/default.conf --check
+```
+
+`--algo` accepts `baseline`, `static`, `adaptive`, `eps0`, `parquet`, `sp`.
+
+Common options:
+
+| Option | Meaning |
 |---|---|
-| 核心算法 | C++17，g++ 16.2.0 (MSYS2 UCRT64)，`-O2`，静态链接运行时 |
-| 构建 | Makefile / build.bat / build.sh（无需 CMake） |
-| 批量实验与分析 | Python 3.13.9 (Anaconda)，pandas 2.3.3，NumPy 2.3.5，Matplotlib 3.10.6 |
-| 报告 | python-docx 1.2.0（仅用于生成报告，不参与算法） |
+| `--seed N` | random seed |
+| `--evals N` | override the evaluation budget (default `100000 + 2000*n`) |
+| `--alpha F` | cost weight (default 0.5) |
+| `--outline-util U` / `--outline-pen P` | fixed-outline utilization and overflow penalty |
+| `--probs a,b,c[,d]` | static / SP move probabilities |
+| `--K N`, `--window N`, `--window-frac F`, `--eps F` | adaptive update period, sliding window, exploration floor |
+| `--reward call\|best\|best2\|Tabs\|Trel` | adaptive reward definition |
+| `--prior a,b,c`, `--adapt-start F`, `--band F` | prior-guided late adaptation and probability band |
+| `--n-ops 3\|4`, `--composite 1\|2\|3` | operator-set extensions |
+| `--restart-frac F`, `--reheat-frac F`, `--kick N`, `--restart-mode soft\|hard` | stagnation restart |
+| `--post-frac F`, `--post-mode 0\|1`, `--post-swap-frac F`, `--post-components MASK` | post-annealing compaction |
+| `--term-mode scale\|fixed` | terminal handling in HPWL |
+| `--trace F`, `--trace-stride N`, `--trace-frac F` | convergence/operator traces |
+| `--placement F` | write the best placement (module w h x y rot) |
+| `--out-csv F` | append one result row |
+| `--check`, `--quiet` | legality check and silent mode |
+
+Batch examples:
+
+```bash
+# canonical four groups (20 seeds, 11 instances)
+python scripts/run_experiments.py --seeds 20 --workers 14
+
+# one variant over a seed range
+python scripts/run_variant.py --name hybrid_swap --algo adaptive \
+  --extra "--reward best2 --prior 0.20,0.60,0.20 --adapt-start 0.4 --band 0.10 \
+           --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full" \
+  --seeds 1-30 --out results/p0/main30/hybrid_swap.csv --workers 14
+
+# full P0 suite (main30, SOTA, fixed-outline 0.5-0.8, alpha, hybrid ablation, compaction, ablation raw)
+python scripts/run_p0_all.py --stage all --workers 14
+
+# aggregation and statistics
+python scripts/analyze_p0.py
+python scripts/analyze_ablation.py
+```
+
+## 8. Parameters
+
+| Parameter | Value |
+|---|---|
+| Cost | `alpha * A/A0 + (1 - alpha) * HPWL/HPWL0`, `alpha = 0.5` |
+| Normalization | `A0 = sum(module area)`, `HPWL0 = HPWL` of the seed-0 initial placement |
+| Initial temperature | 300 probe moves; `T0 = mean positive delta / ln(1/0.90)` |
+| Temperature schedule | 100 levels, `lambda = (1e-4)^(1/99)`, `T_end = 1e-4 * T0` |
+| Budget | `100000 + 2000*n` evaluations |
+| Adaptive update period | `K = 100` evaluations |
+| Adaptive window | `W = 5000` evaluations (`config/default.conf`) |
+| Exploration floor | `eps = 0.05` (`eps0` forces 0) |
+| Static probabilities | `0.20 / 0.60 / 0.20` (`config/static_probs.conf`) |
+| Tuning / test split | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
+| Seeds | 20 for `results/main11`; 30 for P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
+
+## 9. Environment
+
+| Purpose | Tool |
+|---|---|
+| Core solver | C++17, g++ 16.2.0 (MSYS2 UCRT64), `-O2`, static C++ runtime |
+| Build | Makefile / build.sh / build.bat |
+| Experiments and analysis | Python 3.13.9 (Anaconda), pandas 2.3.3, NumPy 2.3.5, Matplotlib 3.10.6, SciPy 1.16.3 |
