@@ -1,0 +1,12 @@
+{
+  "outdir": "results/route_b/trace",
+  "parts": "results/route_b/parts",
+  "workers": 16,
+  "post_trace": true,
+  "runs": [
+    {"name": "static_trace", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"},
+    {"name": "hs_f3_trace", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 3 --ranker-top-frac 0.05 --ranker-refresh-min 1"}
+  ]
+}

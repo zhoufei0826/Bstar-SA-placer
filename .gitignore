@@ -25,3 +25,9 @@ __pycache__/
 /results/raw/anytime_traces/
 /results/**/_parts/
 /results/**/parts/
+/results/route_b/logs/
+/results/route_b/logs_test/
+/results/route_b/hgb.pkl
+
+# Leftover from the pre-refactor layout (binaries + scratch parts).
+/project/

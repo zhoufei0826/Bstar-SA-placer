@@ -1,0 +1,13 @@
+{
+  "outdir": "results/route_b/more",
+  "parts": "results/route_b/parts",
+  "workers": 16,
+  "runs": [
+    {"name": "static_swap_n300", "instances": ["n300"], "seeds": [5,6,7,8,9,10,11,12],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"},
+    {"name": "hs_f3", "instances": ["n200", "n300"], "seeds": [5,6,7,8,9,10,11,12],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 3 --ranker-top-frac 0.05 --ranker-refresh-min 1"},
+    {"name": "hs_f1", "instances": ["n200", "n300"], "seeds": [5,6,7,8,9,10,11,12],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 1 --ranker-top-frac 0.05 --ranker-refresh-min 1"}
+  ]
+}

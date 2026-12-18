@@ -1,0 +1,13 @@
+{
+  "outdir": "results/route_b/reorder_ng",
+  "parts": "results/route_b/parts",
+  "workers": 16,
+  "runs": [
+    {"name": "ng_reorder", "instances": ["n200", "n300"], "seeds": [1, 2, 3, 4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_ng.txt --ranker-families 1 --ranker-top-frac 1.0"},
+    {"name": "ng_t20", "instances": ["n200", "n300"], "seeds": [1, 2, 3, 4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_ng.txt --ranker-families 1 --ranker-top-frac 0.2"},
+    {"name": "ng_t30", "instances": ["n200", "n300"], "seeds": [1, 2, 3, 4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_ng.txt --ranker-families 1 --ranker-top-frac 0.3"}
+  ]
+}

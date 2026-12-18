@@ -5,14 +5,19 @@
 // The first three are the original neighbourhood; operator 3 is opt-in so that
 // every historical result (nOps = 3) is reproduced bit for bit.
 #include "floorplan.h"
+#include "ranker.h"
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <deque>
 #include <limits>
 #include <numeric>
+#include <stdexcept>
+#include <unordered_map>
 
 namespace fp {
 namespace {
@@ -61,6 +66,26 @@ inline uint64_t splitmix(uint64_t& s) {
 
 inline double uni01(uint64_t& s) {
     return static_cast<double>(splitmix(s) >> 11) * (1.0 / 9007199254740992.0);
+}
+
+inline uint64_t rankCandidateKey(const RankCandidate& c) {
+    uint64_t k = static_cast<uint64_t>(c.type) & 7ULL;
+    k = (k << 16) | (static_cast<uint64_t>(c.a + 1) & 0xFFFFULL);
+    k = (k << 16) | (static_cast<uint64_t>(c.b + 1) & 0xFFFFULL);
+    k = (k << 8) | (static_cast<uint64_t>(c.c) & 0xFFULL);
+    k = (k << 8) | (static_cast<uint64_t>(c.d) & 0xFFULL);
+    return k;
+}
+
+inline uint64_t rankFeatureHash(const float* f) {
+    uint64_t h = 1469598103934665603ULL;
+    for (int i = 0; i < 37; ++i) {  // local/pair features used by the model
+        uint32_t bits = 0;
+        std::memcpy(&bits, &f[i], sizeof(bits));
+        h ^= bits;
+        h *= 1099511628211ULL;
+    }
+    return h;
 }
 
 }  // namespace
@@ -406,6 +431,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
     if (postBudget > 0) {
         tree.restore(bestL, bestR, bestP, bestM, bestRot, bestRoot);
         tree.decode(inst, pl);
+        res.postTrace.emplace_back(0, bestCost);
         const bool doSwap = (cfg.postComponents & 1) != 0;
         const bool doInsert = (cfg.postComponents & 2) != 0;
         const bool doRotate = (cfg.postComponents & 4) != 0;
@@ -416,7 +442,162 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
             bestPlacement = pp;
             tree.save(bestL, bestR, bestP, bestM, bestRot, &bestRoot);
             bestIter = evals + postUsed;
+            res.postTrace.emplace_back(postUsed, pm.cost);
         };
+
+        // ---- candidate logging mode: dump features/labels at the SA-best state
+        //      (used to train the offline ranker; does not alter the run) ----
+        if (!cfg.logCandidates.empty()) {
+            FILE* lf = std::fopen(cfg.logCandidates.c_str(), "a");
+            if (!lf) throw std::runtime_error("cannot open " + cfg.logCandidates);
+            std::fseek(lf, 0, SEEK_END);
+            const long sz = std::ftell(lf);
+            if (sz == 0) {
+                std::fprintf(lf, "instance,seed,cand_type,delta,improved");
+                for (int i = 0; i < kRankFeat; ++i) std::fprintf(lf, ",f%d", i);
+                std::fprintf(lf, "\n");
+            }
+            RankContext ctx;
+            computeRankContext(inst, cw, pl, tree, ctx);
+            std::vector<RankCandidate> cands;
+            buildRankCandidates(ctx, cfg.logFamilies, cfg.rankerInsertTop, cands);
+            float fv[kRankFeat];
+            std::vector<int> nodeOf(inst.n, -1);
+            for (int v = 0; v < inst.n; ++v) nodeOf[tree.moduleOf[v]] = v;
+            int logged = 0;
+            for (const auto& cand : cands) {
+                if (logged >= cfg.logMax) break;
+                BTree::Move mv;
+                int rotMod = -1;
+                fillRankFeatures(ctx, cand, fv);
+                if (!applyRankCandidate(inst, tree, nodeOf, cand, &mv, &rotMod)) continue;
+                tree.decode(inst, candPl);
+                const Metrics pm = computeMetrics(inst, candPl, cw);
+                const double delta = bestCost - pm.cost;
+                undoRankCandidate(tree, nodeOf, cand, &mv, rotMod);
+                std::fprintf(lf, "%s,%d,%d,%.9g,%d", inst.name.c_str(), seed, cand.type,
+                             delta, delta > 1e-12 ? 1 : 0);
+                for (int i = 0; i < kRankFeat; ++i) std::fprintf(lf, ",%.7g", fv[i]);
+                std::fprintf(lf, "\n");
+                ++logged;
+            }
+            std::fclose(lf);
+        }
+
+        if (cfg.logCandidates.empty()) {
+        // ---- learned candidate ranking phase (Route B) ----
+        if (cfg.postRanker > 0) {
+            RankModel model;
+            if (cfg.postRanker == 3) {
+                std::string err;
+                if (!model.load(cfg.rankerModel, &err))
+                    throw std::runtime_error("ranker model: " + err);
+            }
+            OnlineLinear online(cfg.rankerLr);
+            uint64_t rankRng = rng ^ 0xA5A5F00D1234567ULL;
+            const long long rankBudget = std::min<long long>(
+                postBudget, static_cast<long long>(cfg.rankerRankFrac * postBudget));
+            RankContext ctx;
+            tree.decode(inst, pl);
+            computeRankContext(inst, cw, pl, tree, ctx);
+            std::vector<int> nodeOf(inst.n, -1);
+            for (int v = 0; v < inst.n; ++v) nodeOf[tree.moduleOf[v]] = v;
+            std::vector<RankCandidate> cands;
+            float fv[kRankFeat];
+            std::unordered_map<uint64_t, float> failed;
+            failed.reserve(static_cast<size_t>(inst.n) * 16);
+            long long rankSweeps = 0, rankImprovements = 0, rankSkipped = 0;
+            const long long rankEvalsStart = postUsed;
+            while (postUsed < rankBudget) {
+                ++rankSweeps;
+                buildRankCandidates(ctx, cfg.rankerFamilies, cfg.rankerInsertTop, cands);
+                if (cands.empty()) break;
+                for (auto& cand : cands) {
+                    fillRankFeatures(ctx, cand, fv);
+                    if (cfg.postRanker == 1) {
+                        cand.score = static_cast<float>(uni01(rankRng));
+                    } else if (cfg.postRanker == 2) {
+                        cand.score = guidedScore(cand, ctx, fv);
+                    } else if (cfg.postRanker == 3) {
+                        cand.score = model.score(fv);
+                    } else {
+                        cand.score = online.score(fv);
+                    }
+                }
+                std::stable_sort(cands.begin(), cands.end(),
+                                 [](const RankCandidate& x, const RankCandidate& y) {
+                                     return x.score > y.score;
+                                 });
+                const int nC = static_cast<int>(cands.size());
+                if (std::getenv("RANKER_DEBUG") && rankSweeps <= 3) {
+                    std::fprintf(stderr,
+                                 "[ranker-dbg] sweep=%lld nC=%d top=%.4f mid=%.4f bot=%.4f "
+                                 "cand0=(t%d,a%d,b%d)\n",
+                                 rankSweeps, nC, cands.front().score, cands[nC / 2].score,
+                                 cands.back().score, cands.front().type, cands.front().a,
+                                 cands.front().b);
+                }
+                const int chunk = cfg.rankerTopK > 0
+                                      ? std::min(cfg.rankerTopK, nC)
+                                      : std::max(1, static_cast<int>(cfg.rankerTopFrac * nC));
+                bool anyImp = false;
+                int cursor = 0;
+                while (cursor < nC && postUsed < rankBudget) {
+                    const int end = std::min(nC, cursor + chunk);
+                    bool segImp = false;
+                    const long long scoreAt = postUsed;
+                    for (; cursor < end && postUsed < rankBudget; ++cursor) {
+                        const RankCandidate& cand = cands[cursor];
+                        BTree::Move mv;
+                        int rotMod = -1;
+                        fillRankFeatures(ctx, cand, fv);
+                        const uint64_t ckey = rankCandidateKey(cand);
+                        const auto fit = failed.find(ckey);
+                        if (fit != failed.end() && std::fabs(fit->second - cand.score) < 1e-4f) {
+                            ++rankSkipped;
+                            continue;
+                        }
+                        if (!applyRankCandidate(inst, tree, nodeOf, cand, &mv, &rotMod)) continue;
+                        tree.decode(inst, candPl);
+                        const Metrics pm = computeMetrics(inst, candPl, cw);
+                        ++postUsed;
+                        const bool imp = pm.cost < bestCost - 1e-12;
+                        if (cfg.postRanker == 4) online.update(fv, imp ? 1.0 : 0.0);
+                        if (imp) {
+                            applyImprovement(pm, candPl);
+                            pl = candPl;
+                            computeRankContext(inst, cw, pl, tree, ctx);
+                            failed.erase(ckey);
+                            anyImp = true;
+                            segImp = true;
+                            ++rankImprovements;
+                        } else {
+                            undoRankCandidate(tree, nodeOf, cand, &mv, rotMod);
+                            failed[ckey] = cand.score;
+                        }
+                        if (segImp && (cfg.rankerRefreshMin <= 1 ||
+                                       postUsed - scoreAt >= cfg.rankerRefreshMin)) {
+                            ++cursor;
+                            break;
+                        }
+                    }
+                    // If this chunk improved the layout, stop the sweep and
+                    // re-score on the new state.  Otherwise keep expanding into
+                    // the next chunk of the same ranked list (progressive
+                    // coverage, so a poor ranking degrades to a full sweep).
+                    if (segImp) break;
+                }
+                if (!anyImp) break;  // all candidates exhausted without improvement
+            }
+            if (std::getenv("RANKER_DEBUG")) {
+                std::fprintf(stderr,
+                             "[ranker] mode=%d families=%d topFrac=%.3g refresh=%d "
+                             "evals=%lld sweeps=%lld improvements=%lld skipped=%lld\n",
+                             cfg.postRanker, cfg.rankerFamilies, cfg.rankerTopFrac,
+                             cfg.rankerRefreshMin, postUsed - rankEvalsStart,
+                             rankSweeps, rankImprovements, rankSkipped);
+            }
+        }
 
         // Optional first phase: systematic pair swaps.  Cheap (n^2/2) and
         // complementary to insertion, because a swap moves two modules at once
@@ -557,6 +738,11 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                     }
                 }
             }
+        }
+        }  // cfg.logCandidates.empty()
+        if (res.postTrace.empty() || res.postTrace.back().first != postUsed ||
+            res.postTrace.back().second != bestCost) {
+            res.postTrace.emplace_back(postUsed, bestCost);
         }
     }
 

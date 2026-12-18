@@ -2,7 +2,7 @@ CXX      ?= g++
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra -Iinclude -static-libgcc -static-libstdc++
 LDFLAGS  ?=
 BIN      := bin
-SRC_CORE := src/instance.cpp src/btree.cpp src/cost.cpp src/sa.cpp src/parquet_sa.cpp src/sp_sa.cpp
+SRC_CORE := src/instance.cpp src/btree.cpp src/cost.cpp src/sa.cpp src/ranker.cpp src/parquet_sa.cpp src/sp_sa.cpp
 
 all: $(BIN)/floorplan.exe $(BIN)/test_floorplan.exe
 

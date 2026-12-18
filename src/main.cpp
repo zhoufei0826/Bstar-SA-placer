@@ -97,7 +97,7 @@ Algo parseAlgo(const std::string& s) {
 int main(int argc, char** argv) {
     try {
         SAConfig cfg;
-        std::string instancePath, instanceName, outCsv, tracePath, placementPath, configPath;
+        std::string instancePath, instanceName, outCsv, tracePath, placementPath, configPath, postTracePath;
         int seed = 1;
         bool quiet = false, doCheck = false;
         double outlineUtil = 0.0, outlinePen = 10.0;
@@ -136,6 +136,18 @@ int main(int argc, char** argv) {
                 else if (k == "post_mode") cfg.postMode = std::atoi(v.c_str());
                 else if (k == "post_components") cfg.postComponents = parsePostComponents(v);
                 else if (k == "post_swap_frac") cfg.postSwapFrac = std::atof(v.c_str());
+                else if (k == "post_ranker") cfg.postRanker = std::atoi(v.c_str());
+                else if (k == "ranker_families") cfg.rankerFamilies = std::atoi(v.c_str());
+                else if (k == "ranker_top_k") cfg.rankerTopK = std::atoi(v.c_str());
+                else if (k == "ranker_top_frac") cfg.rankerTopFrac = std::atof(v.c_str());
+                else if (k == "ranker_rank_frac") cfg.rankerRankFrac = std::atof(v.c_str());
+                else if (k == "ranker_lr") cfg.rankerLr = std::atof(v.c_str());
+                else if (k == "ranker_insert_top") cfg.rankerInsertTop = std::atoi(v.c_str());
+                else if (k == "ranker_refresh_min") cfg.rankerRefreshMin = std::atoi(v.c_str());
+                else if (k == "ranker_model") cfg.rankerModel = v;
+                else if (k == "log_candidates") cfg.logCandidates = v;
+                else if (k == "log_max") cfg.logMax = std::atoi(v.c_str());
+                else if (k == "log_families") cfg.logFamilies = std::atoi(v.c_str());
                 else if (k == "composite_mode") cfg.compositeMode = std::atoi(v.c_str());
                 else if (k == "adapt_start") cfg.adaptStart = std::atof(v.c_str());
                 else if (k == "trace_frac") cfg.traceFrac = std::atof(v.c_str());
@@ -189,10 +201,28 @@ int main(int argc, char** argv) {
             else if (a == "--post-mode") cfg.postMode = std::atoi(need("--post-mode").c_str());
             else if (a == "--post-components") cfg.postComponents = parsePostComponents(need("--post-components"));
             else if (a == "--post-swap-frac") cfg.postSwapFrac = std::atof(need("--post-swap-frac").c_str());
+            else if (a == "--post-ranker") {
+                std::string v = need("--post-ranker");
+                cfg.postRanker = (v == "random") ? 1 : (v == "guided") ? 2
+                               : (v == "learn") ? 3 : (v == "online") ? 4
+                               : std::atoi(v.c_str());
+            }
+            else if (a == "--ranker-families") cfg.rankerFamilies = std::atoi(need("--ranker-families").c_str());
+            else if (a == "--ranker-top-k") cfg.rankerTopK = std::atoi(need("--ranker-top-k").c_str());
+            else if (a == "--ranker-top-frac") cfg.rankerTopFrac = std::atof(need("--ranker-top-frac").c_str());
+            else if (a == "--ranker-rank-frac") cfg.rankerRankFrac = std::atof(need("--ranker-rank-frac").c_str());
+            else if (a == "--ranker-lr") cfg.rankerLr = std::atof(need("--ranker-lr").c_str());
+            else if (a == "--ranker-insert-top") cfg.rankerInsertTop = std::atoi(need("--ranker-insert-top").c_str());
+            else if (a == "--ranker-refresh-min") cfg.rankerRefreshMin = std::atoi(need("--ranker-refresh-min").c_str());
+            else if (a == "--ranker-model") cfg.rankerModel = need("--ranker-model");
+            else if (a == "--log-candidates") cfg.logCandidates = need("--log-candidates");
+            else if (a == "--log-max") cfg.logMax = std::atoi(need("--log-max").c_str());
+            else if (a == "--log-families") cfg.logFamilies = std::atoi(need("--log-families").c_str());
             else if (a == "--composite") cfg.compositeMode = std::atoi(need("--composite").c_str());
             else if (a == "--adapt-start") cfg.adaptStart = std::atof(need("--adapt-start").c_str());
             else if (a == "--out-csv") outCsv = need("--out-csv");
             else if (a == "--trace") tracePath = need("--trace");
+            else if (a == "--post-trace") postTracePath = need("--post-trace");
             else if (a == "--placement") placementPath = need("--placement");
             else if (a == "--config") { (void)need("--config"); }
             else if (a == "--quiet") quiet = true;
@@ -297,6 +327,15 @@ int main(int argc, char** argv) {
                              tp.p[2], tp.p[3], tp.accepted, tp.uses[0], tp.uses[1],
                              tp.uses[2], tp.uses[3]);
             }
+            std::fclose(f);
+        }
+
+        if (!postTracePath.empty()) {
+            FILE* f = std::fopen(postTracePath.c_str(), "w");
+            if (!f) throw std::runtime_error("cannot write " + postTracePath);
+            std::fprintf(f, "post_evals,cost\n");
+            for (const auto& pt : res.postTrace)
+                std::fprintf(f, "%lld,%.9g\n", pt.first, pt.second);
             std::fclose(f);
         }
 

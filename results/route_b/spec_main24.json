@@ -1,0 +1,29 @@
+{
+ "outdir": "results/route_b/main24",
+ "parts": "results/route_b/parts",
+ "workers": 16,
+ "runs": [
+  {
+   "name": "learn_insert",
+   "instances": [
+    "n300",
+    "n200"
+   ],
+   "seeds": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  }
+ ]
+}

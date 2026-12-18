@@ -1,0 +1,19 @@
+{
+  "outdir": "results/route_b/n200_8",
+  "parts": "results/route_b/parts",
+  "workers": 16,
+  "runs": [
+    {"name": "static_swap", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"},
+    {"name": "learn_reorder", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_ng.txt --ranker-families 1 --ranker-top-frac 1.0 --ranker-refresh-min 1000000000"},
+    {"name": "learn_t20", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_ng.txt --ranker-families 1 --ranker-top-frac 0.2 --ranker-refresh-min 1000000000"},
+    {"name": "guided_reorder", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker guided --ranker-families 1 --ranker-top-frac 1.0 --ranker-refresh-min 1000000000"},
+    {"name": "random_reorder", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker random --ranker-families 1 --ranker-top-frac 1.0 --ranker-refresh-min 1000000000"},
+    {"name": "online_reorder", "instances": ["n200"], "seeds": [1,2,3,4,5,6,7,8],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker online --ranker-lr 0.05 --ranker-families 1 --ranker-top-frac 1.0 --ranker-refresh-min 1000000000"}
+  ]
+}

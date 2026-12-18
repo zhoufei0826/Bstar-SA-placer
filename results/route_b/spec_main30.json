@@ -1,0 +1,71 @@
+{
+ "outdir": "results/route_b/main30",
+ "parts": "results/route_b/parts",
+ "workers": 16,
+ "runs": [
+  {
+   "name": "hs_f3",
+   "instances": [
+    "n300",
+    "n200",
+    "n100",
+    "n50",
+    "n30",
+    "n10",
+    "ami49",
+    "ami33",
+    "hp",
+    "xerox",
+    "apte"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 3 --ranker-top-frac 0.05 --ranker-refresh-min 1"
+  },
+  {
+   "name": "static_trace",
+   "instances": [
+    "n200",
+    "n300"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"
+  }
+ ],
+ "post_trace": true
+}

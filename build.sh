@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 mkdir -p bin
 CXX="${CXX:-g++}"
 FLAGS="-O2 -std=c++17 -Wall -Wextra -Iinclude -static-libgcc -static-libstdc++"
-CORE="src/instance.cpp src/btree.cpp src/cost.cpp src/sa.cpp src/parquet_sa.cpp src/sp_sa.cpp"
+CORE="src/instance.cpp src/btree.cpp src/cost.cpp src/sa.cpp src/ranker.cpp src/parquet_sa.cpp src/sp_sa.cpp"
 echo "[1/2] building bin/floorplan.exe"
 $CXX $FLAGS $CORE src/main.cpp -o bin/floorplan.exe
 echo "[2/2] building bin/test_floorplan.exe"

@@ -1,0 +1,19 @@
+{
+  "outdir": "results/route_b/combo",
+  "parts": "results/route_b/parts",
+  "workers": 16,
+  "runs": [
+    {"name": "top200", "instances": ["n200"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 200"},
+    {"name": "top1000", "instances": ["n200"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 1000"},
+    {"name": "random_f2", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker random --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"},
+    {"name": "guided_f2", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker guided --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"},
+    {"name": "online_f2", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker online --ranker-lr 0.05 --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"},
+    {"name": "learn_f1_rf25", "instances": ["n200", "n300"], "seeds": [1,2,3,4],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 1 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "outdir": "results/route_b/quick",
+  "parts": "results/route_b/parts",
+  "workers": 8,
+  "runs": [
+    {"name": "q_learn_t10", "instances": ["n200"], "seeds": [1],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model.txt --ranker-families 1 --ranker-top-frac 0.1"},
+    {"name": "q_learn_t20", "instances": ["n200"], "seeds": [1],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model.txt --ranker-families 1 --ranker-top-frac 0.2"},
+    {"name": "q_learn_t30", "instances": ["n200"], "seeds": [1],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model.txt --ranker-families 1 --ranker-top-frac 0.3"},
+    {"name": "q_learn_t50", "instances": ["n200"], "seeds": [1],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model.txt --ranker-families 1 --ranker-top-frac 0.5"},
+    {"name": "q_learn_t100", "instances": ["n200"], "seeds": [1],
+     "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model.txt --ranker-families 1 --ranker-top-frac 1.0"}
+  ]
+}
