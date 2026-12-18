@@ -185,3 +185,10 @@
 - [x] P0-9 汇总：`scripts/analyze_p0.py` → `results/p0/summary/`；
       总结报告 `results/p0/summary/P0_REPORT.md`。
 - [x] 新增测试：`testSOTABaselines`，总计 79/79 通过；全部 18370 次 P0 运行合法。
+- [x] 现代设计基准组（2026-12-17）：Ariane / BlackParrot / MemPool / NVDLA 转换，
+      10 方法 × 4 实例 × 20 种子（800 次），结果见 `results/modern/`。
+- [x] 学习型压缩候选排序（队友，2026-12-18）：`results/route_b/REPORT.md`；
+      注意此处的 “Route B” 指离线监督候选排序器（HistGradientBoosting，导出 C++ 树模型）
+      + 在线线性 logistic-SGD 消融，与第 2 节规划中的“路线 B（上下文 bandit）”命名不同。
+      main12 11 实例 12 种子 `learn_insert` 0.769514 vs `static_swap` 0.770289（p=1.2e-4）；
+      n200/n300 24 种子合并 p=0.0106；合成 n1000 压力测试 4/4 胜（−0.0141）。

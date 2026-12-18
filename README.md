@@ -34,11 +34,16 @@ placement. For fixed-outline runs the cost is
   selectable through a component bitmask.
 - Adaptive extensions: `best2` reward, prior-guided late adaptation with a probability band,
   composite perturbation, and stagnation restart.
+- Learned compaction (Route B): an offline gradient-boosted candidate ranker (41 features,
+  37 local/pair features, exported to a compact C++ tree model) that prioritizes swap,
+  insert, and swap+rotate candidates when the compaction budget is saturated; includes
+  random, hand-guided, and online logistic-SGD ablations.
 - Two additional baselines: a Parquet-style fast-SA schedule and a Sequence-Pair SA solver.
 - Benchmarks: MCNC 5 (`apte`, `xerox`, `hp`, `ami33`, `ami49`) + GSRC 6
   (`n10`, `n30`, `n50`, `n100`, `n200`, `n300`) + modern 4 (`ariane`, `blackparrot`,
-  `mempool`, `nvdla`). The main 11-instance table uses MCNC+GSRC; the modern group is
-  converted from open-source NanGate45 designs and evaluated separately.
+  `mempool`, `nvdla`) + synthetic large stress instances (`n500`, `n1000`).
+  The main 11-instance table uses MCNC+GSRC; the modern group is converted from open-source
+  NanGate45 designs and evaluated separately.
 - Evaluation: 30-seed main table, fixed-outline utilizations 0.10–0.8, `alpha` sweep and Pareto
   fronts, component ablation, compaction-budget sensitivity, anytime convergence traces, and
   paired Wilcoxon/Holm + Friedman/Nemenyi statistics.
@@ -62,6 +67,14 @@ placement. For fixed-outline runs the cost is
 Wilcoxon p = 0.413); `static_swap` is the best overall configuration. Systematic post-annealing
 compaction is the main quality lever, while adaptive operator selection reaches static-level
 performance when it is anchored by a good prior and a probability band.
+
+**Learned compaction (Route B).** On 11 instances × 12 seeds, `learn_insert` (learned
+insertion-candidate ranking followed by the full systematic swap fallback) improves the mean
+cost from 0.770289 (`static_swap`) to 0.769514 (−0.000775, 39/13 wins, Wilcoxon p = 1.2e-4).
+On n200/n300 with 24 seeds the combined delta is −0.001880 (p = 0.0106). On synthetic
+n1000 under a reduced 200k-evaluation stress budget it wins 4/4 seeds (−0.0141) and reaches
+the static final cost with about 1.9× fewer post-processing evaluations. Details are in
+Section 3.7 and `results/route_b/REPORT.md`.
 
 ---
 
@@ -175,6 +188,42 @@ insertion; `--post-mode 0` uses random greedy moves instead of the systematic pa
 
 Both baselines use the same instance loader, cost function, evaluation budget, `T0`
 calibration, and `--check` legality test as the B*-tree solver.
+
+### 2.10 Learned candidate ranking for compaction (Route B)
+
+The systematic swap pass evaluates all `n(n-1)/2` pairs before the insertion pass runs. On
+n200/n300 the 0.4E compaction budget is largely consumed by swaps; on larger instances a single
+all-pairs scan cannot even finish. Route B trains an **offline candidate ranker** that orders
+compaction moves so high-value candidates are evaluated first, then hands the remaining budget
+to the existing systematic swap/insert passes (same total budget as `static_swap`).
+
+- **Training data**: 9 instances (MCNC 5 + GSRC n10/n30/n50/n100) × 20 seeds = 180 runs;
+  1,356,428 candidate evaluations, 586 positives (0.043%). The logger records the SA-best state
+  and candidate labels via `--log-candidates`.
+- **Features**: 41 dimensions (module area/aspect, HPWL contribution, net degree, boundary/leaf
+  flags, position, target distance, tree depth/subtree ratios, pair distances, shared-net ratio,
+  candidate-type one-hot). The deployed model uses the 37 local/pair features (dropping
+  whitespace, log n, layout aspect, and raw cost for cross-size transfer).
+- **Model**: `HistGradientBoostingClassifier` (50 trees, depth ≤ 4, 15 leaves,
+  `class_weight=balanced`), exported to the compact text tree model
+  `results/route_b/ranker_model_small.txt` and evaluated directly in C++ (`src/ranker.cpp`).
+  Validation on held-out seeds: AUC 0.930, AP 0.0094, top-5% recall 0.635; on unseen n200/n300:
+  AUC 0.845–0.888, top-5% recall 0.35–0.48, lift 7–10×.
+- **Candidate representation**: candidates use module ids (not tree-node ids) and maintain
+  `nodeOf[module]`, so identities remain valid while earlier moves permute the tree.
+- **Ranked compaction**: hash-skip best-first — sort candidates by model score, evaluate in
+  order, memoize failed candidates by `(key, score)` and skip them while the score is unchanged,
+  re-score after an improvement, stop the ranked phase when the budget fraction is spent or all
+  candidates are skipped, then run the systematic swap/insert fallback.
+- **Candidate families**: `1` swap, `2` insert (reinsert a module under a parent module, optional
+  rotation), `4` swap + rotate. The best family depends on scale: insertion ranking wins on
+  n200/n300 (where swaps are already fully covered), while swap ranking wins on n500/n1000
+  (where swaps are budget-saturated).
+- **Ablations**: `--post-ranker random|guided|learn|online`; the online variant is a linear
+  logistic-SGD policy updated from candidate rewards. Related options:
+  `--ranker-families`, `--ranker-top-k`, `--ranker-top-frac`, `--ranker-rank-frac`,
+  `--ranker-insert-top`, `--ranker-refresh-min`, `--ranker-model`, `--log-candidates`,
+  `--log-max`, `--log-families`, `--post-trace`.
 
 ---
 
@@ -326,6 +375,76 @@ test, while both significantly beat `static_ref`, `baseline`, `eps0`, `parquet`,
 The modern group favors `hybrid_swap` slightly, whereas the 11-instance MCNC+GSRC table has
 `static_swap` ahead by 0.0007 (also not significant).
 
+### 3.7 Learned candidate ranking for compaction (Route B)
+
+All Route B runs use the same budget and `--check` as `static_swap`; the ranked phase is
+followed by the full systematic swap/insert fallback. Full details are in
+`results/route_b/REPORT.md`.
+
+**11 instances × 12 seeds (`main12`).** `learn_insert` (insertion candidates ranked by the
+offline model, `insertTop=100`, `rankFrac=0.25`, `topFrac=0.05`, `refresh=1`):
+
+| Group | `static_swap` | `learn_insert` | Delta | Wins/losses | Wilcoxon p |
+|---|---:|---:|---:|---:|---:|
+| overall (132 pairs) | 0.770289 | **0.769514** | **−0.000775** | 39/13 | **1.2e-4** |
+| n100+ (n100/n200/n300) | — | — | −0.001516 | — | 0.0135 |
+| small (other 8 instances) | — | — | −0.000497 | 17/1 | 0.0012 |
+
+Per-instance deltas: ami33 −0.00132 (p=0.031), n100 −0.00103 (p=0.0098), n200 −0.00212
+(p=0.151), n300 −0.00140 (p=0.339), xerox −0.00182, hp −0.00052, ami49 −0.00021,
+apte −0.00021, n50 −0.00009, n10 +0.00020, n30 0.00000. All 132 runs are legal.
+
+**n200/n300 with 24 seeds (`main24`).**
+
+| Instance | n | `static_swap` | `learn_insert` | Delta | Wins/losses | p |
+|---|---:|---:|---:|---:|---:|---:|
+| n200 | 24 | 0.762337 | 0.760577 | **−0.001759** | 15/9 | 0.0646 |
+| n300 | 24 | 0.763074 | 0.761074 | **−0.002001** | 14/10 | 0.0894 |
+| combined | 48 | — | — | **−0.001880** | 29/19 | **0.0106** |
+
+**Synthetic large instances (`n500`/`n1000`, 4 seeds, 200k evaluation stress budget).**
+The synthetic instances are generated by `scripts/gen_synthetic_gsrc.py` from the n300 module
+size/net-degree distributions.
+
+| Instance | `static_swap` | `learn_swap_only` | Delta | Wins | p |
+|---|---:|---:|---:|---:|---:|
+| n500 | 0.800412 | 0.798905 | −0.001507 | 2/4 | 0.875 |
+| n1000 | 1.110783 | 1.096649 | **−0.014133** | **4/4** | 0.125 |
+| combined | — | — | −0.007820 | 6/8 | 0.078 |
+
+On n1000 the static 80k post budget covers only ~84 nodes' pairs (<17% of swap pairs); the
+ranker scores all 499,500 swap pairs and prioritizes high-value candidates (post_gain 0.0981 vs
+0.0839). `learn_insert` does not dominate on these large instances (n500 +0.0017, n1000 −0.0060):
+the best candidate family depends on how budget-saturated the swap pass is.
+
+**Ablation (n200/n300, seeds 1–4, 8 pairs; `static_swap` = 0.762957).**
+
+| Variant | Delta vs `static_swap` | Wins | p |
+|---|---:|---:|---:|
+| learn insert top100 | **−0.003720** | 6/8 | 0.0547 |
+| random insert top100 | −0.003270 | 7/8 | 0.0547 |
+| guided insert top100 | −0.002418 | 6/8 | 0.25 |
+| online insert top100 (linear logistic SGD) | −0.001071 | 5/8 | 0.25 |
+| learn f1 (swap only) | −0.001134 | 4/8 | 0.547 |
+| learn f3 (swap + insert) | −0.002126 | 5/8 | 0.312 |
+| learn f5 (swap + swap+rotate) | +0.000884 | 2/8 | 0.312 |
+| learn f7 (swap + insert + swap+rotate) | −0.000635 | 5/8 | 0.383 |
+| learn insert top30 | −0.002586 | 4/8 | 0.461 |
+| learn insert top200 (n200 only) | −0.003603 | 4/4 | 0.125 |
+| learn swap-only, rankFrac=0.25 | −0.000246 | 4/8 | 0.844 |
+
+**Eval-to-target speed (post-trace, n200/n300 seeds 1–4).** In the 6/8 pairs where the learned
+run reaches or beats the static final cost, it needs 1/1.43–1/2.37 of the static post evaluations
+(mean ~1.9× fewer); e.g., n200 seed 1: 81,036 vs 161,648 (1.99×), n300 seed 3: 117,553 vs
+278,556 (2.37×). The post-gain AUC is higher for the learned variant in most pairs
+(n200 mean 1972 vs 1588; n300 mean 3350 vs 2968).
+
+**Limitations.** The 12/24-seed single-instance p-values on n200/n300 are 0.065/0.089
+(combined 48 pairs p=0.0106); `random insert` also gains, so the learned-ranker gain must be
+separated from the “insert-first” effect; n500/n1000 are synthetic and use a reduced 200k budget
+as a saturation stress test; the learned ranker adds wall-clock overhead (roughly 1.3–1.5× on
+n300).
+
 ---
 
 ## 4. Repository layout
@@ -335,13 +454,17 @@ The modern group favors `hybrid_swap` slightly, whereas the 11-instance MCNC+GSR
 ├─ data/
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49 (*.block + *.nets)
 │   ├─ gsrc/                   n10, n30, n50, n100, n200, n300 (*.hardblocks + *.nets + *.pl)
-│   └─ modern/                 ariane, blackparrot, mempool, nvdla (converted NanGate45 designs)
-├─ include/floorplan.h         core data structures and interfaces
+│   ├─ modern/                 ariane, blackparrot, mempool, nvdla (converted NanGate45 designs)
+│   └─ synthetic/              n500, n1000 (generated from n300 distributions, stress tests)
+├─ include/
+│   ├─ floorplan.h             core data structures and interfaces
+│   └─ ranker.h                candidate features, offline tree model, online policy
 ├─ src/
-│   ├─ instance.cpp            MCNC / GSRC benchmark readers
+│   ├─ instance.cpp            MCNC / GSRC / modern benchmark readers
 │   ├─ btree.cpp               B*-tree, contour decoder, operators (apply/undo)
 │   ├─ cost.cpp                legality check, HPWL, area/dead-space/cost
 │   ├─ sa.cpp                  SA driver: canonical groups, adaptive/hybrid, compaction
+│   ├─ ranker.cpp              learned candidate ranking for compaction (Route B)
 │   ├─ parquet_sa.cpp          Parquet-style fast-SA baseline
 │   ├─ sp_sa.cpp               Sequence-Pair SA baseline
 │   └─ main.cpp                single-run command-line driver
@@ -361,7 +484,15 @@ The modern group favors `hybrid_swap` slightly, whereas the 11-instance MCNC+GSR
 │   ├─ run_modern_all.py       modern-design benchmark suite driver
 │   ├─ analyze_modern.py       modern-design aggregation, paired tests, figures
 │   ├─ convert_macroplacement.py  MacroPlacement netlist -> repository format converter
-│   └─ convert_gsrc.py         UCSC/GSRC -> repository format converter (with selftest)
+│   ├─ convert_gsrc.py         UCSC/GSRC -> repository format converter (with selftest)
+│   ├─ gen_synthetic_gsrc.py   synthetic n500/n1000 generator
+│   ├─ collect_candidates.sh   candidate feature/label logging for ranker training
+│   ├─ collect_diag.sh         held-out diagnostic logging
+│   ├─ train_ranker.py         HistGradientBoosting training + text-tree export
+│   ├─ eval_ranker.py          offline ranking metrics (AUC/AP/top-k)
+│   ├─ run_route_b.py          Route B experiment runner (JSON specs)
+│   ├─ analyze_route_b.py      Route B paired statistics
+│   └─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
 ├─ results/
 │   ├─ main11/                 11-instance main table (20 seeds) + variants
 │   ├─ fixed_outline/          fixed-outline util 0.10/0.25 (960 runs)
@@ -369,6 +500,8 @@ The modern group favors `hybrid_swap` slightly, whereas the 11-instance MCNC+GSR
 │   ├─ p0/                     P0 suite: sota, fixed_outline 0.5-0.8, alpha, hybrid_ablation,
 │   │                          compaction_sensitivity, main30, summary/P0_REPORT.md
 │   ├─ modern/                 modern-design benchmark results + summary/
+│   ├─ route_b/                Route B learned compaction: REPORT.md, main12, main24,
+│   │                          large, traces, ablations, model files
 │   ├─ raw/                    early 10-instance and screening results
 │   └─ summary/                aggregate tables, figures
 ├─ docs/
@@ -412,6 +545,7 @@ adaptive probability constraints, SA invariants, determinism, and the two extra 
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block` (outline, module sizes, terminal coordinates) + `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks` (hardrectilinear rectangles) + `*.nets` + `*.pl` (terminal coordinates) |
 | Modern | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`, converted from MacroPlacement NanGate45 netlists |
+| Synthetic | n500(500), n1000(1000) | `*.hardblocks` + `*.nets` + `*.pl`, generated from n300 size/net-degree distributions |
 
 - MCNC data follows the classic `*.block` / `*.nets` layout; GSRC and modern data follow the
   UCSC bookshelf layout (`NumHardRectilinearBlocks`, `hardrectilinear`, `NetDegree`, `.pl`).
@@ -427,6 +561,9 @@ adaptive probability constraints, SA invariants, determinism, and the two extra 
   coordinates; nets are connected components of pin links projected onto hard macros and soft
   terminals; global nets with degree > 100 and nets without hard macros are dropped. See
   `data/modern/README.md` for the per-instance statistics and conversion rules.
+- The synthetic `n500` / `n1000` instances are generated by `scripts/gen_synthetic_gsrc.py`
+  by resampling module sizes and net degrees from n300; they are used as budget-saturation
+  stress tests in Route B (200k evaluation budget) and are not part of the main 11-instance table.
 - All algorithms read the same files; `A0` and `HPWL0` are computed once per instance and shared.
 
 ## 7. Usage
@@ -455,6 +592,8 @@ Common options:
 | `--n-ops 3\|4`, `--composite 1\|2\|3` | operator-set extensions |
 | `--restart-frac F`, `--reheat-frac F`, `--kick N`, `--restart-mode soft\|hard` | stagnation restart |
 | `--post-frac F`, `--post-mode 0\|1`, `--post-swap-frac F`, `--post-components MASK` | post-annealing compaction |
+| `--post-ranker random\|guided\|learn\|online`, `--ranker-families MASK`, `--ranker-top-frac F`, `--ranker-top-k N`, `--ranker-rank-frac F`, `--ranker-insert-top N`, `--ranker-refresh-min N`, `--ranker-model FILE` | learned candidate ranking for compaction (Route B) |
+| `--log-candidates FILE`, `--log-max N`, `--log-families MASK`, `--post-trace FILE` | candidate logging for training and post-compaction trace |
 | `--term-mode scale\|fixed` | terminal handling in HPWL |
 | `--trace F`, `--trace-stride N`, `--trace-frac F` | convergence/operator traces |
 | `--placement F` | write the best placement (module w h x y rot) |
@@ -479,6 +618,20 @@ python scripts/run_p0_all.py --stage all --workers 14
 # modern-design benchmark group (Ariane, BlackParrot, MemPool, NVDLA; 10 methods, 20 seeds)
 python scripts/run_modern_all.py --seeds 1-20 --workers 14
 python scripts/analyze_modern.py
+
+# Route B learned candidate ranking for compaction (single run)
+./bin/floorplan.exe --instance data/gsrc/n100.hardblocks --name n100 \
+  --algo static --seed 1 --config config/default.conf --probs 0.20,0.60,0.20 \
+  --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full \
+  --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt \
+  --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 \
+  --ranker-rank-frac 0.25 --ranker-insert-top 100 --check
+
+# Route B batch specs and ranker training
+python scripts/run_route_b.py --spec results/route_b/spec_main12.json
+python scripts/train_ranker.py --logs-dir results/route_b/logs \
+  --out-model results/route_b/ranker_model_small.txt \
+  --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global --final-all-seeds
 
 # aggregation and statistics
 python scripts/analyze_p0.py
@@ -508,3 +661,4 @@ python scripts/analyze_ablation.py
 | Core solver | C++17, g++ 16.2.0 (MSYS2 UCRT64), `-O2`, static C++ runtime |
 | Build | Makefile / build.sh / build.bat |
 | Experiments and analysis | Python 3.13.9 (Anaconda), pandas 2.3.3, NumPy 2.3.5, Matplotlib 3.10.6, SciPy 1.16.3 |
+| Ranker training | scikit-learn 1.7.2 (`HistGradientBoostingClassifier`); exported tree model is evaluated in C++ without runtime dependency |

@@ -42,6 +42,10 @@ INSTANCES = {
     "n300": "data/gsrc/n300.hardblocks",
     "n500": "data/synthetic/n500.hardblocks",
     "n1000": "data/synthetic/n1000.hardblocks",
+    "ariane": "data/modern/ariane.hardblocks",
+    "blackparrot": "data/modern/blackparrot.hardblocks",
+    "mempool": "data/modern/mempool.hardblocks",
+    "nvdla": "data/modern/nvdla.hardblocks",
 }
 
 

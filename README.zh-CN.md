@@ -29,11 +29,14 @@ cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
   算子选择）、`eps0`（强制 `eps = 0` 的消融）；
 - 退火后压缩：系统化两两交换、最佳插入、朝向遍历，通过组件位掩码选择；
 - 自适应扩展：`best2` 收益、先验引导的后期自适应与概率带宽、复合扰动、停滞重启；
+- 学习型压缩（Route B）：离线梯度提升候选排序器（41 维特征，使用 37 个局部/配对特征，
+  导出为紧凑 C++ 树模型），在压缩预算饱和时优先评估 swap、insert、swap+rotate 候选；
+  包含 random、手工 guided、在线 logistic-SGD 消融；
 - 两个额外基线：Parquet 风格 fast-SA 与 Sequence-Pair SA；
 - 基准：MCNC 5 个（`apte`、`xerox`、`hp`、`ami33`、`ami49`）+ GSRC 6 个
   （`n10`、`n30`、`n50`、`n100`、`n200`、`n300`）+ 现代设计 4 个
-  （`ariane`、`blackparrot`、`mempool`、`nvdla`）。主表使用 MCNC+GSRC 11 个实例；
-  现代设计组由开源 NanGate45 设计转换而来，单独评估。
+  （`ariane`、`blackparrot`、`mempool`、`nvdla`）+ 合成大规模压力实例（`n500`、`n1000`）。
+  主表使用 MCNC+GSRC 11 个实例；现代设计组由开源 NanGate45 设计转换而来，单独评估。
 - 评估：30 种子主表、固定轮廓 util 0.10–0.8、`alpha` 扫描与 Pareto 前沿、组件消融、
   压缩预算敏感性、anytime 收敛轨迹，以及配对 Wilcoxon/Holm + Friedman/Nemenyi 统计检验。
 
@@ -55,6 +58,12 @@ cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
 `static_swap` 与 `hybrid_swap` 统计打平（配对差 +0.00069，Wilcoxon p = 0.413）；
 `static_swap` 是总体最优配置。系统化退火后压缩是主要的质量杠杆，而自适应算子选择在先验良好
 且带概率带宽时可以达到静态水平。
+
+**学习型压缩（Route B）。** 在 11 实例 × 12 种子上，`learn_insert`（离线模型排序插入候选，
+随后接完整系统化 swap fallback）将平均 cost 从 0.770289（`static_swap`）降到 0.769514
+（−0.000775，胜 39/13，Wilcoxon p = 1.2e-4）。n200/n300 扩展到 24 种子后合并 delta 为
+−0.001880（p = 0.0106）；合成 n1000 在 200k 评价压力预算下 4/4 种子胜出（−0.0141），
+达到静态最终代价所需的后处理评价约减少 1.9×。详见 3.7 节与 `results/route_b/REPORT.md`。
 
 ---
 
@@ -159,6 +168,37 @@ SA 循环结束后恢复最优树，进入确定性爬山阶段，使用额外�
 
 两个基线使用与 B*-Tree 求解器相同的实例加载、代价函数、评价预算、`T0` 标定与 `--check`
 合法性检查。
+
+### 2.10 学习型压缩候选排序（Route B）
+
+系统化 swap 在插入阶段之前会遍历全部 `n(n-1)/2` 对模块。在 n200/n300 上 0.4E 压缩预算
+大部分被 swap 消耗；在更大实例上甚至一次全量 swap 扫描都跑不完。Route B 训练一个**离线
+候选排序器**，优先评估高价值压缩候选，再把剩余预算交给原有系统化 swap/insert
+（总预算与 `static_swap` 相同）。
+
+- **训练数据**：9 个实例（MCNC 5 + GSRC n10/n30/n50/n100）× 20 种子 = 180 次运行；
+  1,356,428 条候选评价，其中 586 条为正样本（0.043%）。通过 `--log-candidates` 记录
+  SA 最优状态与候选标签。
+- **特征**：41 维（模块面积/长宽比、HPWL 贡献、net degree、边界/叶子标记、位置、目标中心
+  距离、树深度/子树比例、pair 距离、共享 net 比例、候选类型 one-hot）。部署模型使用 37 个
+  局部/配对特征（去掉 whitespace、log n、布局长宽比与原始 cost，以改善跨规模泛化）。
+- **模型**：`HistGradientBoostingClassifier`（50 棵树，depth ≤ 4，15 leaves，
+  `class_weight=balanced`），导出为紧凑文本树模型
+  `results/route_b/ranker_model_small.txt`，由 C++（`src/ranker.cpp`）直接推理。
+  验证集（seeds 16–20）：AUC 0.930，AP 0.0094，top-5% recall 0.635；未见规模 n200/n300：
+  AUC 0.845–0.888，top-5% recall 0.35–0.48，lift 7–10×。
+- **候选表示**：以 module id（而非 tree node id）表示候选并维护 `nodeOf[module]`，避免同一次
+  扫描中先前 swap 置换节点后候选身份错位。
+- **排序压缩**：hash-skip best-first —— 按模型分数排序候选并顺序评估；失败候选按
+  `(key, score)` 记忆并在分数未变时跳过；改进后重新打分；预算比例耗尽或候选全部跳过时退出
+  ranked phase，交给原有系统化 swap/insert fallback。
+- **候选族**：`1` swap、`2` insert（把模块重新插入到父模块下，可选旋转）、`4` swap+rotate。
+  最优候选族与规模有关：n200/n300 上排序 insertion 最有效（swap 已被完整覆盖），
+  n500/n1000 上排序 swap 最有效（swap 预算饱和）。
+- **消融**：`--post-ranker random|guided|learn|online`；online 为基于候选奖励更新的线性
+  logistic-SGD 策略。相关选项：`--ranker-families`、`--ranker-top-k`、`--ranker-top-frac`、
+  `--ranker-rank-frac`、`--ranker-insert-top`、`--ranker-refresh-min`、`--ranker-model`、
+  `--log-candidates`、`--log-max`、`--log-families`、`--post-trace`。
 
 ---
 
@@ -304,6 +344,72 @@ Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.7
 二者在配对检验中打平，但都显著优于 `static_ref`、`baseline`、`eps0`、`parquet` 与 `sp`。
 现代组略微偏向 `hybrid_swap`，而 11 实例 MCNC+GSRC 主表中 `static_swap` 领先 0.0007（同样不显著）。
 
+### 3.7 学习型压缩候选排序（Route B）
+
+所有 Route B 运行与 `static_swap` 使用相同预算与 `--check`；ranked phase 之后接完整的
+系统化 swap/insert fallback。完整细节见 `results/route_b/REPORT.md`。
+
+**11 实例 × 12 种子（`main12`）。** `learn_insert`（离线模型排序 insertion 候选，
+`insertTop=100`、`rankFrac=0.25`、`topFrac=0.05`、`refresh=1`）：
+
+| 分组 | `static_swap` | `learn_insert` | Delta | 胜/负 | Wilcoxon p |
+|---|---:|---:|---:|---:|---:|
+| 总体（132 对） | 0.770289 | **0.769514** | **−0.000775** | 39/13 | **1.2e-4** |
+| n100+（n100/n200/n300） | — | — | −0.001516 | — | 0.0135 |
+| small（其余 8 实例） | — | — | −0.000497 | 17/1 | 0.0012 |
+
+逐实例 delta：ami33 −0.00132（p=0.031）、n100 −0.00103（p=0.0098）、n200 −0.00212
+（p=0.151）、n300 −0.00140（p=0.339）、xerox −0.00182、hp −0.00052、ami49 −0.00021、
+apte −0.00021、n50 −0.00009、n10 +0.00020、n30 0.00000。全部 132 次运行 legal。
+
+**n200/n300 扩展到 24 种子（`main24`）。**
+
+| 实例 | n | `static_swap` | `learn_insert` | Delta | 胜/负 | p |
+|---|---:|---:|---:|---:|---:|---:|
+| n200 | 24 | 0.762337 | 0.760577 | **−0.001759** | 15/9 | 0.0646 |
+| n300 | 24 | 0.763074 | 0.761074 | **−0.002001** | 14/10 | 0.0894 |
+| 合并 | 48 | — | — | **−0.001880** | 29/19 | **0.0106** |
+
+**合成大规模实例（`n500`/`n1000`，4 种子，200k 评价压力预算）。** 合成实例由
+`scripts/gen_synthetic_gsrc.py` 按 n300 的模块尺寸/net degree 分布重采样生成。
+
+| 实例 | `static_swap` | `learn_swap_only` | Delta | 胜 | p |
+|---|---:|---:|---:|---:|---:|
+| n500 | 0.800412 | 0.798905 | −0.001507 | 2/4 | 0.875 |
+| n1000 | 1.110783 | 1.096649 | **−0.014133** | **4/4** | 0.125 |
+| 合并 | — | — | −0.007820 | 6/8 | 0.078 |
+
+n1000 上 static 的 80k 后处理预算只能覆盖约前 84 个节点的 pair（<17% 的 swap 对）；排序器覆盖
+全部 499,500 个 swap 对并优先评估高价值候选（post_gain 0.0981 vs 0.0839）。`learn_insert`
+在大规模上不占优（n500 +0.0017，n1000 −0.0060）：最优候选族取决于 swap 阶段的预算饱和程度。
+
+**消融（n200/n300，seeds 1–4，8 对；`static_swap` = 0.762957）。**
+
+| 变体 | Delta vs `static_swap` | 胜 | p |
+|---|---:|---:|---:|
+| learn insert top100 | **−0.003720** | 6/8 | 0.0547 |
+| random insert top100 | −0.003270 | 7/8 | 0.0547 |
+| guided insert top100 | −0.002418 | 6/8 | 0.25 |
+| online insert top100（线性 logistic SGD） | −0.001071 | 5/8 | 0.25 |
+| learn f1（仅 swap） | −0.001134 | 4/8 | 0.547 |
+| learn f3（swap + insert） | −0.002126 | 5/8 | 0.312 |
+| learn f5（swap + swap+rotate） | +0.000884 | 2/8 | 0.312 |
+| learn f7（swap + insert + swap+rotate） | −0.000635 | 5/8 | 0.383 |
+| learn insert top30 | −0.002586 | 4/8 | 0.461 |
+| learn insert top200（仅 n200） | −0.003603 | 4/4 | 0.125 |
+| learn swap-only，rankFrac=0.25 | −0.000246 | 4/8 | 0.844 |
+
+**eval-to-target 加速（post-trace，n200/n300 seeds 1–4）。** 在 learn 最终达到或优于 static
+最终代价的 6/8 个配对中，learn 达到 static 最终代价所需的 post 评价为 static 的
+1/1.43–1/2.37（平均约少 1.9×）；例如 n200 seed 1：81,036 vs 161,648（1.99×），
+n300 seed 3：117,553 vs 278,556（2.37×）。post-gain AUC 在多数配对中 learn 更高
+（n200 均值 1972 vs 1588；n300 均值 3350 vs 2968）。
+
+**局限。** n200/n300 单实例 12/24 种子的 p 值为 0.065/0.089（合并 48 对 p=0.0106）；
+`random insert` 也有收益，需要把学习排序器的增益与“先做一轮 insertion”的效应区分开；
+n500/n1000 为合成数据且使用缩减的 200k 预算作为饱和压力测试；学习排序器带来额外
+wall-clock 开销（n300 约 1.3–1.5×）。
+
 ---
 
 ## 4. 目录结构
@@ -313,13 +419,17 @@ Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.7
 ├─ data/
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49（*.block + *.nets）
 │   ├─ gsrc/                   n10, n30, n50, n100, n200, n300（*.hardblocks + *.nets + *.pl）
-│   └─ modern/                 ariane, blackparrot, mempool, nvdla（转换的 NanGate45 设计）
-├─ include/floorplan.h         核心数据结构与接口
+│   ├─ modern/                 ariane, blackparrot, mempool, nvdla（转换的 NanGate45 设计）
+│   └─ synthetic/              n500, n1000（由 n300 分布生成的压力测试实例）
+├─ include/
+│   ├─ floorplan.h             核心数据结构与接口
+│   └─ ranker.h                候选特征、离线树模型、在线策略
 ├─ src/
-│   ├─ instance.cpp            MCNC / GSRC 基准读取
+│   ├─ instance.cpp            MCNC / GSRC / 现代设计基准读取
 │   ├─ btree.cpp               B*-Tree、轮廓解码、算子（apply/undo）
 │   ├─ cost.cpp                合法性检查、HPWL、面积/空白率/代价
 │   ├─ sa.cpp                  SA 驱动：规范组、自适应/hybrid、压缩
+│   ├─ ranker.cpp              学习型压缩候选排序（Route B）
 │   ├─ parquet_sa.cpp          Parquet 风格 fast-SA 基线
 │   ├─ sp_sa.cpp               Sequence-Pair SA 基线
 │   └─ main.cpp                单次运行命令行入口
@@ -339,7 +449,15 @@ Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.7
 │   ├─ run_modern_all.py       现代设计基准套件驱动
 │   ├─ analyze_modern.py       现代设计汇总、配对检验、图
 │   ├─ convert_macroplacement.py  MacroPlacement 网表到仓库格式的转换器
-│   └─ convert_gsrc.py         UCSC/GSRC 到仓库格式的转换器（含自检）
+│   ├─ convert_gsrc.py         UCSC/GSRC 到仓库格式的转换器（含自检）
+│   ├─ gen_synthetic_gsrc.py   n500/n1000 合成实例生成器
+│   ├─ collect_candidates.sh   训练候选特征/标签日志采集
+│   ├─ collect_diag.sh         留出实例诊断日志采集
+│   ├─ train_ranker.py         HistGradientBoosting 训练 + 文本树导出
+│   ├─ eval_ranker.py          离线排序指标（AUC/AP/top-k）
+│   ├─ run_route_b.py          Route B 实验运行器（JSON spec）
+│   ├─ analyze_route_b.py      Route B 配对统计
+│   └─ analyze_route_b_trace.py  Route B eval-to-target / post-trace 分析
 ├─ results/
 │   ├─ main11/                 11 实例主表（20 种子）+ 变体
 │   ├─ fixed_outline/          固定轮廓 util 0.10/0.25（960 次）
@@ -347,6 +465,8 @@ Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.7
 │   ├─ p0/                     P0 套件：sota、fixed_outline 0.5-0.8、alpha、hybrid_ablation、
 │   │                          compaction_sensitivity、main30、summary/P0_REPORT.md
 │   ├─ modern/                 现代设计基准结果 + summary/
+│   ├─ route_b/                Route B 学习型压缩：REPORT.md、main12、main24、
+│   │                          large、traces、消融、模型文件
 │   ├─ raw/                    早期 10 实例与筛选结果
 │   └─ summary/                汇总表、图
 ├─ docs/
@@ -389,6 +509,7 @@ make
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block`（轮廓、模块尺寸、端子坐标）+ `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks`（hardrectilinear 矩形）+ `*.nets` + `*.pl`（端子坐标） |
 | 现代设计 | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`，由 MacroPlacement NanGate45 网表转换 |
+| 合成实例 | n500(500), n1000(1000) | `*.hardblocks` + `*.nets` + `*.pl`，按 n300 尺寸/net degree 分布生成 |
 
 - MCNC 数据为经典 `*.block` / `*.nets` 布局；GSRC 与现代设计为 UCSC bookshelf 布局
   （`NumHardRectilinearBlocks`、`hardrectilinear`、`NetDegree`、`.pl`）。
@@ -401,6 +522,8 @@ make
   标准单元簇（soft macro）作为固定端子（初始坐标）；网络由 pin 连通分量投影到硬宏与软宏
   端子；度数 > 100 的全局网络与不含硬宏的网络被剔除。逐实例统计与转换规则见
   `data/modern/README.md`。
+- 合成实例 `n500` / `n1000` 由 `scripts/gen_synthetic_gsrc.py` 按 n300 的模块尺寸与 net degree
+  分布重采样生成；在 Route B 中作为预算饱和压力测试（200k 评价预算），不纳入 11 实例主表。
 - 所有算法读取同一份文件；`A0` 与 `HPWL0` 每个实例计算一次并共享。
 
 ## 7. 用法
@@ -429,6 +552,8 @@ make
 | `--n-ops 3\|4`、`--composite 1\|2\|3` | 算子集扩展 |
 | `--restart-frac F`、`--reheat-frac F`、`--kick N`、`--restart-mode soft\|hard` | 停滞重启 |
 | `--post-frac F`、`--post-mode 0\|1`、`--post-swap-frac F`、`--post-components MASK` | 退火后压缩 |
+| `--post-ranker random\|guided\|learn\|online`、`--ranker-families MASK`、`--ranker-top-frac F`、`--ranker-top-k N`、`--ranker-rank-frac F`、`--ranker-insert-top N`、`--ranker-refresh-min N`、`--ranker-model FILE` | 学习型压缩候选排序（Route B） |
+| `--log-candidates FILE`、`--log-max N`、`--log-families MASK`、`--post-trace FILE` | 训练候选日志与压缩阶段轨迹 |
 | `--term-mode scale\|fixed` | HPWL 端子处理 |
 | `--trace F`、`--trace-stride N`、`--trace-frac F` | 收敛 / 算子轨迹 |
 | `--placement F` | 写出最优布局（模块 w h x y rot） |
@@ -453,6 +578,20 @@ python scripts/run_p0_all.py --stage all --workers 14
 # 现代设计基准组（Ariane、BlackParrot、MemPool、NVDLA；10 方法，20 种子）
 python scripts/run_modern_all.py --seeds 1-20 --workers 14
 python scripts/analyze_modern.py
+
+# Route B 学习型压缩候选排序（单次运行）
+./bin/floorplan.exe --instance data/gsrc/n100.hardblocks --name n100 \
+  --algo static --seed 1 --config config/default.conf --probs 0.20,0.60,0.20 \
+  --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full \
+  --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt \
+  --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 \
+  --ranker-rank-frac 0.25 --ranker-insert-top 100 --check
+
+# Route B 批量 spec 与排序器训练
+python scripts/run_route_b.py --spec results/route_b/spec_main12.json
+python scripts/train_ranker.py --logs-dir results/route_b/logs \
+  --out-model results/route_b/ranker_model_small.txt \
+  --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global --final-all-seeds
 
 # 汇总与统计
 python scripts/analyze_p0.py
@@ -482,3 +621,4 @@ python scripts/analyze_ablation.py
 | 核心求解器 | C++17，g++ 16.2.0（MSYS2 UCRT64），`-O2`，静态 C++ 运行时 |
 | 构建 | Makefile / build.sh / build.bat |
 | 实验与分析 | Python 3.13.9（Anaconda），pandas 2.3.3，NumPy 2.3.5，Matplotlib 3.10.6，SciPy 1.16.3 |
+| 排序器训练 | scikit-learn 1.7.2（`HistGradientBoostingClassifier`）；导出的树模型由 C++ 直接推理，无运行时依赖 |
