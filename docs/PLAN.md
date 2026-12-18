@@ -192,3 +192,8 @@
       + 在线线性 logistic-SGD 消融，与第 2 节规划中的“路线 B（上下文 bandit）”命名不同。
       main12 11 实例 12 种子 `learn_insert` 0.769514 vs `static_swap` 0.770289（p=1.2e-4）；
       n200/n300 24 种子合并 p=0.0106；合成 n1000 压力测试 4/4 胜（−0.0141）。
+- [x] 现代设计组 × Route B/SOTA 对比矩阵（2026-12-18）：
+      零样本 `learn_insert` 在 30 种子下 0.5960 vs `static_swap` 0.5965（p=6.9e-6，2/4 Holm 显著），
+      优于 `random_insert`（p=0.0033）；预算 1.0E/0.5E/0.25E 均显著优于 `static_swap`；
+      eval-to-target 达到 static 最终代价的比例 69%、平均加速 2.16×；
+      留一现代设计领域适配不稳定优于零样本。结果见 `results/modern/summary/`。

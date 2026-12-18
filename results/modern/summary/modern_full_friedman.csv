@@ -1,0 +1,14 @@
+method,mean_rank,mean_cost
+learn_insert,2.0,0.59681605
+hybrid_swap,2.25,0.5956420124999999
+random_insert,3.0,0.5972273625
+static_swap,3.75,0.59747835
+learn_swap,5.0,0.5975714125
+static_post,6.5,0.6006519
+static_ref,7.75,0.6018465499999999
+adaptive_official,7.75,0.60373305
+adaptive_best2,7.75,0.6017619000000001
+baseline,10.25,0.6050214375
+eps0,10.25,0.6070723625
+parquet,12.25,0.61302145
+sp,12.5,0.6179818

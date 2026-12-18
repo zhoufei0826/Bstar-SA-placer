@@ -73,8 +73,11 @@ insertion-candidate ranking followed by the full systematic swap fallback) impro
 cost from 0.770289 (`static_swap`) to 0.769514 (−0.000775, 39/13 wins, Wilcoxon p = 1.2e-4).
 On n200/n300 with 24 seeds the combined delta is −0.001880 (p = 0.0106). On synthetic
 n1000 under a reduced 200k-evaluation stress budget it wins 4/4 seeds (−0.0141) and reaches
-the static final cost with about 1.9× fewer post-processing evaluations. Details are in
-Section 3.7 and `results/route_b/REPORT.md`.
+the static final cost with about 1.9× fewer post-processing evaluations. On the modern-design
+group (30 seeds, zero-shot with the MCNC/GSRC-trained model), `learn_insert` is 0.5960 vs
+0.5965 for `static_swap` (−0.000573, 72/38 wins, p = 6.9e-6; 2/4 instances Holm significant)
+and beats `random_insert` by −0.00030 (p = 0.0033). Details are in Section 3.7 and
+`results/route_b/REPORT.md`.
 
 ---
 
@@ -439,11 +442,84 @@ run reaches or beats the static final cost, it needs 1/1.43–1/2.37 of the stat
 278,556 (2.37×). The post-gain AUC is higher for the learned variant in most pairs
 (n200 mean 1972 vs 1588; n300 mean 3350 vs 2968).
 
+**Modern-design zero-shot results (Ariane, BlackParrot, MemPool, NVDLA; 30 seeds).**
+The ranker is trained only on MCNC/GSRC; the modern designs are unseen.
+
+| Method | ariane | blackparrot | mempool | nvdla | overall | time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `learn_insert` (Route B) | 0.6043 | 0.5920 | 0.5986 | 0.5889 | **0.5960** | 80.7 |
+| `hybrid_swap` | 0.6033 | 0.5934 | 0.5983 | 0.5899 | 0.5962 | 79.8 |
+| `random_insert` | 0.6046 | 0.5925 | 0.5990 | 0.5889 | 0.5963 | 78.2 |
+| `static_swap` | 0.6045 | 0.5929 | 0.5997 | 0.5890 | 0.5965 | 82.1 |
+| `learn_swap` (Route B) | 0.6045 | 0.5929 | 0.6002 | 0.5890 | 0.5966 | 81.7 |
+| `static_ref` | 0.6063 | 0.5987 | 0.6081 | 0.5905 | 0.6009 | 60.2 |
+| `parquet` | 0.6188 | 0.6135 | 0.6211 | 0.5958 | 0.6123 | 64.5 |
+| `sp` | 0.6293 | 0.6080 | 0.6163 | 0.6189 | 0.6181 | 72.4 |
+
+Paired tests (30 seeds, 120 pairs):
+
+- `learn_insert` vs `static_swap`: −0.000573, 95% CI [−0.000788, −0.000359], dz = −0.479,
+  rank-biserial = −0.494, 72/38 wins, p = 6.9e-6, 2/4 instances Holm significant
+  (blackparrot −0.00094, p = 8e-4; mempool −0.00115, p = 9e-5; ariane −0.00014, p = 0.61;
+  nvdla −0.00007, p = 0.61);
+- `learn_insert` vs `random_insert`: −0.00030, 61/36 wins, p = 0.0033, dz = −0.254;
+- `learn_insert` vs `hybrid_swap`: −0.00027, 64/56 wins, p = 0.755 (tie);
+- `hybrid_swap` vs `static_swap`: −0.00030, 58/62 wins, p = 0.626 (tie);
+- `random_insert` vs `static_swap`: −0.000273, p = 0.0035, 1/4 instances Holm significant;
+- `learn_swap` vs `static_swap`: +0.000108, p = 0.053 (neutral);
+- `parquet` vs `static_swap`: +0.01576, p = 4.7e-19, 4/4 significant;
+- `sp` vs `static_swap`: +0.02161, p = 2e-21, 4/4 significant.
+
+Friedman/Nemenyi (8 methods, 30 seeds): chi2 = 22.92, p = 1.8e-3, CD = 5.25; mean ranks:
+`learn_insert` 1.75, `random_insert` 2.75, `hybrid_swap` 3.00, `static_swap` 3.50,
+`learn_swap` 4.00, `static_ref` 6.00, `parquet` 7.50, `sp` 7.50.
+
+**Budget saturation on modern designs (20 seeds).** Budget fractions are relative to the
+per-instance auto budget `100000 + 2000*n`.
+
+| Budget | `static_swap` | `learn_insert` | `random_insert` | `learn_swap` | `learn_insert` vs `static_swap` |
+|---|---:|---:|---:|---:|---:|
+| 1.00E | 0.5975 | 0.5968 | 0.5972 | 0.5976 | −0.00066 (47/25, p=2.1e-4) |
+| 0.50E | 0.6054 | 0.6044 | 0.6049 | 0.6054 | −0.00098 (60/18, p=2.0e-7) |
+| 0.25E | 0.6189 | 0.6183 | 0.6189 | 0.6190 | −0.00056 (53/27, p=0.0103) |
+
+`learn_insert` is the only method that stays significantly better than `static_swap` at all
+three budgets; `random_insert` loses its gain at 0.25E (p=0.939). Mean runtime at 1.0E:
+`static_swap` 69.3s, `learn_insert` 80.2s (~1.16×), `random_insert` 79.0s, `learn_swap` 82.0s.
+
+**Eval-to-target on modern designs (20 seeds, 80 pairs).**
+
+| Variant | reached static final | mean speedup | AUC static | AUC learn |
+|---|---:|---:|---:|---:|
+| `learn_insert` | 69% | 2.16× | 843 | 827 |
+| `random_insert` | 64% | 1.57× | 844 | 716 |
+| `learn_swap` | 51% | 6.26× | 838 | 863 |
+
+Per-instance `learn_insert`: ariane 60% reached / 3.18×; blackparrot 75% / 2.39×;
+mempool 75% / 1.79×; nvdla 65% / 1.38×.
+
+**Domain adaptation (leave-one-design-out, seeds 1–10).** Models trained on candidate logs of
+three modern designs (seeds 1–3, insert family) and evaluated on the held-out design:
+
+| Held-out | `static_swap` | zero-shot `learn_insert` | adapted `learn_insert` | adapted vs zero-shot | adapted vs static |
+|---|---:|---:|---:|---:|---:|
+| ariane | 0.6061 | 0.6055 | 0.6061 | +0.00061 (p=0.063) | +0.00007 (p=0.945) |
+| blackparrot | 0.5939 | 0.5922 | 0.5924 | +0.00017 (p=0.322) | −0.00152 (p=0.0039) |
+| mempool | 0.6004 | 0.5996 | 0.5989 | −0.00071 (p=0.557) | −0.00149 (p=0.027) |
+| nvdla | 0.5915 | 0.5913 | 0.5913 | −0.00002 (p=0.625) | −0.00021 (p=0.359) |
+
+Zero-shot transfer is already strong; leave-one-design-out adaptation with only 3 seeds per
+design is not consistently better (worse on ariane/blackparrot, better on mempool, tie on
+nvdla), so the zero-shot MCNC/GSRC ranker is used for the main modern comparison. More modern
+training logs may help but are not required.
+
 **Limitations.** The 12/24-seed single-instance p-values on n200/n300 are 0.065/0.089
-(combined 48 pairs p=0.0106); `random insert` also gains, so the learned-ranker gain must be
-separated from the “insert-first” effect; n500/n1000 are synthetic and use a reduced 200k budget
-as a saturation stress test; the learned ranker adds wall-clock overhead (roughly 1.3–1.5× on
-n300).
+(combined 48 pairs p=0.0106); `random insert` also gains on MCNC/GSRC, so the learned-ranker
+gain must be separated from the “insert-first” effect; n500/n1000 are synthetic and use a
+reduced 200k budget as a saturation stress test; the learned ranker adds wall-clock overhead
+(roughly 1.3–1.5× on n300, ~1.16× on the modern group); the modern-design group is a
+macro-only projection of NanGate45 netlists and is not directly comparable to full
+Circuit Training proxy-cost results.
 
 ---
 
@@ -492,14 +568,19 @@ n300).
 │   ├─ eval_ranker.py          offline ranking metrics (AUC/AP/top-k)
 │   ├─ run_route_b.py          Route B experiment runner (JSON specs)
 │   ├─ analyze_route_b.py      Route B paired statistics
-│   └─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
+│   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
+│   ├─ run_modern_route_b.py   Route B on modern designs: full/reduced budgets + traces
+│   ├─ analyze_modern_route_b.py  modern Route B stats, budget saturation, eval-to-target
+│   └─ run_modern_domain_adapt.py  leave-one-design-out modern ranker adaptation
 ├─ results/
 │   ├─ main11/                 11-instance main table (20 seeds) + variants
 │   ├─ fixed_outline/          fixed-outline util 0.10/0.25 (960 runs)
 │   ├─ ablation/               component ablation summary + raw/ (30 seeds)
 │   ├─ p0/                     P0 suite: sota, fixed_outline 0.5-0.8, alpha, hybrid_ablation,
 │   │                          compaction_sensitivity, main30, summary/P0_REPORT.md
-│   ├─ modern/                 modern-design benchmark results + summary/
+│   ├─ modern/                 modern-design results: base 20-seed CSVs, route_b/ (Route B
+│   │                          full/reduced + traces), route_b_s30/, s30/, route_b_da/,
+│   │                          summary/ (tables, figures, eval-to-target, budget saturation)
 │   ├─ route_b/                Route B learned compaction: REPORT.md, main12, main24,
 │   │                          large, traces, ablations, model files
 │   ├─ raw/                    early 10-instance and screening results
@@ -633,6 +714,14 @@ python scripts/train_ranker.py --logs-dir results/route_b/logs \
   --out-model results/route_b/ranker_model_small.txt \
   --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global --final-all-seeds
 
+# Route B on modern designs: zero-shot full/reduced budgets, 30-seed extension, domain adaptation
+python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
+  --budgets 1.0 --seeds 1-20 --workers 14 --traces --out-dir results/modern/route_b
+python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
+  --budgets 0.5,0.25 --seeds 1-20 --workers 14 --out-dir results/modern/route_b
+python scripts/analyze_modern_route_b.py
+python scripts/run_modern_domain_adapt.py --collect-seeds 1-3 --eval-seeds 1-10 --workers 14
+
 # aggregation and statistics
 python scripts/analyze_p0.py
 python scripts/analyze_ablation.py
@@ -652,7 +741,7 @@ python scripts/analyze_ablation.py
 | Exploration floor | `eps = 0.05` (`eps0` forces 0) |
 | Static probabilities | `0.20 / 0.60 / 0.20` (`config/static_probs.conf`) |
 | Tuning / test split | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
-| Seeds | 20 for `results/main11` and `results/modern`; 30 for P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
+| Seeds | 20 for `results/main11` and the base `results/modern` table; 30 for the modern Route B key comparison (`s30`/`route_b_s30`); 30 for P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
 
 ## 9. Environment
 
