@@ -287,6 +287,34 @@ static void testAdaptiveHandMath() {
     CHECK(nearly(p[0] + p[1] + p[2], 1.0), "probabilities sum to 1");
 }
 
+static void testModernData(const std::string& dataDir) {
+    std::printf("testModernData\n");
+    struct Spec {
+        const char* name;
+        int n;
+        int m;
+        int nets;
+    };
+    const Spec specs[] = {
+        {"ariane", 133, 107, 578},
+        {"blackparrot", 220, 203, 8961},
+        {"mempool", 324, 311, 15116},
+        {"nvdla", 128, 219, 4056},
+    };
+    for (const auto& sp : specs) {
+        std::string path = dataDir + "/modern/" + sp.name + ".hardblocks";
+        Instance inst = loadInstance(path, sp.name);
+        char buf[160];
+        std::snprintf(buf, sizeof(buf), "%s: n=%d", sp.name, inst.n);
+        CHECK(inst.n == sp.n, buf);
+        std::snprintf(buf, sizeof(buf), "%s: m=%d", sp.name, inst.m);
+        CHECK(inst.m == sp.m, buf);
+        std::snprintf(buf, sizeof(buf), "%s: nets=%d", sp.name, inst.numNets());
+        CHECK(inst.numNets() == sp.nets, buf);
+        CHECK(inst.totalArea > 0.0, "modern: positive total area");
+    }
+}
+
 int main(int argc, char** argv) {
     std::string dataDir = argc > 1 ? argv[1] : "../data";
     std::printf("=== floorplan tests (data: %s) ===\n", dataDir.c_str());
@@ -300,6 +328,7 @@ int main(int argc, char** argv) {
     testAdaptiveHandMath();
     testSARuns(dataDir);
     testSOTABaselines(dataDir);
+    testModernData(dataDir);
     std::printf("=== %d passed, %d failed ===\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }

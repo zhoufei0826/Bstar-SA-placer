@@ -1,0 +1,19 @@
+{
+  "canvas_w": 2127.922,
+  "canvas_area": 3107980.70990303,
+  "name": "nvdla",
+  "source_netlist": "netlist.pb.txt",
+  "source_plc": "initial.plc",
+  "hard_macros": 128,
+  "soft_macro_terminals": 219,
+  "port_terminals": 0,
+  "terminals": 219,
+  "nets": 4056,
+  "pins": 12331,
+  "max_net_degree_filter": 100,
+  "dropped_high_degree_nets": 1,
+  "dropped_no_hard_nets": 997,
+  "hard_macro_area": 2325682.688,
+  "hard_macro_utilization": 0.7482937975096254,
+  "parse_seconds": 2.16
+}

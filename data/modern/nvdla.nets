@@ -1,0 +1,16389 @@
+NumNets : 4056
+NumPins : 12331
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 3
+m0
+m1
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 2
+m0
+t0
+NetDegree : 9
+m1
+t1
+t68
+t81
+t84
+t89
+t98
+t113
+t180
+NetDegree : 3
+m1
+m3
+t1
+NetDegree : 3
+m1
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 4
+m1
+m2
+m3
+t1
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 2
+m2
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 3
+m2
+m3
+t50
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m3
+t68
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 2
+m44
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 3
+m44
+m45
+t102
+NetDegree : 4
+m44
+m46
+m47
+t102
+NetDegree : 4
+m44
+m46
+m47
+t102
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 3
+m45
+m47
+t124
+NetDegree : 2
+m45
+t124
+NetDegree : 2
+m45
+t124
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 2
+m46
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 3
+m46
+m47
+t148
+NetDegree : 2
+m47
+t170
+NetDegree : 25
+m88
+m89
+m90
+m91
+t2
+t15
+t18
+t65
+t76
+t78
+t94
+t98
+t102
+t105
+t113
+t137
+t142
+t150
+t154
+t173
+t184
+t188
+t192
+t202
+t210
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 2
+m88
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 5
+m88
+m89
+m90
+m91
+t192
+NetDegree : 5
+m88
+m89
+m90
+m91
+t192
+NetDegree : 4
+m88
+m89
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 5
+m88
+m89
+m90
+m91
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 3
+m88
+m89
+t192
+NetDegree : 5
+m88
+m89
+m90
+m91
+t192
+NetDegree : 5
+m88
+m89
+m90
+m91
+t192
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m89
+t202
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 2
+m90
+t2
+NetDegree : 3
+m91
+t18
+t202
+NetDegree : 19
+m100
+m101
+m102
+m103
+t15
+t34
+t43
+t44
+t45
+t62
+t81
+t84
+t89
+t121
+t150
+t152
+t207
+t210
+t216
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 4
+m100
+m101
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m102
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 2
+m100
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 4
+m100
+m102
+m103
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 3
+m100
+m101
+t34
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m101
+t43
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 2
+m102
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 3
+m102
+m103
+t44
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m103
+t45
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 2
+m104
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 3
+m104
+m105
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 4
+m104
+m105
+m106
+t46
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 3
+m105
+m107
+t47
+NetDegree : 2
+m105
+t47
+NetDegree : 2
+m105
+t47
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 3
+m106
+m107
+t48
+NetDegree : 3
+m106
+m107
+t48
+NetDegree : 3
+m106
+m107
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m106
+t48
+NetDegree : 2
+m107
+t49
+NetDegree : 2
+m107
+t49
+NetDegree : 2
+m107
+t49
+NetDegree : 2
+m107
+t49
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 2
+m108
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 4
+m108
+m110
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m108
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 4
+m108
+m109
+m111
+t51
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 3
+m109
+m111
+t52
+NetDegree : 2
+m109
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 3
+m109
+m110
+t52
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 50
+m110
+t23
+t30
+t46
+t48
+t51
+t53
+t55
+t57
+t59
+t60
+t66
+t67
+t69
+t74
+t75
+t79
+t86
+t87
+t91
+t93
+t94
+t96
+t99
+t100
+t107
+t110
+t116
+t119
+t121
+t126
+t127
+t128
+t132
+t136
+t140
+t144
+t146
+t147
+t153
+t154
+t159
+t160
+t162
+t164
+t172
+t178
+t179
+t182
+t186
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 2
+m110
+t53
+NetDegree : 16
+m112
+m113
+m114
+m115
+t6
+t20
+t55
+t56
+t57
+t58
+t70
+t71
+t111
+t121
+t134
+t165
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 2
+m112
+t55
+NetDegree : 3
+m112
+m113
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 4
+m112
+m113
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m113
+t55
+NetDegree : 3
+m112
+m113
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m113
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m112
+m114
+t55
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 2
+m113
+t56
+NetDegree : 2
+m113
+t56
+NetDegree : 2
+m113
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 2
+m113
+t56
+NetDegree : 3
+m113
+m115
+t56
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m114
+t57
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m115
+t58
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 2
+m116
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 3
+m116
+m117
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 5
+m116
+m117
+m118
+m119
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 4
+m116
+m117
+m118
+t59
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m117
+t64
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 2
+m118
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 3
+m118
+m119
+t69
+NetDegree : 5
+m119
+t59
+t62
+t64
+t72
+NetDegree : 2
+m119
+t72
+NetDegree : 2
+m119
+t72
+NetDegree : 2
+m119
+t72
+NetDegree : 2
+m119
+t72
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 2
+m120
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 4
+m120
+m121
+m123
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 4
+m120
+m121
+m123
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 4
+m120
+m121
+m123
+t73
+NetDegree : 4
+m120
+m121
+m123
+t73
+NetDegree : 4
+m120
+m121
+m123
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m120
+m121
+t73
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 3
+m121
+m123
+t77
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 2
+m122
+t82
+NetDegree : 10
+m124
+m125
+m126
+m127
+t91
+t92
+t95
+t97
+t101
+t108
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 2
+m124
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 3
+m124
+m125
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 4
+m124
+m125
+m126
+t92
+NetDegree : 2
+m125
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 3
+m125
+m127
+t95
+NetDegree : 5
+m126
+m127
+t97
+t101
+t130
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 2
+m126
+t97
+NetDegree : 7
+m126
+m127
+t92
+t95
+t97
+t101
+t131
+NetDegree : 11
+m4
+m5
+m6
+t6
+t63
+t91
+t103
+t106
+t109
+t119
+t131
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 2
+m4
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 12
+m4
+m5
+m6
+m7
+t6
+t85
+t91
+t103
+t108
+t109
+t112
+t119
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 4
+m4
+m5
+m7
+t103
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 3
+m5
+m7
+t106
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 2
+m6
+t109
+NetDegree : 8
+m6
+t57
+t79
+t85
+t99
+t108
+t109
+t119
+NetDegree : 2
+m7
+t112
+NetDegree : 2
+m7
+t112
+NetDegree : 2
+m7
+t112
+NetDegree : 2
+m7
+t112
+NetDegree : 2
+m7
+t112
+NetDegree : 2
+m7
+t112
+NetDegree : 13
+m8
+m9
+m10
+m11
+t66
+t70
+t85
+t91
+t108
+t115
+t117
+t118
+t120
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 2
+m8
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 5
+m8
+m9
+m10
+m11
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m8
+m9
+t115
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 3
+m9
+m11
+t117
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 2
+m10
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 3
+m10
+m11
+t118
+NetDegree : 9
+m12
+m13
+m14
+t6
+t83
+t122
+t123
+t125
+t155
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 2
+m12
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 4
+m12
+m13
+m14
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 5
+m12
+m13
+m14
+m15
+t122
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 3
+m13
+m15
+t123
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m14
+t125
+NetDegree : 2
+m15
+t129
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 2
+m16
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 5
+m16
+m17
+m18
+m19
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 3
+m16
+m17
+t130
+NetDegree : 8
+m17
+m18
+m19
+t122
+t130
+t131
+t133
+t135
+NetDegree : 3
+m17
+m19
+t131
+NetDegree : 3
+m17
+m19
+t131
+NetDegree : 3
+m17
+m19
+t131
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m18
+t133
+NetDegree : 2
+m19
+t135
+NetDegree : 2
+m19
+t135
+NetDegree : 2
+m19
+t135
+NetDegree : 2
+m19
+t135
+NetDegree : 2
+m19
+t135
+NetDegree : 12
+m20
+m21
+m22
+m23
+t6
+t83
+t85
+t108
+t138
+t139
+t143
+t145
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 2
+m20
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 4
+m20
+m21
+m23
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 3
+m20
+m21
+t138
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m21
+t139
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 2
+m22
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 3
+m22
+m23
+t143
+NetDegree : 13
+m24
+m25
+t6
+t20
+t71
+t83
+t108
+t111
+t125
+t134
+t149
+t151
+t165
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 11
+m24
+m25
+m26
+m27
+t70
+t83
+t149
+t151
+t155
+t158
+t204
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 2
+m24
+t149
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 4
+m25
+m26
+m27
+t151
+NetDegree : 2
+m25
+t151
+NetDegree : 2
+m25
+t151
+NetDegree : 2
+m25
+t151
+NetDegree : 2
+m25
+t151
+NetDegree : 2
+m25
+t151
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 2
+m26
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 3
+m26
+m27
+t155
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m27
+t158
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 2
+m28
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m28
+m29
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 4
+m28
+m29
+m31
+t161
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 3
+m29
+m31
+t163
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m30
+t166
+NetDegree : 2
+m31
+t167
+NetDegree : 16
+m32
+m33
+m34
+m35
+t81
+t88
+t90
+t104
+t141
+t168
+t169
+t171
+t174
+t180
+t209
+t217
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 3
+m32
+m34
+t168
+NetDegree : 4
+m32
+m34
+m35
+t168
+NetDegree : 4
+m32
+m34
+m35
+t168
+NetDegree : 3
+m32
+m34
+t168
+NetDegree : 4
+m32
+m34
+m35
+t168
+NetDegree : 3
+m32
+m34
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 3
+m32
+m33
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 2
+m32
+t168
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 3
+m33
+m35
+t169
+NetDegree : 2
+m33
+t169
+NetDegree : 4
+m33
+m34
+m35
+t169
+NetDegree : 4
+m33
+m34
+m35
+t169
+NetDegree : 4
+m33
+m34
+m35
+t169
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 2
+m34
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 3
+m34
+m35
+t171
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 2
+m36
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 7
+m36
+m38
+m39
+t175
+t177
+t180
+t183
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 3
+m36
+m37
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 4
+m36
+m37
+m38
+t175
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 2
+m37
+t177
+NetDegree : 7
+m38
+m39
+t27
+t88
+t175
+t181
+t183
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m38
+t181
+NetDegree : 2
+m39
+t183
+NetDegree : 2
+m39
+t183
+NetDegree : 2
+m39
+t183
+NetDegree : 2
+m39
+t183
+NetDegree : 2
+m39
+t183
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 11
+m40
+m42
+t49
+t81
+t84
+t88
+t90
+t98
+t141
+t185
+t191
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 11
+m40
+m42
+m43
+t84
+t88
+t98
+t180
+t185
+t187
+t209
+t217
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 5
+m40
+m41
+m42
+m43
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 5
+m40
+m41
+m42
+m43
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 5
+m40
+m41
+m42
+m43
+t185
+NetDegree : 5
+m40
+m41
+m42
+m43
+t185
+NetDegree : 4
+m40
+m42
+m43
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 4
+m40
+m41
+m42
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 2
+m40
+t185
+NetDegree : 5
+m40
+m41
+m42
+m43
+t185
+NetDegree : 3
+m40
+m41
+t185
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 3
+m41
+m43
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m41
+t187
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 2
+m42
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 3
+m42
+m43
+t189
+NetDegree : 2
+m43
+t191
+NetDegree : 16
+m48
+m49
+m50
+m51
+t20
+t61
+t70
+t71
+t111
+t134
+t165
+t176
+t193
+t194
+t195
+t196
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 2
+m48
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 5
+m48
+m49
+m50
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 4
+m48
+m49
+m51
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 3
+m48
+m49
+t193
+NetDegree : 4
+m49
+m50
+m51
+t194
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 2
+m50
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 3
+m50
+m51
+t195
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m51
+t196
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 3
+m52
+m53
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 2
+m52
+t197
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 3
+m53
+m55
+t198
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 2
+m54
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 3
+m54
+m55
+t199
+NetDegree : 10
+m56
+m57
+m58
+m59
+t54
+t197
+t200
+t201
+t203
+t205
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 2
+m56
+t200
+NetDegree : 5
+m56
+m57
+m58
+m59
+t200
+NetDegree : 5
+m56
+m57
+m58
+m59
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 3
+m56
+m57
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 4
+m56
+m57
+m59
+t200
+NetDegree : 2
+m57
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 3
+m57
+m59
+t201
+NetDegree : 9
+m58
+m59
+t7
+t25
+t80
+t176
+t197
+t203
+t205
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 4
+m58
+t54
+t190
+t203
+NetDegree : 7
+m58
+m59
+t7
+t176
+t200
+t201
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 2
+m58
+t203
+NetDegree : 16
+m60
+m61
+m62
+m63
+m92
+t7
+t25
+t31
+t35
+t80
+t176
+t197
+t206
+t208
+t211
+t212
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 2
+m60
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 3
+m60
+m61
+t206
+NetDegree : 6
+m61
+t7
+t10
+t80
+t208
+t212
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 2
+m62
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 3
+m62
+m63
+t211
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 2
+m63
+t212
+NetDegree : 16
+m64
+m65
+m66
+m67
+t81
+t84
+t88
+t89
+t98
+t113
+t157
+t180
+t213
+t214
+t215
+t218
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 4
+m64
+m65
+m67
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 2
+m64
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 4
+m64
+m66
+m67
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m64
+m65
+t213
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 3
+m65
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 4
+m65
+m66
+m67
+t214
+NetDegree : 2
+m65
+t214
+NetDegree : 2
+m65
+t214
+NetDegree : 2
+m65
+t214
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 2
+m66
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 3
+m66
+m67
+t215
+NetDegree : 2
+m67
+t218
+NetDegree : 14
+m68
+m69
+m70
+m71
+t3
+t4
+t5
+t8
+t16
+t88
+t90
+t180
+t209
+t217
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 2
+m68
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 4
+m68
+m69
+m70
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m68
+m69
+t3
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 3
+m69
+m71
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m69
+t4
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 2
+m70
+t5
+NetDegree : 3
+m70
+m71
+t5
+NetDegree : 3
+m70
+m71
+t5
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 2
+m71
+t8
+NetDegree : 11
+m72
+m73
+m75
+t9
+t11
+t12
+t13
+t16
+t88
+t180
+t217
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 2
+m72
+t9
+NetDegree : 10
+m72
+m73
+m74
+m75
+t9
+t12
+t13
+t16
+t157
+t160
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 5
+m72
+m73
+m74
+m75
+t9
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 2
+m73
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 4
+m73
+m74
+m75
+t11
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 2
+m74
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 3
+m74
+m75
+t12
+NetDegree : 8
+m76
+m77
+m78
+t14
+t16
+t19
+t29
+t90
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 7
+m76
+m78
+m79
+t14
+t17
+t21
+t29
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 8
+m76
+m77
+m78
+t14
+t21
+t27
+t180
+t209
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 2
+m76
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 4
+m76
+m77
+m79
+t14
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 2
+m77
+t17
+NetDegree : 3
+m77
+m79
+t17
+NetDegree : 3
+m77
+m79
+t17
+NetDegree : 3
+m77
+m79
+t17
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m78
+t19
+NetDegree : 2
+m79
+t21
+NetDegree : 2
+m79
+t21
+NetDegree : 2
+m79
+t21
+NetDegree : 12
+m80
+m81
+m82
+m83
+t10
+t22
+t24
+t26
+t27
+t28
+t39
+t104
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m82
+t22
+NetDegree : 2
+m80
+t22
+NetDegree : 3
+m80
+m81
+t22
+NetDegree : 4
+m80
+m81
+m83
+t22
+NetDegree : 2
+m81
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 2
+m81
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 3
+m81
+m83
+t24
+NetDegree : 4
+m81
+m82
+m83
+t24
+NetDegree : 10
+m82
+m83
+t26
+t27
+t28
+t39
+t90
+t104
+t156
+t209
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 2
+m82
+t26
+NetDegree : 4
+m82
+t10
+t26
+t28
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 4
+m84
+m85
+m87
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 2
+m84
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 3
+m84
+m85
+t31
+NetDegree : 4
+m84
+m86
+m87
+t31
+NetDegree : 4
+m84
+m86
+m87
+t31
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 3
+m85
+m87
+t32
+NetDegree : 2
+m85
+t32
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 2
+m86
+t33
+NetDegree : 14
+m92
+m93
+m94
+m95
+t7
+t10
+t25
+t31
+t35
+t36
+t37
+t38
+t80
+t211
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 4
+m92
+m93
+m95
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 2
+m92
+t35
+NetDegree : 4
+m92
+m93
+m95
+t35
+NetDegree : 4
+m92
+m93
+m95
+t35
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 2
+m93
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 2
+m93
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 2
+m93
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 3
+m93
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 4
+m93
+m94
+m95
+t36
+NetDegree : 10
+m94
+m95
+t7
+t25
+t31
+t35
+t37
+t38
+t80
+t104
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m94
+t37
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 9
+m96
+m97
+m98
+m99
+t39
+t41
+t42
+t104
+t114
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 5
+m96
+m97
+m98
+m99
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 2
+m96
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 3
+m96
+m97
+t39
+NetDegree : 4
+m97
+t10
+t40
+t42
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 2
+m98
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 3
+m98
+m99
+t41
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42
+NetDegree : 2
+m99
+t42

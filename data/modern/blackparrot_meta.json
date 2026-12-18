@@ -1,0 +1,19 @@
+{
+  "canvas_w": 2907.19,
+  "canvas_area": 7726707.752952951,
+  "name": "blackparrot",
+  "source_netlist": "netlist.pb.txt",
+  "source_plc": "initial.plc",
+  "hard_macros": 220,
+  "soft_macro_terminals": 203,
+  "port_terminals": 0,
+  "terminals": 203,
+  "nets": 8961,
+  "pins": 22321,
+  "max_net_degree_filter": 100,
+  "dropped_high_degree_nets": 1,
+  "dropped_no_hard_nets": 1336,
+  "hard_macro_area": 3917822.4960000003,
+  "hard_macro_utilization": 0.5070493955854236,
+  "parse_seconds": 3.99
+}

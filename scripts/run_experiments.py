@@ -43,6 +43,10 @@ INSTANCES = [
     ("n100", "data/gsrc/n100.hardblocks", "GSRC", "tune"),
     ("n200", "data/gsrc/n200.hardblocks", "GSRC", "test"),
     ("n300", "data/gsrc/n300.hardblocks", "GSRC", "test"),
+    ("ariane", "data/modern/ariane.hardblocks", "MODERN", "test"),
+    ("blackparrot", "data/modern/blackparrot.hardblocks", "MODERN", "test"),
+    ("mempool", "data/modern/mempool.hardblocks", "MODERN", "test"),
+    ("nvdla", "data/modern/nvdla.hardblocks", "MODERN", "test"),
 ]
 
 
