@@ -28,6 +28,8 @@ __pycache__/
 /results/route_b/logs/
 /results/route_b/logs_test/
 /results/route_b/hgb.pkl
+/results/route_b/p1_gaps/logs/
+/results/route_b/p1_gaps/logs_test/
 
 # Leftover from the pre-refactor layout (binaries + scratch parts).
 /project/
