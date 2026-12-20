@@ -641,6 +641,30 @@ On n200/n300, refresh=1000 saves 27% time but loses +0.00143 cost; on modern des
 insert-ranked compaction (quality) and 1000 for swap-ranked compaction (budget-saturated large
 instances); no separate feature cache was added.
 
+**External-SOTA-style analytical baselines (`results/external_sota/`).** Official
+DREAMPlace / RePlAce / AutoDMP binaries could not be built or run in this workspace (no CUDA,
+no CMake/Boost/Bison/MSVC toolchain, Docker daemon unavailable, and AutoDMP expects the
+MacroPlacement RTL/PDK flow). We therefore provide reproducible analytical-placement
+reimplementations: `replace_style` (Nesterov WA + Gaussian bin-density), `dreamplace_style`
+(Adam WA + Gaussian density), and `autodmp_style` (per-design best of 8 configs); all use
+skyline legalization and are scored by the exact `floorplan.exe --eval-placement` checker
+(same cost and legality as our solver). Fixed-outline 11-instance mean cost:
+
+| util | replace_style | dreamplace_style | autodmp_style | our static_swap | our learn_insert |
+|---|---:|---:|---:|---:|---:|
+| 0.50 | 0.6053 | 0.5460 | 0.5158 | **0.4382** | **0.4178** |
+| 0.60 | 0.6000 | 0.5503 | 0.5187 | **0.4347** | **0.4160** |
+| 0.70 | 0.6029 | 0.5582 | 0.5272 | **0.4332** | **0.4171** |
+| 0.80 | 0.6075 | 0.5596 | 0.5367 | **0.4316** | **0.4110** |
+
+External feasibility is 81.8–100% vs 99.1–100% for our solver; per-instance paired Wilcoxon
+p ≤ 0.003 at every util. Free-outline cost of the external placements (alpha=0.5) is
+0.8987–0.9635 vs 0.7687–0.7700 for our solver; on modern designs external free cost is
+0.7090–0.7624 vs 0.5956–0.5968. Caveat: these are analytical reimplementations without the
+official detailed-placement stages, so they approximate rather than replace the official
+tools; the evaluation standard is identical. Details: `results/external_sota/REPORT.md` and
+`results/external_sota/README.md`.
+
 **Limitations.** On MCNC/GSRC 11 instances × 50 seeds, `learn_insert` beats `static_swap`
 (−0.000577, p = 1.35e-8) and `random_insert` (−0.000251, p = 0.0304); the learned-order gain
 over random insert is therefore small but statistically significant at 50 seeds (not at 30
@@ -707,6 +731,9 @@ and is not used in the main results.
 │   ├─ analyze_ranker_ablation_downstream.py  downstream compaction for ablation models
 │   ├─ analyze_route_b_s50.py  50-seed key-pair confirmation (11 instances + modern)
 │   ├─ analyze_time_quality.py time-quality curves and refresh-interval overhead
+│   ├─ external_sota.py        RePlAce/DREAMPlace/AutoDMP-style analytical placers + skyline legalizer
+│   ├─ run_external_sota.py    parallel external baseline runner (exact C++ --eval-placement)
+│   ├─ analyze_external_sota.py external vs our solver unified comparison
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
 │   ├─ run_modern_route_b.py   Route B on modern designs: full/reduced budgets + traces
 │   ├─ analyze_modern_route_b.py  modern Route B stats, budget saturation, eval-to-target
@@ -824,6 +851,8 @@ Common options:
 | `--term-mode scale\|fixed` | terminal handling in HPWL |
 | `--trace F`, `--trace-stride N`, `--trace-frac F` | convergence/operator traces |
 | `--placement F` | write the best placement (module w h x y rot) |
+| `--eval-placement F`, `--eval-algo NAME`, `--eval-seed N` | evaluate an external placement with the exact cost/legality checker |
+| `--print-normalizer` | print `name,n,area0,hpwl0,refW,refH,totalArea` and exit |
 | `--out-csv F` | append one result row |
 | `--check`, `--quiet` | legality check and silent mode |
 
@@ -889,6 +918,14 @@ python scripts/analyze_route_b_s50.py
 python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_small.json
 python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_modern.json
 python scripts/analyze_time_quality.py
+
+# External-SOTA-style analytical baselines under the unified cost/legality standard
+python scripts/run_external_sota.py --methods replace_style,dreamplace_style,autodmp_style \
+  --instances main11 --utils 0.5,0.6,0.7,0.8 --seeds 1-3 --workers 8 \
+  --out-dir results/external_sota
+python scripts/analyze_external_sota.py
+python scripts/run_external_sota.py --methods replace_style,dreamplace_style,autodmp_style \
+  --instances modern --utils 0.5 --seeds 1-2 --workers 8 --out-dir results/external_sota_modern
 
 # Route B on modern designs: zero-shot full/reduced budgets, 30-seed extension, domain adaptation
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \

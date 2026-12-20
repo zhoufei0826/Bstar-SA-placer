@@ -234,3 +234,12 @@
       `results/route_b/p1_gaps/time_quality/TIME_QUALITY.md`。
       ④ 领域适配：主文仅用零样本；留一 DA 降级为探索性附录
       （`results/modern/route_b_da/DA_REPORT.md`），不进入主结果表。
+- [x] 外部 SOTA 口径复现（2026-12-20，`results/external_sota/`）：
+      官方 DREAMPlace/RePlAce/AutoDMP 因环境限制（无 CUDA/CMake/Boost/Bison/MSVC、Docker 不可用、
+      AutoDMP 需 MacroPlacement RTL/PDK 流程）无法直接构建；实现可复现的分析布局重实现
+      （replace_style / dreamplace_style / autodmp_style），并用新增
+      `floorplan.exe --eval-placement` 与主求解器同 cost/合法性格局评估。
+      11 实例固定轮廓 util0.5–0.8 外部最佳（autodmp_style）0.5158/0.5187/0.5272/0.5367，
+      本方法 static_swap 0.4382/0.4347/0.4332/0.4316、learn_insert 0.4178/0.4160/0.4171/0.4110；
+      外部可行率 81.8–100%，本方法 99.1–100%；自由轮廓与现代组同口径对比同样本方法显著更优。
+      注意：外部为分析布局重实现（无官方 detailed placement），非官方二进制。

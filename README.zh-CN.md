@@ -589,6 +589,27 @@ seeds31–50 使用从未见过这些种子的 fold-A 模型 `ranker_seed1_15.tx
 +0.00017 cost。因此 `--ranker-refresh-min auto` 对 insert 排序压缩使用 refresh=1（保质量），
 对 swap 排序压缩使用 1000（预算饱和的大实例）；未额外实现特征缓存。
 
+**外部 SOTA 风格分析布局基线（`results/external_sota/`）。** 官方 DREAMPlace / RePlAce /
+AutoDMP 二进制在本环境无法构建或运行（无 CUDA、无 CMake/Boost/Bison/MSVC 工具链、Docker
+daemon 不可用，且 AutoDMP 依赖 MacroPlacement 的 RTL/PDK 流程）。因此提供可复现的分析布局
+重实现：`replace_style`（Nesterov + WA + 高斯 bin 密度）、`dreamplace_style`（Adam + WA +
+高斯密度）、`autodmp_style`（每设计 8 配置搜索）；全部经 skyline 合法化，并用精确的
+`floorplan.exe --eval-placement` 评估（与本方法相同的 cost 与合法性标准）。固定轮廓 11 实例
+平均 cost：
+
+| util | replace_style | dreamplace_style | autodmp_style | 本方法 static_swap | 本方法 learn_insert |
+|---|---:|---:|---:|---:|---:|
+| 0.50 | 0.6053 | 0.5460 | 0.5158 | **0.4382** | **0.4178** |
+| 0.60 | 0.6000 | 0.5503 | 0.5187 | **0.4347** | **0.4160** |
+| 0.70 | 0.6029 | 0.5582 | 0.5272 | **0.4332** | **0.4171** |
+| 0.80 | 0.6075 | 0.5596 | 0.5367 | **0.4316** | **0.4110** |
+
+外部基线可行率 81.8–100%，本方法 99.1–100%；逐实例配对 Wilcoxon 在每个 util 均 p ≤ 0.003。
+外部 placement 的自由轮廓 cost（alpha=0.5）为 0.8987–0.9635，本方法为 0.7687–0.7700；现代
+设计上外部自由轮廓 cost 为 0.7090–0.7624，本方法为 0.5956–0.5968。注意：这些是分析布局
+重实现（不含官方 detailed placement 阶段），属于近似复现而非官方二进制；评估口径完全一致。
+详见 `results/external_sota/REPORT.md` 与 `results/external_sota/README.md`。
+
 **局限。** 在 MCNC/GSRC 11 实例 × 50 种子上，`learn_insert` 显著优于 `static_swap`
 （−0.000577，p = 1.35e-8）和 `random_insert`（−0.000251，p = 0.0304）；相对 random insert 的
 学习排序净增益在 50 种子下虽小但显著（30 种子时 p=0.355 不显著），大部分增益仍来自
@@ -653,6 +674,9 @@ p=0.341、现代组 p=0.097）。n500/n1000 为合成数据且使用缩减的 20
 │   ├─ analyze_ranker_ablation_downstream.py  消融模型的下游压缩评估
 │   ├─ analyze_route_b_s50.py  50 种子关键配对复核（11 实例 + 现代组）
 │   ├─ analyze_time_quality.py time-quality 曲线与 refresh 间隔开销
+│   ├─ external_sota.py        RePlAce/DREAMPlace/AutoDMP 风格分析布局 + skyline 合法化
+│   ├─ run_external_sota.py    外部基线并行运行器（调用 C++ --eval-placement 精确评估）
+│   ├─ analyze_external_sota.py 外部基线与本方法的统一口径对比
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace 分析
 │   ├─ run_modern_route_b.py   现代设计 Route B：全/缩减预算 + trace
 │   ├─ analyze_modern_route_b.py  现代 Route B 统计、预算饱和、eval-to-target
@@ -763,6 +787,8 @@ make
 | `--term-mode scale\|fixed` | HPWL 端子处理 |
 | `--trace F`、`--trace-stride N`、`--trace-frac F` | 收敛 / 算子轨迹 |
 | `--placement F` | 写出最优布局（模块 w h x y rot） |
+| `--eval-placement F`、`--eval-algo NAME`、`--eval-seed N` | 用本仓库精确 cost/合法性检查评估外部 placement |
+| `--print-normalizer` | 输出 `name,n,area0,hpwl0,refW,refH,totalArea` 后退出 |
 | `--out-csv F` | 追加一行结果 |
 | `--check`、`--quiet` | 合法性检查与静默模式 |
 
@@ -827,6 +853,14 @@ python scripts/analyze_route_b_s50.py
 python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_small.json
 python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_modern.json
 python scripts/analyze_time_quality.py
+
+# 统一口径下的外部 SOTA 风格分析布局基线
+python scripts/run_external_sota.py --methods replace_style,dreamplace_style,autodmp_style \
+  --instances main11 --utils 0.5,0.6,0.7,0.8 --seeds 1-3 --workers 8 \
+  --out-dir results/external_sota
+python scripts/analyze_external_sota.py
+python scripts/run_external_sota.py --methods replace_style,dreamplace_style,autodmp_style \
+  --instances modern --utils 0.5 --seeds 1-2 --workers 8 --out-dir results/external_sota_modern
 
 # 现代设计 Route B：零样本全/缩减预算、30 种子扩展、领域适配
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
