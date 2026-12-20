@@ -487,6 +487,24 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
         if (cfg.logCandidates.empty()) {
         // ---- learned candidate ranking phase (Route B) ----
         if (cfg.postRanker > 0) {
+            // Budget/scale-adaptive candidate-family selection:
+            // rank insertion first when the systematic swap fallback can still
+            // cover all n(n-1)/2 pairs; otherwise rank swaps first.
+            int effFamilies = cfg.rankerFamilies;
+            if (effFamilies == 0) {
+                const double pairs = 0.5 * static_cast<double>(inst.n) *
+                                     static_cast<double>(inst.n - 1);
+                const double rankedReserve =
+                    std::min(1.0, std::max(0.0, cfg.rankerRankFrac)) *
+                    static_cast<double>(postBudget);
+                const double swapFallback =
+                    std::max(0.0, cfg.postSwapFrac * static_cast<double>(postBudget) -
+                                      rankedReserve);
+                effFamilies = (swapFallback + 1e-9 >= pairs) ? 2 : 1;
+            }
+            res.rankerFamiliesUsed = effFamilies;
+            int effRefresh = cfg.rankerRefreshMin;
+            if (effRefresh <= 0) effRefresh = (effFamilies == 2) ? 1 : 1000;
             RankModel model;
             if (cfg.postRanker == 3) {
                 std::string err;
@@ -510,7 +528,7 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
             const long long rankEvalsStart = postUsed;
             while (postUsed < rankBudget) {
                 ++rankSweeps;
-                buildRankCandidates(ctx, cfg.rankerFamilies, cfg.rankerInsertTop, cands);
+                buildRankCandidates(ctx, effFamilies, cfg.rankerInsertTop, cands);
                 if (cands.empty()) break;
                 for (auto& cand : cands) {
                     fillRankFeatures(ctx, cand, fv);
@@ -575,8 +593,8 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                             undoRankCandidate(tree, nodeOf, cand, &mv, rotMod);
                             failed[ckey] = cand.score;
                         }
-                        if (segImp && (cfg.rankerRefreshMin <= 1 ||
-                                       postUsed - scoreAt >= cfg.rankerRefreshMin)) {
+                        if (segImp && (effRefresh <= 1 ||
+                                       postUsed - scoreAt >= effRefresh)) {
                             ++cursor;
                             break;
                         }
@@ -593,8 +611,8 @@ RunResult runSA(const Instance& inst, const CostWeights& cw,
                 std::fprintf(stderr,
                              "[ranker] mode=%d families=%d topFrac=%.3g refresh=%d "
                              "evals=%lld sweeps=%lld improvements=%lld skipped=%lld\n",
-                             cfg.postRanker, cfg.rankerFamilies, cfg.rankerTopFrac,
-                             cfg.rankerRefreshMin, postUsed - rankEvalsStart,
+                             cfg.postRanker, effFamilies, cfg.rankerTopFrac,
+                             effRefresh, postUsed - rankEvalsStart,
                              rankSweeps, rankImprovements, rankSkipped);
             }
         }

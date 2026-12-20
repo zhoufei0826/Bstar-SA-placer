@@ -42,6 +42,7 @@ INSTANCES = {
     "n300": "data/gsrc/n300.hardblocks",
     "n500": "data/synthetic/n500.hardblocks",
     "n1000": "data/synthetic/n1000.hardblocks",
+    "ariane_x4": "data/large/ariane_x4.hardblocks",
     "ariane": "data/modern/ariane.hardblocks",
     "blackparrot": "data/modern/blackparrot.hardblocks",
     "mempool": "data/modern/mempool.hardblocks",
@@ -50,12 +51,12 @@ INSTANCES = {
 
 
 def run_task(task):
-    name, inst, path, seed, extra, parts, trace_dir = task
+    name, inst, path, seed, algo, extra, parts, trace_dir = task
     tag = f"{name}_{inst}_s{seed}"
     part = os.path.join(parts, tag + ".csv")
     if os.path.exists(part):
         os.remove(part)
-    cmd = [BIN, "--instance", path, "--name", inst, "--algo", "static",
+    cmd = [BIN, "--instance", path, "--name", inst, "--algo", algo,
            "--seed", str(seed), "--config", CONFIG, "--out-csv", part,
            "--quiet", "--check"] + extra
     if trace_dir:
@@ -86,13 +87,14 @@ def main() -> int:
     for run in spec["runs"]:
         name = run["name"]
         order.append(name)
+        algo = run.get("algo", "static")
         extra = shlex.split(run.get("extra", ""))
         for inst in run["instances"]:
             path = os.path.join(ROOT, INSTANCES[inst])
             if not os.path.exists(path):
                 raise SystemExit(f"missing instance {inst}: {path}")
             for seed in run["seeds"]:
-                tasks.append((name, inst, path, int(seed), extra, parts, trace_dir))
+                tasks.append((name, inst, path, int(seed), algo, extra, parts, trace_dir))
     print(f"{len(tasks)} tasks / {len(order)} runs, workers={spec.get('workers', 16)}", flush=True)
     rows_by_run = {n: [] for n in order}
     header = None

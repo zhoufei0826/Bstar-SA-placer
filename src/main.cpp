@@ -207,13 +207,19 @@ int main(int argc, char** argv) {
                                : (v == "learn") ? 3 : (v == "online") ? 4
                                : std::atoi(v.c_str());
             }
-            else if (a == "--ranker-families") cfg.rankerFamilies = std::atoi(need("--ranker-families").c_str());
+            else if (a == "--ranker-families") {
+                std::string v = need("--ranker-families");
+                cfg.rankerFamilies = (v == "auto") ? 0 : std::atoi(v.c_str());
+            }
             else if (a == "--ranker-top-k") cfg.rankerTopK = std::atoi(need("--ranker-top-k").c_str());
             else if (a == "--ranker-top-frac") cfg.rankerTopFrac = std::atof(need("--ranker-top-frac").c_str());
             else if (a == "--ranker-rank-frac") cfg.rankerRankFrac = std::atof(need("--ranker-rank-frac").c_str());
             else if (a == "--ranker-lr") cfg.rankerLr = std::atof(need("--ranker-lr").c_str());
             else if (a == "--ranker-insert-top") cfg.rankerInsertTop = std::atoi(need("--ranker-insert-top").c_str());
-            else if (a == "--ranker-refresh-min") cfg.rankerRefreshMin = std::atoi(need("--ranker-refresh-min").c_str());
+            else if (a == "--ranker-refresh-min") {
+                std::string v = need("--ranker-refresh-min");
+                cfg.rankerRefreshMin = (v == "auto") ? 0 : std::atoi(v.c_str());
+            }
             else if (a == "--ranker-model") cfg.rankerModel = need("--ranker-model");
             else if (a == "--log-candidates") cfg.logCandidates = need("--log-candidates");
             else if (a == "--log-max") cfg.logMax = std::atoi(need("--log-max").c_str());
@@ -294,14 +300,14 @@ int main(int argc, char** argv) {
                              "accepted,accept_rate,best_iter,alpha,eps,K,window,"
                              "p_rot,p_swap,p_di,p_dr,rot_uses,swap_uses,di_uses,dr_uses,"
                              "rot_acc,swap_acc,di_acc,dr_acc,reward,restarts,sa_best_cost,"
-                             "post_evals,post_gain,legal\n");
+                             "post_evals,post_gain,legal,ranker_families\n");
             }
             const double accRate = res.evals > 0 ? double(res.accepted) / double(res.evals) : 0.0;
             std::fprintf(
                 f,
                 "%s,%s,%d,%d,%d,%lld,%lld,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.3f,%.6f,%.6f,"
                 "%.6f,%lld,%.6f,%lld,%.4f,%.4f,%d,%d,%.6f,%.6f,%.6f,%.6f,%lld,%lld,%lld,"
-                "%lld,%lld,%lld,%lld,%lld,%s,%d,%.6f,%lld,%.6f,%s\n",
+                "%lld,%lld,%lld,%lld,%lld,%s,%d,%.6f,%lld,%.6f,%s,%d\n",
                 res.instance.c_str(), res.algo.c_str(), res.seed, res.nModules, res.nNets,
                 res.budget, res.evals, res.best.area, res.best.width, res.best.height,
                 res.best.whitespace, res.best.hpwl, res.best.cost, res.timeMs, res.t0,
@@ -312,7 +318,7 @@ int main(int argc, char** argv) {
                 res.accepts[3],
                 cfg.rewardMode == 4 ? "Trel" : cfg.rewardMode == 3 ? "Tabs" : cfg.rewardMode == 2 ? "best2" : (cfg.rewardMode == 1 ? "best" : "call"),
                 res.restarts, res.saBestCost, res.postEvals, res.postGain,
-                legalNote.c_str());
+                legalNote.c_str(), res.rankerFamiliesUsed);
             std::fclose(f);
         }
 

@@ -46,6 +46,9 @@ VARIANTS = {
     "learn_swap": (BASE + f" --post-ranker learn --ranker-model {MODEL} "
                    "--ranker-families 1 --ranker-top-frac 0.05 --ranker-refresh-min 1000 "
                    "--ranker-rank-frac 0.25"),
+    "learn_auto": (BASE + f" --post-ranker learn --ranker-model {MODEL} "
+                   "--ranker-families auto --ranker-top-frac 0.05 --ranker-refresh-min 1 "
+                   "--ranker-rank-frac 0.25 --ranker-insert-top 100"),
     "random_insert": (BASE + " --post-ranker random --ranker-families 2 "
                       "--ranker-top-frac 0.05 --ranker-refresh-min 1 "
                       "--ranker-rank-frac 0.25 --ranker-insert-top 100"),

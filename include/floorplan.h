@@ -235,13 +235,13 @@ struct SAConfig {
 
     // ---- learned candidate ranking for compaction (Route B) ----
     int postRanker = 0;        // 0 = off, 1 = random, 2 = hand-guided, 3 = offline model, 4 = online SGD
-    int rankerFamilies = 1;    // bitmask: 1 = swap, 2 = insert, 4 = swap+rotate
+    int rankerFamilies = 1;    // bitmask: 1 = swap, 2 = insert, 4 = swap+rotate; 0 = auto
     int rankerTopK = 0;        // candidates per ranked sweep (0 => use rankerTopFrac)
     double rankerTopFrac = 0.1;
     double rankerRankFrac = 1.0;  // fraction of post budget used by the ranked phase
     double rankerLr = 0.05;    // online linear SGD learning rate
     int rankerInsertTop = 30;  // parents kept for insert candidates when n > 120
-    int rankerRefreshMin = 1;  // minimum evals between re-scoring rounds
+    int rankerRefreshMin = 1;  // minimum evals between re-scoring rounds (0 = auto: 1 insert / 1000 swap)
     std::string rankerModel;   // path to exported MLP model
     std::string logCandidates; // path to write candidate features/labels (training)
     int logMax = 200000;       // max logged rows per run
@@ -278,6 +278,7 @@ struct RunResult {
     double saBestCost = 0.0;   // best cost at the end of the annealing loop
     long long postEvals = 0;   // evaluations spent by the compaction phase
     double postGain = 0.0;     // saBestCost - final best cost
+    int rankerFamiliesUsed = 0;  // effective candidate-family bitmask (0 = no ranker)
     std::vector<TracePoint> trace;
     std::vector<std::pair<long long, double>> postTrace;  // (post_evals, best cost)
     Placement bestPlacement;
