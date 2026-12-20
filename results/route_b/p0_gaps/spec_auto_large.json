@@ -1,0 +1,22 @@
+{
+ "outdir": "results/route_b/p0_gaps/auto_large",
+ "parts": "results/route_b/p0_gaps/auto_large_parts",
+ "workers": 8,
+ "runs": [
+  {
+   "name": "learn_auto",
+   "algo": "static",
+   "instances": [
+    "n500",
+    "n1000"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "extra": "--evals 200000 --probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families auto --ranker-top-frac 0.05 --ranker-refresh-min 1000 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  }
+ ]
+}

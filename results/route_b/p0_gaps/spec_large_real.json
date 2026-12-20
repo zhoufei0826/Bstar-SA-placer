@@ -1,0 +1,167 @@
+{
+ "outdir": "results/route_b/p0_gaps/large_real",
+ "parts": "results/route_b/p0_gaps/large_real_parts",
+ "workers": 15,
+ "runs": [
+  {
+   "name": "full_static_swap",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"
+  },
+  {
+   "name": "full_learn_insert",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  },
+  {
+   "name": "full_learn_swap",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 1 --ranker-top-frac 0.05 --ranker-refresh-min 1000 --ranker-rank-frac 0.25"
+  },
+  {
+   "name": "full_learn_auto",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families auto --ranker-top-frac 0.05 --ranker-refresh-min auto --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  },
+  {
+   "name": "b25_static_swap",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--evals 291000 --probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"
+  },
+  {
+   "name": "b25_learn_insert",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--evals 291000 --probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  },
+  {
+   "name": "b25_learn_swap",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--evals 291000 --probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families 1 --ranker-top-frac 0.05 --ranker-refresh-min 1000 --ranker-rank-frac 0.25"
+  },
+  {
+   "name": "b25_learn_auto",
+   "algo": "static",
+   "instances": [
+    "ariane_x4"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": "--evals 291000 --probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt --ranker-families auto --ranker-top-frac 0.05 --ranker-refresh-min auto --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  }
+ ]
+}

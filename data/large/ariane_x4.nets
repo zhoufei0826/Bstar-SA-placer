@@ -1,0 +1,17663 @@
+NumNets : 2081
+NumPins : 15580
+NetDegree : 24
+m355
+m356
+m359
+m360
+t84
+t124
+t340
+t358
+t371
+t372
+t373
+t374
+t375
+t376
+t377
+t378
+t379
+t380
+t381
+t382
+t383
+t384
+t385
+t386
+NetDegree : 16
+m89
+m91
+m93
+m95
+m99
+m100
+m102
+m104
+m106
+m111
+m113
+m115
+m117
+m121
+m124
+t0
+NetDegree : 16
+m222
+m224
+m226
+m228
+m232
+m233
+m235
+m237
+m239
+m244
+m246
+m248
+m250
+m254
+m257
+t1
+NetDegree : 16
+m355
+m357
+m359
+m361
+m365
+m366
+m368
+m370
+m372
+m377
+m379
+m381
+m383
+m387
+m390
+t61
+NetDegree : 16
+m488
+m490
+m492
+m494
+m498
+m499
+m501
+m503
+m505
+m510
+m512
+m514
+m516
+m520
+m523
+t153
+NetDegree : 16
+m89
+m91
+m93
+m95
+m99
+m100
+m102
+m104
+m106
+m111
+m113
+m115
+m117
+m121
+m124
+t0
+NetDegree : 16
+m222
+m224
+m226
+m228
+m232
+m233
+m235
+m237
+m239
+m244
+m246
+m248
+m250
+m254
+m257
+t1
+NetDegree : 16
+m355
+m357
+m359
+m361
+m365
+m366
+m368
+m370
+m372
+m377
+m379
+m381
+m383
+m387
+m390
+t61
+NetDegree : 16
+m488
+m490
+m492
+m494
+m498
+m499
+m501
+m503
+m505
+m510
+m512
+m514
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 5
+m99
+m110
+m121
+m132
+t0
+NetDegree : 5
+m232
+m243
+m254
+m265
+t1
+NetDegree : 5
+m365
+m376
+m387
+m398
+t61
+NetDegree : 5
+m498
+m509
+m520
+m531
+t153
+NetDegree : 6
+m89
+m93
+m97
+m98
+m99
+t0
+NetDegree : 6
+m222
+m226
+m230
+m231
+m232
+t1
+NetDegree : 6
+m355
+m359
+m363
+m364
+m365
+t61
+NetDegree : 6
+m488
+m492
+m496
+m497
+m498
+t153
+NetDegree : 11
+m91
+m93
+m95
+m99
+m102
+m106
+m113
+m117
+m121
+m124
+t0
+NetDegree : 11
+m224
+m226
+m228
+m232
+m235
+m239
+m246
+m250
+m254
+m257
+t1
+NetDegree : 11
+m357
+m359
+m361
+m365
+m368
+m372
+m379
+m383
+m387
+m390
+t61
+NetDegree : 11
+m490
+m492
+m494
+m498
+m501
+m505
+m512
+m516
+m520
+m523
+t153
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 11
+m97
+m98
+m108
+m109
+m110
+m119
+m120
+m130
+m131
+m132
+t230
+NetDegree : 11
+m230
+m231
+m241
+m242
+m243
+m252
+m253
+m263
+m264
+m265
+t314
+NetDegree : 11
+m363
+m364
+m374
+m375
+m376
+m385
+m386
+m396
+m397
+m398
+t347
+NetDegree : 11
+m496
+m497
+m507
+m508
+m509
+m518
+m519
+m529
+m530
+m531
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m98
+m109
+m120
+m131
+t230
+NetDegree : 5
+m231
+m242
+m253
+m264
+t314
+NetDegree : 5
+m364
+m375
+m386
+m397
+t347
+NetDegree : 5
+m497
+m508
+m519
+m530
+t356
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 5
+m97
+m108
+m119
+m130
+t363
+NetDegree : 5
+m230
+m241
+m252
+m263
+t367
+NetDegree : 5
+m363
+m374
+m385
+m396
+t2
+NetDegree : 5
+m496
+m507
+m518
+m529
+t10
+NetDegree : 10
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m114
+t17
+NetDegree : 10
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m247
+t18
+NetDegree : 10
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m380
+t25
+NetDegree : 10
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m513
+t28
+NetDegree : 10
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m114
+t17
+NetDegree : 10
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m247
+t18
+NetDegree : 10
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m380
+t25
+NetDegree : 10
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m513
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t344
+NetDegree : 5
+m229
+m240
+m251
+m262
+t346
+NetDegree : 5
+m362
+m373
+m384
+m395
+t340
+NetDegree : 5
+m495
+m506
+m517
+m528
+t342
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 5
+m96
+m107
+m118
+m129
+t344
+NetDegree : 5
+m229
+m240
+m251
+m262
+t346
+NetDegree : 5
+m362
+m373
+m384
+m395
+t340
+NetDegree : 5
+m495
+m506
+m517
+m528
+t342
+NetDegree : 5
+m96
+m107
+m118
+m129
+t343
+NetDegree : 5
+m229
+m240
+m251
+m262
+t345
+NetDegree : 5
+m362
+m373
+m384
+m395
+t339
+NetDegree : 5
+m495
+m506
+m517
+m528
+t341
+NetDegree : 20
+m90
+m92
+m94
+m96
+m101
+m103
+m105
+m107
+m112
+m114
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t17
+NetDegree : 20
+m223
+m225
+m227
+m229
+m234
+m236
+m238
+m240
+m245
+m247
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t18
+NetDegree : 20
+m356
+m358
+m360
+m362
+m367
+m369
+m371
+m373
+m378
+m380
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t25
+NetDegree : 20
+m489
+m491
+m493
+m495
+m500
+m502
+m504
+m506
+m511
+m513
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t28
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t344
+NetDegree : 5
+m228
+m239
+m250
+m261
+t346
+NetDegree : 5
+m361
+m372
+m383
+m394
+t340
+NetDegree : 5
+m494
+m505
+m516
+m527
+t342
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m95
+m106
+m117
+m128
+t343
+NetDegree : 5
+m228
+m239
+m250
+m261
+t345
+NetDegree : 5
+m361
+m372
+m383
+m394
+t339
+NetDegree : 5
+m494
+m505
+m516
+m527
+t341
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m94
+m105
+m116
+m127
+t62
+NetDegree : 5
+m227
+m238
+m249
+m260
+t73
+NetDegree : 5
+m360
+m371
+m382
+m393
+t84
+NetDegree : 5
+m493
+m504
+m515
+m526
+t95
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t343
+NetDegree : 5
+m226
+m237
+m248
+m259
+t345
+NetDegree : 5
+m359
+m370
+m381
+m392
+t339
+NetDegree : 5
+m492
+m503
+m514
+m525
+t341
+NetDegree : 5
+m93
+m104
+m115
+m126
+t344
+NetDegree : 5
+m226
+m237
+m248
+m259
+t346
+NetDegree : 5
+m359
+m370
+m381
+m392
+t340
+NetDegree : 5
+m492
+m503
+m514
+m525
+t342
+NetDegree : 4
+m222
+m226
+t73
+t117
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t344
+NetDegree : 5
+m225
+m236
+m247
+m258
+t346
+NetDegree : 5
+m358
+m369
+m380
+m391
+t340
+NetDegree : 5
+m491
+m502
+m513
+m524
+t342
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m92
+m103
+m114
+m125
+t344
+NetDegree : 5
+m225
+m236
+m247
+m258
+t346
+NetDegree : 5
+m358
+m369
+m380
+m391
+t340
+NetDegree : 5
+m491
+m502
+m513
+m524
+t342
+NetDegree : 5
+m92
+m103
+m114
+m125
+t343
+NetDegree : 5
+m225
+m236
+m247
+m258
+t345
+NetDegree : 5
+m358
+m369
+m380
+m391
+t339
+NetDegree : 5
+m491
+m502
+m513
+m524
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t344
+NetDegree : 5
+m224
+m235
+m246
+m257
+t346
+NetDegree : 5
+m357
+m368
+m379
+m390
+t340
+NetDegree : 5
+m490
+m501
+m512
+m523
+t342
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m91
+m102
+m113
+m124
+t343
+NetDegree : 5
+m224
+m235
+m246
+m257
+t345
+NetDegree : 5
+m357
+m368
+m379
+m390
+t339
+NetDegree : 5
+m490
+m501
+m512
+m523
+t341
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 5
+m90
+m101
+m112
+m123
+t62
+NetDegree : 5
+m223
+m234
+m245
+m256
+t73
+NetDegree : 5
+m356
+m367
+m378
+m389
+t84
+NetDegree : 5
+m489
+m500
+m511
+m522
+t95
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t343
+NetDegree : 5
+m222
+m233
+m244
+m255
+t345
+NetDegree : 5
+m355
+m366
+m377
+m388
+t339
+NetDegree : 5
+m488
+m499
+m510
+m521
+t341
+NetDegree : 5
+m89
+m100
+m111
+m122
+t344
+NetDegree : 5
+m222
+m233
+m244
+m255
+t346
+NetDegree : 5
+m355
+m366
+m377
+m388
+t340
+NetDegree : 5
+m488
+m499
+m510
+m521
+t342
+NetDegree : 6
+m89
+m100
+m104
+m111
+m115
+t231
+NetDegree : 6
+m222
+m233
+m237
+m244
+m248
+t242
+NetDegree : 6
+m355
+m366
+m370
+m377
+m381
+t253
+NetDegree : 6
+m488
+m499
+m503
+m510
+m514
+t264
+NetDegree : 6
+m100
+m104
+m108
+m109
+m110
+t267
+NetDegree : 6
+m233
+m237
+m241
+m242
+m243
+t275
+NetDegree : 6
+m366
+m370
+m374
+m375
+m376
+t286
+NetDegree : 6
+m499
+m503
+m507
+m508
+m509
+t297
+NetDegree : 7
+m100
+m101
+m104
+m105
+t349
+t350
+t354
+NetDegree : 7
+m233
+m234
+m237
+m238
+t73
+t351
+t355
+NetDegree : 7
+m366
+m367
+m370
+m371
+t352
+t357
+t358
+NetDegree : 7
+m499
+m500
+m503
+m504
+t348
+t353
+t360
+NetDegree : 7
+m111
+m115
+m117
+m119
+m120
+m121
+t365
+NetDegree : 7
+m244
+m248
+m250
+m252
+m253
+m254
+t366
+NetDegree : 7
+m377
+m381
+m383
+m385
+m386
+m387
+t368
+NetDegree : 7
+m510
+m514
+m516
+m518
+m519
+m520
+t369
+NetDegree : 11
+m112
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t3
+NetDegree : 11
+m245
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t4
+NetDegree : 11
+m378
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t5
+NetDegree : 11
+m511
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t6
+NetDegree : 11
+m112
+m116
+m118
+m122
+m123
+m125
+m126
+m127
+m128
+m129
+t3
+NetDegree : 11
+m245
+m249
+m251
+m255
+m256
+m258
+m259
+m260
+m261
+m262
+t4
+NetDegree : 11
+m378
+m382
+m384
+m388
+m389
+m391
+m392
+m393
+m394
+m395
+t5
+NetDegree : 11
+m511
+m515
+m517
+m521
+m522
+m524
+m525
+m526
+m527
+m528
+t6
+NetDegree : 7
+m111
+m112
+m115
+m116
+t8
+t13
+t106
+NetDegree : 7
+m244
+m245
+m248
+m249
+t9
+t14
+t359
+NetDegree : 7
+m377
+m378
+m381
+m382
+t11
+t15
+t358
+NetDegree : 7
+m510
+m511
+m514
+m515
+t12
+t16
+t348
+NetDegree : 4
+m130
+m131
+m132
+t21
+NetDegree : 4
+m263
+m264
+m265
+t22
+NetDegree : 4
+m396
+m397
+m398
+t23
+NetDegree : 4
+m529
+m530
+m531
+t24
+NetDegree : 7
+m122
+m123
+m126
+m127
+t29
+t33
+t362
+NetDegree : 7
+m255
+m256
+m259
+m260
+t30
+t34
+t73
+NetDegree : 7
+m388
+m389
+m392
+m393
+t31
+t35
+t358
+NetDegree : 7
+m521
+m522
+m525
+m526
+t32
+t36
+t348
+NetDegree : 13
+m0
+m7
+m8
+m36
+m37
+m40
+m41
+m80
+m81
+m82
+m84
+m85
+t37
+NetDegree : 13
+m133
+m140
+m141
+m169
+m170
+m173
+m174
+m213
+m214
+m215
+m217
+m218
+t38
+NetDegree : 13
+m266
+m273
+m274
+m302
+m303
+m306
+m307
+m346
+m347
+m348
+m350
+m351
+t39
+NetDegree : 13
+m399
+m406
+m407
+m435
+m436
+m439
+m440
+m479
+m480
+m481
+m483
+m484
+t40
+NetDegree : 12
+m7
+m8
+m36
+m37
+m40
+m41
+m80
+m81
+m82
+m84
+m85
+t37
+NetDegree : 12
+m140
+m141
+m169
+m170
+m173
+m174
+m213
+m214
+m215
+m217
+m218
+t38
+NetDegree : 12
+m273
+m274
+m302
+m303
+m306
+m307
+m346
+m347
+m348
+m350
+m351
+t39
+NetDegree : 12
+m406
+m407
+m435
+m436
+m439
+m440
+m479
+m480
+m481
+m483
+m484
+t40
+NetDegree : 9
+m3
+m4
+m8
+m9
+m25
+m26
+m29
+m30
+t37
+NetDegree : 9
+m136
+m137
+m141
+m142
+m158
+m159
+m162
+m163
+t38
+NetDegree : 9
+m269
+m270
+m274
+m275
+m291
+m292
+m295
+m296
+t39
+NetDegree : 9
+m402
+m403
+m407
+m408
+m424
+m425
+m428
+m429
+t40
+NetDegree : 13
+m3
+m4
+m7
+m8
+m9
+m25
+m26
+m30
+m37
+m41
+m84
+m85
+t37
+NetDegree : 13
+m136
+m137
+m140
+m141
+m142
+m158
+m159
+m163
+m170
+m174
+m217
+m218
+t38
+NetDegree : 13
+m269
+m270
+m273
+m274
+m275
+m291
+m292
+m296
+m303
+m307
+m350
+m351
+t39
+NetDegree : 13
+m402
+m403
+m406
+m407
+m408
+m424
+m425
+m429
+m436
+m440
+m483
+m484
+t40
+NetDegree : 9
+m3
+m4
+m7
+m8
+m25
+m26
+m29
+m30
+t37
+NetDegree : 9
+m136
+m137
+m140
+m141
+m158
+m159
+m162
+m163
+t38
+NetDegree : 9
+m269
+m270
+m273
+m274
+m291
+m292
+m295
+m296
+t39
+NetDegree : 9
+m402
+m403
+m406
+m407
+m424
+m425
+m428
+m429
+t40
+NetDegree : 11
+m3
+m4
+m7
+m8
+m9
+m25
+m26
+m29
+m30
+m37
+t37
+NetDegree : 11
+m136
+m137
+m140
+m141
+m142
+m158
+m159
+m162
+m163
+m170
+t38
+NetDegree : 11
+m269
+m270
+m273
+m274
+m275
+m291
+m292
+m295
+m296
+m303
+t39
+NetDegree : 11
+m402
+m403
+m406
+m407
+m408
+m424
+m425
+m428
+m429
+m436
+t40
+NetDegree : 10
+m3
+m4
+m8
+m9
+m10
+m11
+m25
+m26
+m30
+t37
+NetDegree : 10
+m136
+m137
+m141
+m142
+m143
+m144
+m158
+m159
+m163
+t38
+NetDegree : 10
+m269
+m270
+m274
+m275
+m276
+m277
+m291
+m292
+m296
+t39
+NetDegree : 10
+m402
+m403
+m407
+m408
+m409
+m410
+m424
+m425
+m429
+t40
+NetDegree : 10
+m3
+m4
+m8
+m9
+m10
+m11
+m25
+m26
+m30
+t37
+NetDegree : 10
+m136
+m137
+m141
+m142
+m143
+m144
+m158
+m159
+m163
+t38
+NetDegree : 10
+m269
+m270
+m274
+m275
+m276
+m277
+m291
+m292
+m296
+t39
+NetDegree : 10
+m402
+m403
+m407
+m408
+m409
+m410
+m424
+m425
+m429
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m8
+m19
+m30
+m41
+m52
+m63
+m74
+m85
+t37
+NetDegree : 9
+m141
+m152
+m163
+m174
+m185
+m196
+m207
+m218
+t38
+NetDegree : 9
+m274
+m285
+m296
+m307
+m318
+m329
+m340
+m351
+t39
+NetDegree : 9
+m407
+m418
+m429
+m440
+m451
+m462
+m473
+m484
+t40
+NetDegree : 9
+m1
+m2
+m3
+m4
+m5
+m6
+m7
+m8
+t37
+NetDegree : 9
+m134
+m135
+m136
+m137
+m138
+m139
+m140
+m141
+t38
+NetDegree : 9
+m267
+m268
+m269
+m270
+m271
+m272
+m273
+m274
+t39
+NetDegree : 9
+m400
+m401
+m402
+m403
+m404
+m405
+m406
+m407
+t40
+NetDegree : 10
+m4
+m7
+m8
+m9
+m26
+m37
+m41
+m84
+m85
+t37
+NetDegree : 10
+m137
+m140
+m141
+m142
+m159
+m170
+m174
+m217
+m218
+t38
+NetDegree : 10
+m270
+m273
+m274
+m275
+m292
+m303
+m307
+m350
+m351
+t39
+NetDegree : 10
+m403
+m406
+m407
+m408
+m425
+m436
+m440
+m483
+m484
+t40
+NetDegree : 10
+m7
+m37
+m40
+m41
+m80
+m81
+m82
+m84
+m85
+t41
+NetDegree : 10
+m140
+m170
+m173
+m174
+m213
+m214
+m215
+m217
+m218
+t42
+NetDegree : 10
+m273
+m303
+m306
+m307
+m346
+m347
+m348
+m350
+m351
+t43
+NetDegree : 10
+m406
+m436
+m439
+m440
+m479
+m480
+m481
+m483
+m484
+t44
+NetDegree : 11
+m1
+m2
+m5
+m6
+m7
+m24
+m34
+m35
+m37
+m78
+t41
+NetDegree : 11
+m134
+m135
+m138
+m139
+m140
+m157
+m167
+m168
+m170
+m211
+t42
+NetDegree : 11
+m267
+m268
+m271
+m272
+m273
+m290
+m300
+m301
+m303
+m344
+t43
+NetDegree : 11
+m400
+m401
+m404
+m405
+m406
+m423
+m433
+m434
+m436
+m477
+t44
+NetDegree : 11
+m1
+m2
+m5
+m6
+m7
+m24
+m34
+m35
+m37
+m78
+t41
+NetDegree : 11
+m134
+m135
+m138
+m139
+m140
+m157
+m167
+m168
+m170
+m211
+t42
+NetDegree : 11
+m267
+m268
+m271
+m272
+m273
+m290
+m300
+m301
+m303
+m344
+t43
+NetDegree : 11
+m400
+m401
+m404
+m405
+m406
+m423
+m433
+m434
+m436
+m477
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 9
+m7
+m18
+m29
+m40
+m51
+m62
+m73
+m84
+t41
+NetDegree : 9
+m140
+m151
+m162
+m173
+m184
+m195
+m206
+m217
+t42
+NetDegree : 9
+m273
+m284
+m295
+m306
+m317
+m328
+m339
+m350
+t43
+NetDegree : 9
+m406
+m417
+m428
+m439
+m450
+m461
+m472
+m483
+t44
+NetDegree : 10
+m1
+m6
+m34
+m35
+m38
+m39
+m78
+m79
+m83
+t45
+NetDegree : 10
+m134
+m139
+m167
+m168
+m171
+m172
+m211
+m212
+m216
+t46
+NetDegree : 10
+m267
+m272
+m300
+m301
+m304
+m305
+m344
+m345
+m349
+t47
+NetDegree : 10
+m400
+m405
+m433
+m434
+m437
+m438
+m477
+m478
+m482
+t48
+NetDegree : 11
+m1
+m5
+m6
+m34
+m35
+m38
+m39
+m78
+m79
+m83
+t45
+NetDegree : 11
+m134
+m138
+m139
+m167
+m168
+m171
+m172
+m211
+m212
+m216
+t46
+NetDegree : 11
+m267
+m271
+m272
+m300
+m301
+m304
+m305
+m344
+m345
+m349
+t47
+NetDegree : 11
+m400
+m404
+m405
+m433
+m434
+m437
+m438
+m477
+m478
+m482
+t48
+NetDegree : 9
+m1
+m2
+m5
+m6
+m23
+m24
+m27
+m28
+t45
+NetDegree : 9
+m134
+m135
+m138
+m139
+m156
+m157
+m160
+m161
+t46
+NetDegree : 9
+m267
+m268
+m271
+m272
+m289
+m290
+m293
+m294
+t47
+NetDegree : 9
+m400
+m401
+m404
+m405
+m422
+m423
+m426
+m427
+t48
+NetDegree : 10
+m2
+m6
+m34
+m35
+m38
+m39
+m78
+m79
+m83
+t45
+NetDegree : 10
+m135
+m139
+m167
+m168
+m171
+m172
+m211
+m212
+m216
+t46
+NetDegree : 10
+m268
+m272
+m300
+m301
+m304
+m305
+m344
+m345
+m349
+t47
+NetDegree : 10
+m401
+m405
+m433
+m434
+m437
+m438
+m477
+m478
+m482
+t48
+NetDegree : 6
+m1
+m5
+m6
+m24
+m34
+t45
+NetDegree : 6
+m134
+m138
+m139
+m157
+m167
+t46
+NetDegree : 6
+m267
+m271
+m272
+m290
+m300
+t47
+NetDegree : 6
+m400
+m404
+m405
+m423
+m433
+t48
+NetDegree : 6
+m1
+m5
+m6
+m24
+m34
+t45
+NetDegree : 6
+m134
+m138
+m139
+m157
+m167
+t46
+NetDegree : 6
+m267
+m271
+m272
+m290
+m300
+t47
+NetDegree : 6
+m400
+m404
+m405
+m423
+m433
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 9
+m6
+m17
+m28
+m39
+m50
+m61
+m72
+m83
+t45
+NetDegree : 9
+m139
+m150
+m161
+m172
+m183
+m194
+m205
+m216
+t46
+NetDegree : 9
+m272
+m283
+m294
+m305
+m316
+m327
+m338
+m349
+t47
+NetDegree : 9
+m405
+m416
+m427
+m438
+m449
+m460
+m471
+m482
+t48
+NetDegree : 14
+m2
+m3
+m4
+m5
+m9
+m23
+m24
+m25
+m26
+m27
+m28
+m29
+m30
+t49
+NetDegree : 14
+m135
+m136
+m137
+m138
+m142
+m156
+m157
+m158
+m159
+m160
+m161
+m162
+m163
+t50
+NetDegree : 14
+m268
+m269
+m270
+m271
+m275
+m289
+m290
+m291
+m292
+m293
+m294
+m295
+m296
+t51
+NetDegree : 14
+m401
+m402
+m403
+m404
+m408
+m422
+m423
+m424
+m425
+m426
+m427
+m428
+m429
+t52
+NetDegree : 8
+m1
+m5
+m36
+m40
+m80
+m81
+m82
+t49
+NetDegree : 8
+m134
+m138
+m169
+m173
+m213
+m214
+m215
+t50
+NetDegree : 8
+m267
+m271
+m302
+m306
+m346
+m347
+m348
+t51
+NetDegree : 8
+m400
+m404
+m435
+m439
+m479
+m480
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 9
+m5
+m16
+m27
+m38
+m49
+m60
+m71
+m82
+t49
+NetDegree : 9
+m138
+m149
+m160
+m171
+m182
+m193
+m204
+m215
+t50
+NetDegree : 9
+m271
+m282
+m293
+m304
+m315
+m326
+m337
+m348
+t51
+NetDegree : 9
+m404
+m415
+m426
+m437
+m448
+m459
+m470
+m481
+t52
+NetDegree : 13
+m2
+m3
+m4
+m9
+m23
+m24
+m25
+m26
+m27
+m28
+m29
+m30
+t53
+NetDegree : 13
+m135
+m136
+m137
+m142
+m156
+m157
+m158
+m159
+m160
+m161
+m162
+m163
+t54
+NetDegree : 13
+m268
+m269
+m270
+m275
+m289
+m290
+m291
+m292
+m293
+m294
+m295
+m296
+t55
+NetDegree : 13
+m401
+m402
+m403
+m408
+m422
+m423
+m424
+m425
+m426
+m427
+m428
+m429
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m4
+m15
+m26
+m37
+m48
+m59
+m70
+m81
+t53
+NetDegree : 9
+m137
+m148
+m159
+m170
+m181
+m192
+m203
+m214
+t54
+NetDegree : 9
+m270
+m281
+m292
+m303
+m314
+m325
+m336
+m347
+t55
+NetDegree : 9
+m403
+m414
+m425
+m436
+m447
+m458
+m469
+m480
+t56
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 9
+m3
+m14
+m25
+m36
+m47
+m58
+m69
+m80
+t57
+NetDegree : 9
+m136
+m147
+m158
+m169
+m180
+m191
+m202
+m213
+t58
+NetDegree : 9
+m269
+m280
+m291
+m302
+m313
+m324
+m335
+m346
+t59
+NetDegree : 9
+m402
+m413
+m424
+m435
+m446
+m457
+m468
+m479
+t60
+NetDegree : 12
+m3
+m14
+m25
+m29
+m30
+m47
+m48
+m51
+m52
+m69
+m73
+t57
+NetDegree : 12
+m136
+m147
+m158
+m162
+m163
+m180
+m181
+m184
+m185
+m202
+m206
+t58
+NetDegree : 12
+m269
+m280
+m291
+m295
+m296
+m313
+m314
+m317
+m318
+m335
+m339
+t59
+NetDegree : 12
+m402
+m413
+m424
+m428
+m429
+m446
+m447
+m450
+m451
+m468
+m472
+t60
+NetDegree : 9
+m2
+m12
+m23
+m27
+m28
+m45
+m46
+m50
+t63
+NetDegree : 9
+m135
+m145
+m156
+m160
+m161
+m178
+m179
+m183
+t64
+NetDegree : 9
+m268
+m278
+m289
+m293
+m294
+m311
+m312
+m316
+t65
+NetDegree : 9
+m401
+m411
+m422
+m426
+m427
+m444
+m445
+m449
+t66
+NetDegree : 9
+m2
+m12
+m23
+m27
+m28
+m45
+m46
+m50
+t63
+NetDegree : 9
+m135
+m145
+m156
+m160
+m161
+m178
+m179
+m183
+t64
+NetDegree : 9
+m268
+m278
+m289
+m293
+m294
+m311
+m312
+m316
+t65
+NetDegree : 9
+m401
+m411
+m422
+m426
+m427
+m444
+m445
+m449
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 9
+m2
+m13
+m24
+m35
+m46
+m57
+m68
+m79
+t63
+NetDegree : 9
+m135
+m146
+m157
+m168
+m179
+m190
+m201
+m212
+t64
+NetDegree : 9
+m268
+m279
+m290
+m301
+m312
+m323
+m334
+m345
+t65
+NetDegree : 9
+m401
+m412
+m423
+m434
+m445
+m456
+m467
+m478
+t66
+NetDegree : 12
+m2
+m12
+m13
+m23
+m27
+m28
+m45
+m46
+m49
+m50
+m68
+t63
+NetDegree : 12
+m135
+m145
+m146
+m156
+m160
+m161
+m178
+m179
+m182
+m183
+m201
+t64
+NetDegree : 12
+m268
+m278
+m279
+m289
+m293
+m294
+m311
+m312
+m315
+m316
+m334
+t65
+NetDegree : 12
+m401
+m411
+m412
+m422
+m426
+m427
+m444
+m445
+m448
+m449
+m467
+t66
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 9
+m1
+m12
+m23
+m34
+m45
+m56
+m67
+m78
+t67
+NetDegree : 9
+m134
+m145
+m156
+m167
+m178
+m189
+m200
+m211
+t68
+NetDegree : 9
+m267
+m278
+m289
+m300
+m311
+m322
+m333
+m344
+t69
+NetDegree : 9
+m400
+m411
+m422
+m433
+m444
+m455
+m466
+m477
+t70
+NetDegree : 13
+m11
+m20
+m22
+m31
+m33
+m44
+m55
+m59
+m64
+m66
+m77
+m88
+t71
+NetDegree : 13
+m144
+m153
+m155
+m164
+m166
+m177
+m188
+m192
+m197
+m199
+m210
+m221
+t72
+NetDegree : 13
+m277
+m286
+m288
+m297
+m299
+m310
+m321
+m325
+m330
+m332
+m343
+m354
+t74
+NetDegree : 13
+m410
+m419
+m421
+m430
+m432
+m443
+m454
+m458
+m463
+m465
+m476
+m487
+t75
+NetDegree : 13
+m11
+m20
+m22
+m31
+m33
+m44
+m55
+m59
+m64
+m66
+m77
+m88
+t71
+NetDegree : 13
+m144
+m153
+m155
+m164
+m166
+m177
+m188
+m192
+m197
+m199
+m210
+m221
+t72
+NetDegree : 13
+m277
+m286
+m288
+m297
+m299
+m310
+m321
+m325
+m330
+m332
+m343
+m354
+t74
+NetDegree : 13
+m410
+m419
+m421
+m430
+m432
+m443
+m454
+m458
+m463
+m465
+m476
+m487
+t75
+NetDegree : 13
+m11
+m20
+m22
+m31
+m33
+m44
+m55
+m59
+m64
+m66
+m77
+m88
+t71
+NetDegree : 13
+m144
+m153
+m155
+m164
+m166
+m177
+m188
+m192
+m197
+m199
+m210
+m221
+t72
+NetDegree : 13
+m277
+m286
+m288
+m297
+m299
+m310
+m321
+m325
+m330
+m332
+m343
+m354
+t74
+NetDegree : 13
+m410
+m419
+m421
+m430
+m432
+m443
+m454
+m458
+m463
+m465
+m476
+m487
+t75
+NetDegree : 9
+m10
+m11
+m31
+m32
+m33
+m42
+m43
+m44
+t71
+NetDegree : 9
+m143
+m144
+m164
+m165
+m166
+m175
+m176
+m177
+t72
+NetDegree : 9
+m276
+m277
+m297
+m298
+m299
+m308
+m309
+m310
+t74
+NetDegree : 9
+m409
+m410
+m430
+m431
+m432
+m441
+m442
+m443
+t75
+NetDegree : 20
+m10
+m11
+m31
+m32
+m33
+m42
+m43
+m44
+m53
+m54
+m55
+m64
+m65
+m66
+m75
+m77
+m86
+m87
+m88
+t71
+NetDegree : 20
+m143
+m144
+m164
+m165
+m166
+m175
+m176
+m177
+m186
+m187
+m188
+m197
+m198
+m199
+m208
+m210
+m219
+m220
+m221
+t72
+NetDegree : 20
+m276
+m277
+m297
+m298
+m299
+m308
+m309
+m310
+m319
+m320
+m321
+m330
+m331
+m332
+m341
+m343
+m352
+m353
+m354
+t74
+NetDegree : 20
+m409
+m410
+m430
+m431
+m432
+m441
+m442
+m443
+m452
+m453
+m454
+m463
+m464
+m465
+m474
+m476
+m485
+m486
+m487
+t75
+NetDegree : 12
+m10
+m11
+m31
+m32
+m33
+m42
+m43
+m44
+m86
+m87
+m88
+t71
+NetDegree : 12
+m143
+m144
+m164
+m165
+m166
+m175
+m176
+m177
+m219
+m220
+m221
+t72
+NetDegree : 12
+m276
+m277
+m297
+m298
+m299
+m308
+m309
+m310
+m352
+m353
+m354
+t74
+NetDegree : 12
+m409
+m410
+m430
+m431
+m432
+m441
+m442
+m443
+m485
+m486
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 9
+m11
+m22
+m33
+m44
+m55
+m66
+m77
+m88
+t71
+NetDegree : 9
+m144
+m155
+m166
+m177
+m188
+m199
+m210
+m221
+t72
+NetDegree : 9
+m277
+m288
+m299
+m310
+m321
+m332
+m343
+m354
+t74
+NetDegree : 9
+m410
+m421
+m432
+m443
+m454
+m465
+m476
+m487
+t75
+NetDegree : 16
+m11
+m20
+m31
+m33
+m42
+m44
+m53
+m55
+m64
+m66
+m75
+m77
+m86
+m87
+m88
+t71
+NetDegree : 16
+m144
+m153
+m164
+m166
+m175
+m177
+m186
+m188
+m197
+m199
+m208
+m210
+m219
+m220
+m221
+t72
+NetDegree : 16
+m277
+m286
+m297
+m299
+m308
+m310
+m319
+m321
+m330
+m332
+m341
+m343
+m352
+m353
+m354
+t74
+NetDegree : 16
+m410
+m419
+m430
+m432
+m441
+m443
+m452
+m454
+m463
+m465
+m474
+m476
+m485
+m486
+m487
+t75
+NetDegree : 13
+m10
+m21
+m32
+m42
+m43
+m53
+m54
+m65
+m75
+m76
+m86
+m87
+t76
+NetDegree : 13
+m143
+m154
+m165
+m175
+m176
+m186
+m187
+m198
+m208
+m209
+m219
+m220
+t77
+NetDegree : 13
+m276
+m287
+m298
+m308
+m309
+m319
+m320
+m331
+m341
+m342
+m352
+m353
+t78
+NetDegree : 13
+m409
+m420
+m431
+m441
+m442
+m452
+m453
+m464
+m474
+m475
+m485
+m486
+t79
+NetDegree : 13
+m10
+m21
+m32
+m42
+m43
+m53
+m54
+m65
+m75
+m76
+m86
+m87
+t76
+NetDegree : 13
+m143
+m154
+m165
+m175
+m176
+m186
+m187
+m198
+m208
+m209
+m219
+m220
+t77
+NetDegree : 13
+m276
+m287
+m298
+m308
+m309
+m319
+m320
+m331
+m341
+m342
+m352
+m353
+t78
+NetDegree : 13
+m409
+m420
+m431
+m441
+m442
+m452
+m453
+m464
+m474
+m475
+m485
+m486
+t79
+NetDegree : 13
+m10
+m21
+m32
+m42
+m43
+m53
+m54
+m65
+m75
+m76
+m86
+m87
+t76
+NetDegree : 13
+m143
+m154
+m165
+m175
+m176
+m186
+m187
+m198
+m208
+m209
+m219
+m220
+t77
+NetDegree : 13
+m276
+m287
+m298
+m308
+m309
+m319
+m320
+m331
+m341
+m342
+m352
+m353
+t78
+NetDegree : 13
+m409
+m420
+m431
+m441
+m442
+m452
+m453
+m464
+m474
+m475
+m485
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 9
+m10
+m21
+m32
+m43
+m54
+m65
+m76
+m87
+t76
+NetDegree : 9
+m143
+m154
+m165
+m176
+m187
+m198
+m209
+m220
+t77
+NetDegree : 9
+m276
+m287
+m298
+m309
+m320
+m331
+m342
+m353
+t78
+NetDegree : 9
+m409
+m420
+m431
+m442
+m453
+m464
+m475
+m486
+t79
+NetDegree : 7
+m10
+m21
+m32
+m43
+m54
+m65
+t76
+NetDegree : 7
+m143
+m154
+m165
+m176
+m187
+m198
+t77
+NetDegree : 7
+m276
+m287
+m298
+m309
+m320
+m331
+t78
+NetDegree : 7
+m409
+m420
+m431
+m442
+m453
+m464
+t79
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 9
+m9
+m20
+m31
+m42
+m53
+m64
+m75
+m86
+t80
+NetDegree : 9
+m142
+m153
+m164
+m175
+m186
+m197
+m208
+m219
+t81
+NetDegree : 9
+m275
+m286
+m297
+m308
+m319
+m330
+m341
+m352
+t82
+NetDegree : 9
+m408
+m419
+m430
+m441
+m452
+m463
+m474
+m485
+t83
+NetDegree : 13
+m16
+m18
+m19
+m58
+m60
+m61
+m62
+m63
+m70
+m71
+m72
+m74
+t85
+NetDegree : 13
+m149
+m151
+m152
+m191
+m193
+m194
+m195
+m196
+m203
+m204
+m205
+m207
+t86
+NetDegree : 13
+m282
+m284
+m285
+m324
+m326
+m327
+m328
+m329
+m336
+m337
+m338
+m340
+t87
+NetDegree : 13
+m415
+m417
+m418
+m457
+m459
+m460
+m461
+m462
+m469
+m470
+m471
+m473
+t88
+NetDegree : 13
+m16
+m18
+m19
+m58
+m60
+m61
+m62
+m63
+m70
+m71
+m72
+m74
+t85
+NetDegree : 13
+m149
+m151
+m152
+m191
+m193
+m194
+m195
+m196
+m203
+m204
+m205
+m207
+t86
+NetDegree : 13
+m282
+m284
+m285
+m324
+m326
+m327
+m328
+m329
+m336
+m337
+m338
+m340
+t87
+NetDegree : 13
+m415
+m417
+m418
+m457
+m459
+m460
+m461
+m462
+m469
+m470
+m471
+m473
+t88
+NetDegree : 13
+m16
+m18
+m19
+m58
+m60
+m61
+m62
+m63
+m70
+m71
+m72
+m74
+t85
+NetDegree : 13
+m149
+m151
+m152
+m191
+m193
+m194
+m195
+m196
+m203
+m204
+m205
+m207
+t86
+NetDegree : 13
+m282
+m284
+m285
+m324
+m326
+m327
+m328
+m329
+m336
+m337
+m338
+m340
+t87
+NetDegree : 13
+m415
+m417
+m418
+m457
+m459
+m460
+m461
+m462
+m469
+m470
+m471
+m473
+t88
+NetDegree : 12
+m15
+m18
+m19
+m22
+m52
+m59
+m62
+m63
+m70
+m74
+m76
+t85
+NetDegree : 12
+m148
+m151
+m152
+m155
+m185
+m192
+m195
+m196
+m203
+m207
+m209
+t86
+NetDegree : 12
+m281
+m284
+m285
+m288
+m318
+m325
+m328
+m329
+m336
+m340
+m342
+t87
+NetDegree : 12
+m414
+m417
+m418
+m421
+m451
+m458
+m461
+m462
+m469
+m473
+m475
+t88
+NetDegree : 10
+m18
+m19
+m22
+m59
+m62
+m63
+m70
+m74
+m76
+t85
+NetDegree : 10
+m151
+m152
+m155
+m192
+m195
+m196
+m203
+m207
+m209
+t86
+NetDegree : 10
+m284
+m285
+m288
+m325
+m328
+m329
+m336
+m340
+m342
+t87
+NetDegree : 10
+m417
+m418
+m421
+m458
+m461
+m462
+m469
+m473
+m475
+t88
+NetDegree : 10
+m18
+m19
+m22
+m59
+m62
+m63
+m70
+m74
+m76
+t85
+NetDegree : 10
+m151
+m152
+m155
+m192
+m195
+m196
+m203
+m207
+m209
+t86
+NetDegree : 10
+m284
+m285
+m288
+m325
+m328
+m329
+m336
+m340
+m342
+t87
+NetDegree : 10
+m417
+m418
+m421
+m458
+m461
+m462
+m469
+m473
+m475
+t88
+NetDegree : 10
+m16
+m17
+m18
+m19
+m60
+m61
+m62
+m71
+m72
+t85
+NetDegree : 10
+m149
+m150
+m151
+m152
+m193
+m194
+m195
+m204
+m205
+t86
+NetDegree : 10
+m282
+m283
+m284
+m285
+m326
+m327
+m328
+m337
+m338
+t87
+NetDegree : 10
+m415
+m416
+m417
+m418
+m459
+m460
+m461
+m470
+m471
+t88
+NetDegree : 10
+m16
+m17
+m18
+m19
+m60
+m61
+m62
+m71
+m72
+t85
+NetDegree : 10
+m149
+m150
+m151
+m152
+m193
+m194
+m195
+m204
+m205
+t86
+NetDegree : 10
+m282
+m283
+m284
+m285
+m326
+m327
+m328
+m337
+m338
+t87
+NetDegree : 10
+m415
+m416
+m417
+m418
+m459
+m460
+m461
+m470
+m471
+t88
+NetDegree : 7
+m15
+m18
+m19
+m20
+m21
+m22
+t85
+NetDegree : 7
+m148
+m151
+m152
+m153
+m154
+m155
+t86
+NetDegree : 7
+m281
+m284
+m285
+m286
+m287
+m288
+t87
+NetDegree : 7
+m414
+m417
+m418
+m419
+m420
+m421
+t88
+NetDegree : 11
+m15
+m18
+m19
+m22
+m59
+m62
+m63
+m70
+m74
+m76
+t85
+NetDegree : 11
+m148
+m151
+m152
+m155
+m192
+m195
+m196
+m203
+m207
+m209
+t86
+NetDegree : 11
+m281
+m284
+m285
+m288
+m325
+m328
+m329
+m336
+m340
+m342
+t87
+NetDegree : 11
+m414
+m417
+m418
+m421
+m458
+m461
+m462
+m469
+m473
+m475
+t88
+NetDegree : 2
+m18
+t89
+NetDegree : 2
+m151
+t90
+NetDegree : 2
+m284
+t91
+NetDegree : 2
+m417
+t92
+NetDegree : 9
+m12
+m17
+m46
+m50
+m56
+m57
+m67
+m68
+t93
+NetDegree : 9
+m145
+m150
+m179
+m183
+m189
+m190
+m200
+m201
+t94
+NetDegree : 9
+m278
+m283
+m312
+m316
+m322
+m323
+m333
+m334
+t96
+NetDegree : 9
+m411
+m416
+m445
+m449
+m455
+m456
+m466
+m467
+t97
+NetDegree : 9
+m12
+m17
+m46
+m50
+m56
+m57
+m67
+m68
+t93
+NetDegree : 9
+m145
+m150
+m179
+m183
+m189
+m190
+m200
+m201
+t94
+NetDegree : 9
+m278
+m283
+m312
+m316
+m322
+m323
+m333
+m334
+t96
+NetDegree : 9
+m411
+m416
+m445
+m449
+m455
+m456
+m466
+m467
+t97
+NetDegree : 9
+m12
+m17
+m46
+m50
+m56
+m57
+m67
+m68
+t93
+NetDegree : 9
+m145
+m150
+m179
+m183
+m189
+m190
+m200
+m201
+t94
+NetDegree : 9
+m278
+m283
+m312
+m316
+m322
+m323
+m333
+m334
+t96
+NetDegree : 9
+m411
+m416
+m445
+m449
+m455
+m456
+m466
+m467
+t97
+NetDegree : 14
+m14
+m16
+m17
+m56
+m57
+m58
+m60
+m61
+m67
+m68
+m71
+m72
+m73
+t93
+NetDegree : 14
+m147
+m149
+m150
+m189
+m190
+m191
+m193
+m194
+m200
+m201
+m204
+m205
+m206
+t94
+NetDegree : 14
+m280
+m282
+m283
+m322
+m323
+m324
+m326
+m327
+m333
+m334
+m337
+m338
+m339
+t96
+NetDegree : 14
+m413
+m415
+m416
+m455
+m456
+m457
+m459
+m460
+m466
+m467
+m470
+m471
+m472
+t97
+NetDegree : 10
+m16
+m17
+m56
+m60
+m61
+m67
+m68
+m71
+m72
+t93
+NetDegree : 10
+m149
+m150
+m189
+m193
+m194
+m200
+m201
+m204
+m205
+t94
+NetDegree : 10
+m282
+m283
+m322
+m326
+m327
+m333
+m334
+m337
+m338
+t96
+NetDegree : 10
+m415
+m416
+m455
+m459
+m460
+m466
+m467
+m470
+m471
+t97
+NetDegree : 10
+m16
+m17
+m56
+m60
+m61
+m67
+m68
+m71
+m72
+t93
+NetDegree : 10
+m149
+m150
+m189
+m193
+m194
+m200
+m201
+m204
+m205
+t94
+NetDegree : 10
+m282
+m283
+m322
+m326
+m327
+m333
+m334
+m337
+m338
+t96
+NetDegree : 10
+m415
+m416
+m455
+m459
+m460
+m466
+m467
+m470
+m471
+t97
+NetDegree : 6
+m12
+m13
+m14
+m16
+m17
+t93
+NetDegree : 6
+m145
+m146
+m147
+m149
+m150
+t94
+NetDegree : 6
+m278
+m279
+m280
+m282
+m283
+t96
+NetDegree : 6
+m411
+m412
+m413
+m415
+m416
+t97
+NetDegree : 11
+m16
+m17
+m56
+m57
+m58
+m60
+m61
+m67
+m71
+m72
+t93
+NetDegree : 11
+m149
+m150
+m189
+m190
+m191
+m193
+m194
+m200
+m204
+m205
+t94
+NetDegree : 11
+m282
+m283
+m322
+m323
+m324
+m326
+m327
+m333
+m337
+m338
+t96
+NetDegree : 11
+m415
+m416
+m455
+m456
+m457
+m459
+m460
+m466
+m470
+m471
+t97
+NetDegree : 2
+m16
+t98
+NetDegree : 2
+m149
+t99
+NetDegree : 2
+m282
+t100
+NetDegree : 2
+m415
+t101
+NetDegree : 12
+m13
+m14
+m15
+m45
+m47
+m48
+m49
+m51
+m52
+m69
+m73
+t102
+NetDegree : 12
+m146
+m147
+m148
+m178
+m180
+m181
+m182
+m184
+m185
+m202
+m206
+t103
+NetDegree : 12
+m279
+m280
+m281
+m311
+m313
+m314
+m315
+m317
+m318
+m335
+m339
+t104
+NetDegree : 12
+m412
+m413
+m414
+m444
+m446
+m447
+m448
+m450
+m451
+m468
+m472
+t105
+NetDegree : 12
+m13
+m14
+m15
+m45
+m47
+m48
+m49
+m51
+m52
+m69
+m73
+t102
+NetDegree : 12
+m146
+m147
+m148
+m178
+m180
+m181
+m182
+m184
+m185
+m202
+m206
+t103
+NetDegree : 12
+m279
+m280
+m281
+m311
+m313
+m314
+m315
+m317
+m318
+m335
+m339
+t104
+NetDegree : 12
+m412
+m413
+m414
+m444
+m446
+m447
+m448
+m450
+m451
+m468
+m472
+t105
+NetDegree : 12
+m13
+m14
+m15
+m45
+m47
+m48
+m49
+m51
+m52
+m69
+m73
+t102
+NetDegree : 12
+m146
+m147
+m148
+m178
+m180
+m181
+m182
+m184
+m185
+m202
+m206
+t103
+NetDegree : 12
+m279
+m280
+m281
+m311
+m313
+m314
+m315
+m317
+m318
+m335
+m339
+t104
+NetDegree : 12
+m412
+m413
+m414
+m444
+m446
+m447
+m448
+m450
+m451
+m468
+m472
+t105
+NetDegree : 13
+m13
+m14
+m15
+m47
+m48
+m49
+m51
+m52
+m57
+m58
+m69
+m73
+t102
+NetDegree : 13
+m146
+m147
+m148
+m180
+m181
+m182
+m184
+m185
+m190
+m191
+m202
+m206
+t103
+NetDegree : 13
+m279
+m280
+m281
+m313
+m314
+m315
+m317
+m318
+m323
+m324
+m335
+m339
+t104
+NetDegree : 13
+m412
+m413
+m414
+m446
+m447
+m448
+m450
+m451
+m456
+m457
+m468
+m472
+t105
+NetDegree : 13
+m13
+m14
+m15
+m47
+m48
+m49
+m51
+m52
+m57
+m58
+m69
+m73
+t102
+NetDegree : 13
+m146
+m147
+m148
+m180
+m181
+m182
+m184
+m185
+m190
+m191
+m202
+m206
+t103
+NetDegree : 13
+m279
+m280
+m281
+m313
+m314
+m315
+m317
+m318
+m323
+m324
+m335
+m339
+t104
+NetDegree : 13
+m412
+m413
+m414
+m446
+m447
+m448
+m450
+m451
+m456
+m457
+m468
+m472
+t105
+NetDegree : 11
+m15
+m20
+m22
+m52
+m58
+m59
+m63
+m70
+m74
+m76
+t102
+NetDegree : 11
+m148
+m153
+m155
+m185
+m191
+m192
+m196
+m203
+m207
+m209
+t103
+NetDegree : 11
+m281
+m286
+m288
+m318
+m324
+m325
+m329
+m336
+m340
+m342
+t104
+NetDegree : 11
+m414
+m419
+m421
+m451
+m457
+m458
+m462
+m469
+m473
+m475
+t105
+NetDegree : 11
+m15
+m20
+m22
+m52
+m58
+m59
+m63
+m70
+m74
+m76
+t102
+NetDegree : 11
+m148
+m153
+m155
+m185
+m191
+m192
+m196
+m203
+m207
+m209
+t103
+NetDegree : 11
+m281
+m286
+m288
+m318
+m324
+m325
+m329
+m336
+m340
+m342
+t104
+NetDegree : 11
+m414
+m419
+m421
+m451
+m457
+m458
+m462
+m469
+m473
+m475
+t105
+NetDegree : 10
+m12
+m13
+m14
+m49
+m56
+m57
+m67
+m68
+m73
+t107
+NetDegree : 10
+m145
+m146
+m147
+m182
+m189
+m190
+m200
+m201
+m206
+t108
+NetDegree : 10
+m278
+m279
+m280
+m315
+m322
+m323
+m333
+m334
+m339
+t109
+NetDegree : 10
+m411
+m412
+m413
+m448
+m455
+m456
+m466
+m467
+m472
+t110
+NetDegree : 10
+m12
+m13
+m14
+m49
+m56
+m57
+m67
+m68
+m73
+t107
+NetDegree : 10
+m145
+m146
+m147
+m182
+m189
+m190
+m200
+m201
+m206
+t108
+NetDegree : 10
+m278
+m279
+m280
+m315
+m322
+m323
+m333
+m334
+m339
+t109
+NetDegree : 10
+m411
+m412
+m413
+m448
+m455
+m456
+m466
+m467
+m472
+t110
+NetDegree : 15
+m12
+m13
+m23
+m27
+m28
+m29
+m45
+m46
+m47
+m48
+m49
+m50
+m51
+m69
+t111
+NetDegree : 15
+m145
+m146
+m156
+m160
+m161
+m162
+m178
+m179
+m180
+m181
+m182
+m183
+m184
+m202
+t112
+NetDegree : 15
+m278
+m279
+m289
+m293
+m294
+m295
+m311
+m312
+m313
+m314
+m315
+m316
+m317
+m335
+t113
+NetDegree : 15
+m411
+m412
+m422
+m426
+m427
+m428
+m444
+m445
+m446
+m447
+m448
+m449
+m450
+m468
+t114
+NetDegree : 2
+m12
+t115
+NetDegree : 2
+m145
+t116
+NetDegree : 2
+m278
+t118
+NetDegree : 2
+m411
+t119
+NetDegree : 6
+m20
+m21
+m53
+m54
+m55
+t120
+NetDegree : 6
+m153
+m154
+m186
+m187
+m188
+t121
+NetDegree : 6
+m286
+m287
+m319
+m320
+m321
+t122
+NetDegree : 6
+m419
+m420
+m452
+m453
+m454
+t123
+NetDegree : 10
+m21
+m32
+m42
+m43
+m54
+m65
+m75
+m86
+m87
+t120
+NetDegree : 10
+m154
+m165
+m175
+m176
+m187
+m198
+m208
+m219
+m220
+t121
+NetDegree : 10
+m287
+m298
+m308
+m309
+m320
+m331
+m341
+m352
+m353
+t122
+NetDegree : 10
+m420
+m431
+m441
+m442
+m453
+m464
+m474
+m485
+m486
+t123
+NetDegree : 10
+m21
+m32
+m42
+m43
+m54
+m65
+m75
+m86
+m87
+t120
+NetDegree : 10
+m154
+m165
+m175
+m176
+m187
+m198
+m208
+m219
+m220
+t121
+NetDegree : 10
+m287
+m298
+m308
+m309
+m320
+m331
+m341
+m352
+m353
+t122
+NetDegree : 10
+m420
+m431
+m441
+m442
+m453
+m464
+m474
+m485
+m486
+t123
+NetDegree : 9
+m23
+m24
+m25
+m26
+m27
+m28
+m29
+m30
+t26
+NetDegree : 9
+m156
+m157
+m158
+m159
+m160
+m161
+m162
+m163
+t20
+NetDegree : 9
+m289
+m290
+m291
+m292
+m293
+m294
+m295
+m296
+t370
+NetDegree : 9
+m422
+m423
+m424
+m425
+m426
+m427
+m428
+m429
+t27
+NetDegree : 12
+m23
+m27
+m28
+m29
+m45
+m46
+m47
+m48
+m50
+m51
+m69
+t125
+NetDegree : 12
+m156
+m160
+m161
+m162
+m178
+m179
+m180
+m181
+m183
+m184
+m202
+t126
+NetDegree : 12
+m289
+m293
+m294
+m295
+m311
+m312
+m313
+m314
+m316
+m317
+m335
+t127
+NetDegree : 12
+m422
+m426
+m427
+m428
+m444
+m445
+m446
+m447
+m449
+m450
+m468
+t128
+NetDegree : 12
+m23
+m27
+m28
+m29
+m45
+m46
+m47
+m48
+m50
+m51
+m69
+t125
+NetDegree : 12
+m156
+m160
+m161
+m162
+m178
+m179
+m180
+m181
+m183
+m184
+m202
+t126
+NetDegree : 12
+m289
+m293
+m294
+m295
+m311
+m312
+m313
+m314
+m316
+m317
+m335
+t127
+NetDegree : 12
+m422
+m426
+m427
+m428
+m444
+m445
+m446
+m447
+m449
+m450
+m468
+t128
+NetDegree : 2
+m28
+t129
+NetDegree : 2
+m161
+t130
+NetDegree : 2
+m294
+t131
+NetDegree : 2
+m427
+t132
+NetDegree : 2
+m27
+t133
+NetDegree : 2
+m160
+t134
+NetDegree : 2
+m293
+t135
+NetDegree : 2
+m426
+t136
+NetDegree : 2
+m26
+t137
+NetDegree : 2
+m159
+t138
+NetDegree : 2
+m292
+t139
+NetDegree : 2
+m425
+t140
+NetDegree : 2
+m25
+t141
+NetDegree : 2
+m158
+t142
+NetDegree : 2
+m291
+t143
+NetDegree : 2
+m424
+t144
+NetDegree : 2
+m23
+t145
+NetDegree : 2
+m156
+t146
+NetDegree : 2
+m289
+t147
+NetDegree : 2
+m422
+t148
+NetDegree : 10
+m31
+m33
+m44
+m53
+m55
+m64
+m66
+m77
+m88
+t149
+NetDegree : 10
+m164
+m166
+m177
+m186
+m188
+m197
+m199
+m210
+m221
+t150
+NetDegree : 10
+m297
+m299
+m310
+m319
+m321
+m330
+m332
+m343
+m354
+t151
+NetDegree : 10
+m430
+m432
+m443
+m452
+m454
+m463
+m465
+m476
+m487
+t152
+NetDegree : 10
+m31
+m33
+m44
+m53
+m55
+m64
+m66
+m77
+m88
+t149
+NetDegree : 10
+m164
+m166
+m177
+m186
+m188
+m197
+m199
+m210
+m221
+t150
+NetDegree : 10
+m297
+m299
+m310
+m319
+m321
+m330
+m332
+m343
+m354
+t151
+NetDegree : 10
+m430
+m432
+m443
+m452
+m454
+m463
+m465
+m476
+m487
+t152
+NetDegree : 4
+m31
+m32
+m33
+t149
+NetDegree : 4
+m164
+m165
+m166
+t150
+NetDegree : 4
+m297
+m298
+m299
+t151
+NetDegree : 4
+m430
+m431
+m432
+t152
+NetDegree : 8
+m40
+m41
+m80
+m81
+m82
+m84
+m85
+t154
+NetDegree : 8
+m173
+m174
+m213
+m214
+m215
+m217
+m218
+t155
+NetDegree : 8
+m306
+m307
+m346
+m347
+m348
+m350
+m351
+t156
+NetDegree : 8
+m439
+m440
+m479
+m480
+m481
+m483
+m484
+t157
+NetDegree : 8
+m40
+m41
+m80
+m81
+m82
+m84
+m85
+t154
+NetDegree : 8
+m173
+m174
+m213
+m214
+m215
+m217
+m218
+t155
+NetDegree : 8
+m306
+m307
+m346
+m347
+m348
+m350
+m351
+t156
+NetDegree : 8
+m439
+m440
+m479
+m480
+m481
+m483
+m484
+t157
+NetDegree : 13
+m36
+m38
+m39
+m40
+m41
+m79
+m80
+m81
+m82
+m83
+m84
+m85
+t154
+NetDegree : 13
+m169
+m171
+m172
+m173
+m174
+m212
+m213
+m214
+m215
+m216
+m217
+m218
+t155
+NetDegree : 13
+m302
+m304
+m305
+m306
+m307
+m345
+m346
+m347
+m348
+m349
+m350
+m351
+t156
+NetDegree : 13
+m435
+m437
+m438
+m439
+m440
+m478
+m479
+m480
+m481
+m482
+m483
+m484
+t157
+NetDegree : 14
+m0
+m36
+m38
+m39
+m40
+m41
+m79
+m80
+m81
+m82
+m83
+m84
+m85
+t154
+NetDegree : 14
+m133
+m169
+m171
+m172
+m173
+m174
+m212
+m213
+m214
+m215
+m216
+m217
+m218
+t155
+NetDegree : 14
+m266
+m302
+m304
+m305
+m306
+m307
+m345
+m346
+m347
+m348
+m349
+m350
+m351
+t156
+NetDegree : 14
+m399
+m435
+m437
+m438
+m439
+m440
+m478
+m479
+m480
+m481
+m482
+m483
+m484
+t157
+NetDegree : 9
+m34
+m35
+m36
+m37
+m38
+m39
+m40
+m41
+t154
+NetDegree : 9
+m167
+m168
+m169
+m170
+m171
+m172
+m173
+m174
+t155
+NetDegree : 9
+m300
+m301
+m302
+m303
+m304
+m305
+m306
+m307
+t156
+NetDegree : 9
+m433
+m434
+m435
+m436
+m437
+m438
+m439
+m440
+t157
+NetDegree : 6
+m36
+m40
+m80
+m81
+m82
+t158
+NetDegree : 6
+m169
+m173
+m213
+m214
+m215
+t159
+NetDegree : 6
+m302
+m306
+m346
+m347
+m348
+t160
+NetDegree : 6
+m435
+m439
+m479
+m480
+m481
+t161
+NetDegree : 10
+m0
+m34
+m35
+m36
+m38
+m39
+m78
+m79
+m83
+t162
+NetDegree : 10
+m133
+m167
+m168
+m169
+m171
+m172
+m211
+m212
+m216
+t163
+NetDegree : 10
+m266
+m300
+m301
+m302
+m304
+m305
+m344
+m345
+m349
+t164
+NetDegree : 10
+m399
+m433
+m434
+m435
+m437
+m438
+m477
+m478
+m482
+t165
+NetDegree : 5
+m35
+m36
+m38
+m39
+t162
+NetDegree : 5
+m168
+m169
+m171
+m172
+t163
+NetDegree : 5
+m301
+m302
+m304
+m305
+t164
+NetDegree : 5
+m434
+m435
+m437
+m438
+t165
+NetDegree : 8
+m34
+m35
+m38
+m39
+m78
+m79
+m83
+t162
+NetDegree : 8
+m167
+m168
+m171
+m172
+m211
+m212
+m216
+t163
+NetDegree : 8
+m300
+m301
+m304
+m305
+m344
+m345
+m349
+t164
+NetDegree : 8
+m433
+m434
+m437
+m438
+m477
+m478
+m482
+t165
+NetDegree : 2
+m38
+t166
+NetDegree : 2
+m171
+t167
+NetDegree : 2
+m304
+t168
+NetDegree : 2
+m437
+t169
+NetDegree : 2
+m37
+t170
+NetDegree : 2
+m170
+t171
+NetDegree : 2
+m303
+t172
+NetDegree : 2
+m436
+t173
+NetDegree : 2
+m36
+t174
+NetDegree : 2
+m169
+t175
+NetDegree : 2
+m302
+t176
+NetDegree : 2
+m435
+t177
+NetDegree : 2
+m35
+t178
+NetDegree : 2
+m168
+t179
+NetDegree : 2
+m301
+t180
+NetDegree : 2
+m434
+t181
+NetDegree : 2
+m34
+t182
+NetDegree : 2
+m167
+t183
+NetDegree : 2
+m300
+t184
+NetDegree : 2
+m433
+t185
+NetDegree : 4
+m42
+m43
+m44
+t186
+NetDegree : 4
+m175
+m176
+m177
+t187
+NetDegree : 4
+m308
+m309
+m310
+t188
+NetDegree : 4
+m441
+m442
+m443
+t189
+NetDegree : 9
+m45
+m46
+m47
+m48
+m49
+m50
+m51
+m52
+t190
+NetDegree : 9
+m178
+m179
+m180
+m181
+m182
+m183
+m184
+m185
+t191
+NetDegree : 9
+m311
+m312
+m313
+m314
+m315
+m316
+m317
+m318
+t192
+NetDegree : 9
+m444
+m445
+m446
+m447
+m448
+m449
+m450
+m451
+t193
+NetDegree : 2
+m51
+t194
+NetDegree : 2
+m184
+t195
+NetDegree : 2
+m317
+t196
+NetDegree : 2
+m450
+t197
+NetDegree : 2
+m50
+t198
+NetDegree : 2
+m183
+t199
+NetDegree : 2
+m316
+t200
+NetDegree : 2
+m449
+t201
+NetDegree : 2
+m49
+t202
+NetDegree : 2
+m182
+t203
+NetDegree : 2
+m315
+t204
+NetDegree : 2
+m448
+t205
+NetDegree : 2
+m48
+t206
+NetDegree : 2
+m181
+t207
+NetDegree : 2
+m314
+t208
+NetDegree : 2
+m447
+t209
+NetDegree : 2
+m47
+t210
+NetDegree : 2
+m180
+t211
+NetDegree : 2
+m313
+t212
+NetDegree : 2
+m446
+t213
+NetDegree : 2
+m46
+t214
+NetDegree : 2
+m179
+t215
+NetDegree : 2
+m312
+t216
+NetDegree : 2
+m445
+t217
+NetDegree : 2
+m45
+t218
+NetDegree : 2
+m178
+t219
+NetDegree : 2
+m311
+t220
+NetDegree : 2
+m444
+t221
+NetDegree : 4
+m53
+m54
+m55
+t222
+NetDegree : 4
+m186
+m187
+m188
+t223
+NetDegree : 4
+m319
+m320
+m321
+t224
+NetDegree : 4
+m452
+m453
+m454
+t225
+NetDegree : 7
+m57
+m58
+m59
+m61
+m62
+m63
+t226
+NetDegree : 7
+m190
+m191
+m192
+m194
+m195
+m196
+t227
+NetDegree : 7
+m323
+m324
+m325
+m327
+m328
+m329
+t228
+NetDegree : 7
+m456
+m457
+m458
+m460
+m461
+m462
+t229
+NetDegree : 2
+m62
+t232
+NetDegree : 2
+m195
+t233
+NetDegree : 2
+m328
+t234
+NetDegree : 2
+m461
+t235
+NetDegree : 2
+m61
+t236
+NetDegree : 2
+m194
+t237
+NetDegree : 2
+m327
+t238
+NetDegree : 2
+m460
+t239
+NetDegree : 3
+m60
+t240
+t361
+NetDegree : 3
+m193
+t19
+t241
+NetDegree : 3
+m326
+t243
+t364
+NetDegree : 3
+m459
+t7
+t244
+NetDegree : 2
+m59
+t245
+NetDegree : 2
+m192
+t246
+NetDegree : 2
+m325
+t247
+NetDegree : 2
+m458
+t248
+NetDegree : 2
+m58
+t249
+NetDegree : 2
+m191
+t250
+NetDegree : 2
+m324
+t251
+NetDegree : 2
+m457
+t252
+NetDegree : 2
+m57
+t254
+NetDegree : 2
+m190
+t255
+NetDegree : 2
+m323
+t256
+NetDegree : 2
+m456
+t257
+NetDegree : 2
+m56
+t258
+NetDegree : 2
+m189
+t259
+NetDegree : 2
+m322
+t260
+NetDegree : 2
+m455
+t261
+NetDegree : 4
+m64
+m65
+m66
+t262
+NetDegree : 4
+m197
+m198
+m199
+t263
+NetDegree : 4
+m330
+m331
+m332
+t265
+NetDegree : 4
+m463
+m464
+m465
+t266
+NetDegree : 11
+m67
+m68
+m69
+m70
+m71
+m72
+m73
+m74
+m76
+m77
+t278
+NetDegree : 11
+m200
+m201
+m202
+m203
+m204
+m205
+m206
+m207
+m209
+m210
+t279
+NetDegree : 11
+m333
+m334
+m335
+m336
+m337
+m338
+m339
+m340
+m342
+m343
+t280
+NetDegree : 11
+m466
+m467
+m468
+m469
+m470
+m471
+m472
+m473
+m475
+m476
+t281
+NetDegree : 2
+m473
+t268
+NetDegree : 2
+m73
+t269
+NetDegree : 2
+m206
+t270
+NetDegree : 2
+m339
+t271
+NetDegree : 2
+m472
+t272
+NetDegree : 2
+m72
+t273
+NetDegree : 2
+m205
+t274
+NetDegree : 2
+m338
+t276
+NetDegree : 2
+m471
+t277
+NetDegree : 2
+m70
+t282
+NetDegree : 2
+m203
+t283
+NetDegree : 2
+m336
+t284
+NetDegree : 2
+m469
+t285
+NetDegree : 2
+m69
+t287
+NetDegree : 2
+m202
+t288
+NetDegree : 2
+m335
+t289
+NetDegree : 2
+m468
+t290
+NetDegree : 2
+m68
+t291
+NetDegree : 2
+m201
+t292
+NetDegree : 2
+m334
+t293
+NetDegree : 2
+m467
+t294
+NetDegree : 2
+m67
+t295
+NetDegree : 2
+m200
+t296
+NetDegree : 2
+m333
+t298
+NetDegree : 2
+m466
+t299
+NetDegree : 3
+m351
+t300
+t364
+NetDegree : 3
+m484
+t7
+t301
+NetDegree : 2
+m84
+t302
+NetDegree : 2
+m217
+t303
+NetDegree : 2
+m350
+t304
+NetDegree : 2
+m483
+t305
+NetDegree : 4
+m78
+m79
+m83
+t306
+NetDegree : 4
+m211
+m212
+m216
+t307
+NetDegree : 4
+m344
+m345
+m349
+t308
+NetDegree : 4
+m477
+m478
+m482
+t309
+NetDegree : 2
+m82
+t310
+NetDegree : 2
+m215
+t311
+NetDegree : 2
+m348
+t312
+NetDegree : 2
+m481
+t313
+NetDegree : 2
+m81
+t315
+NetDegree : 2
+m214
+t316
+NetDegree : 2
+m347
+t317
+NetDegree : 2
+m480
+t318
+NetDegree : 4
+m78
+m79
+m80
+t319
+NetDegree : 4
+m211
+m212
+m213
+t320
+NetDegree : 4
+m344
+m345
+m346
+t321
+NetDegree : 4
+m477
+m478
+m479
+t322
+NetDegree : 2
+m79
+t323
+NetDegree : 2
+m212
+t324
+NetDegree : 2
+m345
+t325
+NetDegree : 2
+m478
+t326
+NetDegree : 2
+m78
+t327
+NetDegree : 2
+m211
+t328
+NetDegree : 2
+m344
+t329
+NetDegree : 2
+m477
+t330
+NetDegree : 4
+m86
+m87
+m88
+t331
+NetDegree : 4
+m219
+m220
+m221
+t332
+NetDegree : 4
+m352
+m353
+m354
+t333
+NetDegree : 4
+m485
+m486
+m487
+t334
+NetDegree : 2
+m0
+t335
+NetDegree : 2
+m133
+t336
+NetDegree : 2
+m266
+t337
+NetDegree : 2
+m399
+t338
+NetDegree : 2
+m0
+t335
+NetDegree : 2
+m133
+t336
+NetDegree : 2
+m266
+t337
+NetDegree : 2
+m399
+t338
+NetDegree : 2
+m0
+t335
+NetDegree : 2
+m133
+t336
+NetDegree : 2
+m266
+t337
+NetDegree : 2
+m399
+t338
