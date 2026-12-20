@@ -71,6 +71,19 @@ n200+n300 −0.001762，p = 8.59e-3）。`random_insert` 相对 `static_swap` �
 旧 `main12`/`main24` 使用了在 seeds 1–20 上训练的模型，属于训练集内/泄漏结果，已归档，
 不进入论文主表。详见 3.7 节与 `results/route_b/REPORT.md`。
 
+**P0 方法主线缺口（2026-12-20）。** 补充实验补齐方法主线缺口（详见 3.7 节与
+`results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`）：(i) Route B × `hybrid_swap` 相对
+`hybrid_swap` 改善 −0.000478（82/40 胜，p=2.6e-4），但 `hybrid_random_insert` 也有
+−0.000498（p=9.1e-5），`hybrid_learn_insert` vs `hybrid_random_insert` 为 +0.000020
+（p=0.935）；静态 `learn_insert` 仍是总体最优（0.768749 vs 0.769531）。(ii) 预算/规模自适应
+候选族选择（`--ranker-families auto`）在系统化 swap fallback 可覆盖 `n(n-1)/2` 对时选
+insert，否则选 swap；在现代设计 1.0E/0.5E/0.25E 上与 `learn_insert` 逐位一致（80/80 打平），
+在合成 n500/n1000 上与 `learn_swap_only` 逐位一致；在真实 532 宏 `ariane_x4` 上全预算选
+insert（0.699315 vs static 0.701020，p=0.027），0.25E 选 swap（0.823352 vs 0.828452，
+p=0.049），避开了 0.25E 下 insert-first 的退化（0.828959）。(iii) 固定轮廓 Route B（util 0.5–0.8）在不损害可行性的前提下保持学习型压缩增益：配对 delta
+在 util 0.50 为 −0.000786（p=0.0030）、0.60 为 +0.000038（p=0.541）、0.70 为 −0.000551
+（p=0.415）、0.80 为 −0.001060（p=0.0056）；两方法可行率均为 99.1%/100%。
+
 ---
 
 ## 2. 算法
@@ -488,6 +501,35 @@ mempool 75% / 1.79×；nvdla 65% / 1.38×。
 mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练的零样本排序器。增加现代训练
 日志可能进一步改善，但并非必需。
 
+**P0 方法主线缺口（`results/route_b/p0_gaps/`）。**
+
+*Route B × `hybrid_swap`（clean 2-fold 种子交叉拟合，11 实例 × 30 种子）。*
+`hybrid_learn_insert` 0.769531 vs `hybrid_swap` 0.770009：delta −0.000478，82/40 胜，
+p = 2.6e-4；但 `hybrid_random_insert` 0.769511 给出几乎相同的 −0.000498（p = 9.1e-5），
+`hybrid_learn_insert` vs `hybrid_random_insert` 为 +0.000020（p = 0.935）。
+`hybrid_learn_insert` vs `static_swap` 为 +0.000216（p = 0.911），vs 静态 `learn_insert`
+为 +0.000782（p = 0.476）：hybrid 上的增益同样来自 insert-first 效应，静态 Route B 仍是
+总体最优。在 n200/n300 上 `hybrid_learn_insert` 略低于静态 `learn_insert`（n200 −0.000754，
+p = 0.556；n300 −0.001636，p = 0.360），不显著。
+
+*预算/规模自适应候选族选择。* `--ranker-families auto` 在系统化 swap fallback 预算可覆盖
+全部 `n(n-1)/2` 对时选 insertion，否则选 swap；`--ranker-refresh-min auto` 对 insert 用
+refresh 1、对 swap 用 1000。现代设计（20 种子 × 3 预算）三个预算都选 insert，且与
+`learn_insert` 逐位一致（每预算 0/0/80 打平；1.0E 0.596816、0.5E 0.604442、0.25E 0.618346）。
+合成 n500/n1000（200k 压力预算）选 swap，与 `learn_swap_only` 逐位一致（0.798905 /
+1.096649）。真实 532 宏 `ariane_x4`（10 种子，零样本）：全预算 `E = 1,164,000` 选 insert，
+与 `learn_insert` 一致（0.699315 vs static 0.701020，−0.001706，8/2，p = 0.027；
+`learn_swap` 0.699032，p = 0.131）；缩减预算 `0.25E = 291,000` 选 swap，与 `learn_swap`
+一致（0.823352 vs static 0.828452，−0.005100，8/2，p = 0.049），而 `learn_insert` 退化
+（0.828959，+0.000507，p = 1.0）。
+
+*固定轮廓 Route B（util 0.5–0.8，11 实例 × 10 种子，fold-B clean 模型）。*
+`learn_insert` vs `static_swap` 配对 delta：util 0.50 −0.000786（42/20 胜，p = 0.0030）；
+0.60 +0.000038（38/26，p = 0.541）；0.70 −0.000551（29/32，p = 0.415）；0.80 −0.001060
+（44/17，p = 0.0056）。可行率不变（0.50 为 99.1%，0.60–0.80 为 100%），overflow 约为 0；
+学习型压缩的增益在固定轮廓约束下仍然存在，且不损害可行性。完整表见
+`results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`。
+
 **局限。** 在 MCNC/GSRC 11 实例 × 30 种子上，`learn_insert` 显著优于 `static_swap`
 （p = 1.29e-5），但相对 `random_insert` 的差值为 −0.000217、p = 0.355（不显著）：
 11 实例上的收益部分来自“先做一轮 insertion + fallback”本身，而非学习排序；学习排序的
@@ -506,6 +548,7 @@ mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练�
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49（*.block + *.nets）
 │   ├─ gsrc/                   n10, n30, n50, n100, n200, n300（*.hardblocks + *.nets + *.pl）
 │   ├─ modern/                 ariane, blackparrot, mempool, nvdla（转换的 NanGate45 设计）
+│   ├─ large/                  ariane_x4（532 硬宏，转换的 ariane_X4_xflip_yflip）
 │   └─ synthetic/              n500, n1000（由 n300 分布生成的压力测试实例）
 ├─ include/
 │   ├─ floorplan.h             核心数据结构与接口
@@ -544,6 +587,7 @@ mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练�
 │   ├─ run_route_b.py          Route B 实验运行器（JSON spec）
 │   ├─ analyze_route_b.py      Route B 配对统计
 │   ├─ analyze_route_b_clean.py  clean 2-fold 30 种子 Route B 统计
+│   ├─ analyze_route_b_p0.py   P0 方法主线缺口：hybrid×Route B、auto 候选族、固定轮廓、大规模
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace 分析
 │   ├─ run_modern_route_b.py   现代设计 Route B：全/缩减预算 + trace
 │   ├─ analyze_modern_route_b.py  现代 Route B 统计、预算饱和、eval-to-target
@@ -556,8 +600,9 @@ mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练�
 │   │                          compaction_sensitivity、main30、summary/P0_REPORT.md
 │   ├─ modern/                 现代设计结果：基础 20 种子 CSV、route_b/（Route B 全/缩减预算
 │   │                          + traces）、route_b_s30/、s30/、route_b_da/、summary/
-│   ├─ route_b/                Route B 学习型压缩：REPORT.md、main12、main24、
-│   │                          large、traces、消融、模型文件
+│   ├─ route_b/                Route B 学习型压缩：REPORT.md、clean/（clean 30 种子主结果）、
+│   │                          main12/main24（归档 in-sample）、large、p0_gaps/（hybrid×Route B、
+│   │                          auto 候选族、固定轮廓、ariane_x4 大规模）、traces、消融、模型文件
 │   ├─ raw/                    早期 10 实例与筛选结果
 │   └─ summary/                汇总表、图
 ├─ docs/
@@ -600,6 +645,7 @@ make
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block`（轮廓、模块尺寸、端子坐标）+ `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks`（hardrectilinear 矩形）+ `*.nets` + `*.pl`（端子坐标） |
 | 现代设计 | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`，由 MacroPlacement NanGate45 网表转换 |
+| 大规模真实设计 | ariane_x4(532) | `*.hardblocks` + `*.nets` + `*.pl`，由 MacroPlacement `ariane_X4_xflip_yflip` 转换 |
 | 合成实例 | n500(500), n1000(1000) | `*.hardblocks` + `*.nets` + `*.pl`，按 n300 尺寸/net degree 分布生成 |
 
 - MCNC 数据为经典 `*.block` / `*.nets` 布局；GSRC 与现代设计为 UCSC bookshelf 布局
@@ -615,6 +661,10 @@ make
   `data/modern/README.md`。
 - 合成实例 `n500` / `n1000` 由 `scripts/gen_synthetic_gsrc.py` 按 n300 的模块尺寸与 net degree
   分布重采样生成；在 Route B 中作为预算饱和压力测试（200k 评价预算），不纳入 11 实例主表。
+- `data/large/ariane_x4` 由同一 MacroPlacement 转换器从
+  `CodeElements/SimulatedAnnealingGWTW/test/ariane_X4_xflip_yflip` 转换（532 个硬宏、
+  2081 条网络、387 个端子），详见 `data/large/README.md`；用于真实大规模设计零样本测试
+  （全预算 `E = 1,164,000` 与缩减预算 `0.25E = 291,000`）。
 - 所有算法读取同一份文件；`A0` 与 `HPWL0` 每个实例计算一次并共享。
 
 ## 7. 用法
@@ -643,7 +693,7 @@ make
 | `--n-ops 3\|4`、`--composite 1\|2\|3` | 算子集扩展 |
 | `--restart-frac F`、`--reheat-frac F`、`--kick N`、`--restart-mode soft\|hard` | 停滞重启 |
 | `--post-frac F`、`--post-mode 0\|1`、`--post-swap-frac F`、`--post-components MASK` | 退火后压缩 |
-| `--post-ranker random\|guided\|learn\|online`、`--ranker-families MASK`、`--ranker-top-frac F`、`--ranker-top-k N`、`--ranker-rank-frac F`、`--ranker-insert-top N`、`--ranker-refresh-min N`、`--ranker-model FILE` | 学习型压缩候选排序（Route B） |
+| `--post-ranker random\|guided\|learn\|online`、`--ranker-families MASK\|auto`、`--ranker-top-frac F`、`--ranker-top-k N`、`--ranker-rank-frac F`、`--ranker-insert-top N`、`--ranker-refresh-min N\|auto`、`--ranker-model FILE` | 学习型压缩候选排序（Route B）；`auto` 按 `post_budget` 与 `n(n-1)/2` 覆盖率自动选择 swap/insert |
 | `--log-candidates FILE`、`--log-max N`、`--log-families MASK`、`--post-trace FILE` | 训练候选日志与压缩阶段轨迹 |
 | `--term-mode scale\|fixed` | HPWL 端子处理 |
 | `--trace F`、`--trace-stride N`、`--trace-frac F` | 收敛 / 算子轨迹 |
@@ -690,6 +740,15 @@ python scripts/train_ranker.py --logs-dir results/route_b/logs \
   --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global
 python scripts/analyze_route_b_clean.py
 
+# P0 方法主线缺口：hybrid×Route B、预算/规模自适应候选族、固定轮廓 Route B、ariane_x4 大规模零样本
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_hybrid.json
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_auto_large.json
+python scripts/run_modern_route_b.py --variants learn_auto --budgets 1.0,0.5,0.25 \
+  --seeds 1-20 --workers 15 --out-dir results/route_b/p0_gaps/modern_auto
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_fixed_outline.json
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_large_real.json
+python scripts/analyze_route_b_p0.py
+
 # 现代设计 Route B：零样本全/缩减预算、30 种子扩展、领域适配
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
   --budgets 1.0 --seeds 1-20 --workers 14 --traces --out-dir results/modern/route_b
@@ -717,7 +776,7 @@ python scripts/analyze_ablation.py
 | 探索下限 | `eps = 0.05`（`eps0` 强制 0） |
 | 静态概率 | `0.20 / 0.60 / 0.20`（`config/static_probs.conf`） |
 | 调参集 / 测试集 | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
-| 种子数 | `results/main11` 与现代基础表 20 种子；现代 Route B 关键对比（`s30`/`route_b_s30`）30 种子；P0 主表/SOTA/固定轮廓/hybrid/消融 30 种子；alpha/压缩敏感性 20 种子 |
+| 种子数 | `results/main11` 与现代基础表 20 种子；现代 Route B 关键对比（`s30`/`route_b_s30`）30 种子；P0 主表/SOTA/固定轮廓/hybrid/消融 30 种子；alpha/压缩敏感性 20 种子；hybrid×Route B（`p0_gaps/hybrid`，clean 2-fold）30 种子；现代 `learn_auto`（3 预算）20 种子；固定轮廓 Route B（`p0_gaps/fixed_outline`，fold-B clean）与 `ariane_x4`（`p0_gaps/large_real`）10 种子 |
 
 ## 9. 环境
 

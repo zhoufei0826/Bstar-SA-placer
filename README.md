@@ -83,6 +83,23 @@ The earlier `main12`/`main24` tables were evaluated with a model trained on seed
 are kept only as archived in-sample results; details are in Section 3.7 and
 `results/route_b/REPORT.md`.
 
+**P0 method-line gaps (2026-12-20).** Follow-up experiments close the remaining
+method-line gaps (details in Section 3.7 and `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`):
+(i) Route B on `hybrid_swap` improves over `hybrid_swap` by −0.000478 (82/40 wins, p = 2.6e-4),
+but `hybrid_random_insert` gives the same gain (−0.000498, p = 9.1e-5) and
+`hybrid_learn_insert` vs `hybrid_random_insert` is +0.000020 (p = 0.935); static
+`learn_insert` remains the best overall (0.768749 vs 0.769531).
+(ii) Budget/scale-adaptive candidate-family selection (`--ranker-families auto`) chooses insertion
+when the systematic swap fallback can cover all `n(n-1)/2` pairs and swap otherwise; it exactly
+reproduces `learn_insert` on the modern designs at 1.0E/0.5E/0.25E (80/80 ties) and
+`learn_swap_only` on synthetic n500/n1000, and on the real 532-macro `ariane_x4` it selects
+insert at full budget (0.699315 vs 0.701020 static, p = 0.027) and swap at 0.25E (0.823352 vs
+0.828452 static, p = 0.049), avoiding the degraded insert-first result at 0.25E (0.828959).
+(iii) Fixed-outline Route B (util 0.5–0.8) keeps the learned-compaction gain without hurting
+feasibility: paired delta −0.000786 (p = 0.0030) at util 0.50, +0.000038 (p = 0.541) at 0.60,
+−0.000551 (p = 0.415) at 0.70, and −0.001060 (p = 0.0056) at 0.80; feasibility is 99.1%/100%
+for both methods.
+
 ---
 
 ## 2. Algorithms
@@ -528,6 +545,37 @@ design is not consistently better (worse on ariane/blackparrot, better on mempoo
 nvdla), so the zero-shot MCNC/GSRC ranker is used for the main modern comparison. More modern
 training logs may help but are not required.
 
+**P0 method-line gaps (`results/route_b/p0_gaps/`).**
+
+*Route B × `hybrid_swap` (clean 2-fold seed cross-fitting, 11 instances × 30 seeds).*
+`hybrid_learn_insert` 0.769531 vs `hybrid_swap` 0.770009: delta −0.000478, 82/40 wins,
+p = 2.6e-4; but `hybrid_random_insert` 0.769511 gives essentially the same delta −0.000498
+(p = 9.1e-5), and `hybrid_learn_insert` vs `hybrid_random_insert` is +0.000020 (p = 0.935).
+`hybrid_learn_insert` vs `static_swap` is +0.000216 (p = 0.911) and vs static
+`learn_insert` is +0.000782 (p = 0.476): the hybrid gain is again the insert-first effect,
+and static Route B remains best overall. On n200/n300 `hybrid_learn_insert` is slightly lower
+than static `learn_insert` (n200 −0.000754, p = 0.556; n300 −0.001636, p = 0.360), not
+significant.
+
+*Budget/scale-adaptive candidate-family selection.* `--ranker-families auto` chooses insertion
+when the systematic swap fallback budget covers all `n(n-1)/2` pairs, otherwise swap;
+`--ranker-refresh-min auto` uses refresh 1 for insert and 1000 for swap. On the modern designs
+(20 seeds × 3 budgets) it selects insert at all three budgets and matches `learn_insert`
+exactly (0/0/80 ties per budget; e.g. 1.0E 0.596816, 0.5E 0.604442, 0.25E 0.618346). On
+synthetic n500/n1000 (200k stress budget) it selects swap and matches `learn_swap_only`
+exactly (0.798905 / 1.096649). On the real 532-macro `ariane_x4` (10 seeds, zero-shot):
+full budget `E = 1,164,000` selects insert and matches `learn_insert` (0.699315 vs static
+0.701020, −0.001706, 8/2, p = 0.027; `learn_swap` 0.699032, p = 0.131); reduced budget
+`0.25E = 291,000` selects swap and matches `learn_swap` (0.823352 vs static 0.828452,
+−0.005100, 8/2, p = 0.049), whereas `learn_insert` degrades (0.828959, +0.000507, p = 1.0).
+
+*Fixed-outline Route B (util 0.5–0.8, 11 instances × 10 seeds, fold-B clean model).*
+`learn_insert` vs `static_swap` paired delta: util 0.50 −0.000786 (42/20 wins, p = 0.0030);
+0.60 +0.000038 (38/26, p = 0.541); 0.70 −0.000551 (29/32, p = 0.415); 0.80 −0.001060
+(44/17, p = 0.0056). Feasibility is unchanged (99.1% at 0.50, 100% at 0.60–0.80) and overflow
+is ~0; the learned compaction gain therefore survives the fixed-outline constraint without
+hurting feasibility. Full table: `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`.
+
 **Limitations.** On MCNC/GSRC 11 instances × 30 seeds, `learn_insert` beats `static_swap`
 (p = 1.29e-5) but is not significantly better than `random_insert` (delta −0.000217,
 p = 0.355): much of the 11-instance gain comes from the "insert-first + fallback" effect, not
@@ -547,6 +595,7 @@ netlists and is not directly comparable to full Circuit Training proxy-cost resu
 │   ├─ mcnc/                   apte, xerox, hp, ami33, ami49 (*.block + *.nets)
 │   ├─ gsrc/                   n10, n30, n50, n100, n200, n300 (*.hardblocks + *.nets + *.pl)
 │   ├─ modern/                 ariane, blackparrot, mempool, nvdla (converted NanGate45 designs)
+│   ├─ large/                  ariane_x4 (532 hard macros, converted ariane_X4_xflip_yflip)
 │   └─ synthetic/              n500, n1000 (generated from n300 distributions, stress tests)
 ├─ include/
 │   ├─ floorplan.h             core data structures and interfaces
@@ -585,6 +634,7 @@ netlists and is not directly comparable to full Circuit Training proxy-cost resu
 │   ├─ run_route_b.py          Route B experiment runner (JSON specs)
 │   ├─ analyze_route_b.py      Route B paired statistics
 │   ├─ analyze_route_b_clean.py  clean 2-fold 30-seed Route B analysis
+│   ├─ analyze_route_b_p0.py   P0 method-line gaps: hybrid x Route B, auto family, fixed-outline, large
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
 │   ├─ run_modern_route_b.py   Route B on modern designs: full/reduced budgets + traces
 │   ├─ analyze_modern_route_b.py  modern Route B stats, budget saturation, eval-to-target
@@ -600,7 +650,8 @@ netlists and is not directly comparable to full Circuit Training proxy-cost resu
 │   │                          summary/ (tables, figures, eval-to-target, budget saturation)
 │   ├─ route_b/                Route B learned compaction: REPORT.md, clean/ (clean 30-seed
 │   │                          main result), main12/main24 (archived in-sample), large/,
-│   │                          logs/, ablations, model files
+│   │                          p0_gaps/ (hybrid x Route B, auto family, fixed-outline,
+│   │                          ariane_x4 large-design tests), logs/, ablations, model files
 │   ├─ raw/                    early 10-instance and screening results
 │   └─ summary/                aggregate tables, figures
 ├─ docs/
@@ -644,6 +695,7 @@ adaptive probability constraints, SA invariants, determinism, and the two extra 
 | MCNC | apte(9), xerox(10), hp(11), ami33(33), ami49(49) | `*.block` (outline, module sizes, terminal coordinates) + `*.nets` |
 | GSRC | n10(10), n30(30), n50(50), n100(100), n200(200), n300(300) | `*.hardblocks` (hardrectilinear rectangles) + `*.nets` + `*.pl` (terminal coordinates) |
 | Modern | ariane(133), blackparrot(220), mempool(324), nvdla(128) | `*.hardblocks` + `*.nets` + `*.pl`, converted from MacroPlacement NanGate45 netlists |
+| Large | ariane_x4(532) | `*.hardblocks` + `*.nets` + `*.pl`, converted from MacroPlacement `ariane_X4_xflip_yflip` |
 | Synthetic | n500(500), n1000(1000) | `*.hardblocks` + `*.nets` + `*.pl`, generated from n300 size/net-degree distributions |
 
 - MCNC data follows the classic `*.block` / `*.nets` layout; GSRC and modern data follow the
@@ -663,6 +715,10 @@ adaptive probability constraints, SA invariants, determinism, and the two extra 
 - The synthetic `n500` / `n1000` instances are generated by `scripts/gen_synthetic_gsrc.py`
   by resampling module sizes and net degrees from n300; they are used as budget-saturation
   stress tests in Route B (200k evaluation budget) and are not part of the main 11-instance table.
+- `data/large/ariane_x4` is converted with the same MacroPlacement converter from
+  `CodeElements/SimulatedAnnealingGWTW/test/ariane_X4_xflip_yflip` (532 hard macros, 2081 nets,
+  387 terminals); see `data/large/README.md`. It is used as a real large-design zero-shot test
+  at full budget (`E = 1,164,000`) and reduced budget (`0.25E = 291,000`).
 - All algorithms read the same files; `A0` and `HPWL0` are computed once per instance and shared.
 
 ## 7. Usage
@@ -691,7 +747,7 @@ Common options:
 | `--n-ops 3\|4`, `--composite 1\|2\|3` | operator-set extensions |
 | `--restart-frac F`, `--reheat-frac F`, `--kick N`, `--restart-mode soft\|hard` | stagnation restart |
 | `--post-frac F`, `--post-mode 0\|1`, `--post-swap-frac F`, `--post-components MASK` | post-annealing compaction |
-| `--post-ranker random\|guided\|learn\|online`, `--ranker-families MASK`, `--ranker-top-frac F`, `--ranker-top-k N`, `--ranker-rank-frac F`, `--ranker-insert-top N`, `--ranker-refresh-min N`, `--ranker-model FILE` | learned candidate ranking for compaction (Route B) |
+| `--post-ranker random\|guided\|learn\|online`, `--ranker-families MASK\|auto`, `--ranker-top-frac F`, `--ranker-top-k N`, `--ranker-rank-frac F`, `--ranker-insert-top N`, `--ranker-refresh-min N\|auto`, `--ranker-model FILE` | learned candidate ranking for compaction (Route B); `auto` selects swap/insert from `post_budget` vs `n(n-1)/2` coverage |
 | `--log-candidates FILE`, `--log-max N`, `--log-families MASK`, `--post-trace FILE` | candidate logging for training and post-compaction trace |
 | `--term-mode scale\|fixed` | terminal handling in HPWL |
 | `--trace F`, `--trace-stride N`, `--trace-frac F` | convergence/operator traces |
@@ -738,6 +794,16 @@ python scripts/train_ranker.py --logs-dir results/route_b/logs \
   --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global
 python scripts/analyze_route_b_clean.py
 
+# P0 method-line gaps: hybrid x Route B, budget/scale-adaptive family selection,
+# fixed-outline Route B, and the real large ariane_x4 zero-shot test
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_hybrid.json
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_auto_large.json
+python scripts/run_modern_route_b.py --variants learn_auto --budgets 1.0,0.5,0.25 \
+  --seeds 1-20 --workers 15 --out-dir results/route_b/p0_gaps/modern_auto
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_fixed_outline.json
+python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_large_real.json
+python scripts/analyze_route_b_p0.py
+
 # Route B on modern designs: zero-shot full/reduced budgets, 30-seed extension, domain adaptation
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
   --budgets 1.0 --seeds 1-20 --workers 14 --traces --out-dir results/modern/route_b
@@ -765,7 +831,7 @@ python scripts/analyze_ablation.py
 | Exploration floor | `eps = 0.05` (`eps0` forces 0) |
 | Static probabilities | `0.20 / 0.60 / 0.20` (`config/static_probs.conf`) |
 | Tuning / test split | apte, xerox, hp, n100 / ami33, ami49, n10, n30, n50, n200, n300 |
-| Seeds | 20 for `results/main11` and the base `results/modern` table; 30 for Route B clean 11-instance evaluation (`results/route_b/clean/`, 2-fold seed cross-fitting), modern Route B (`s30`/`route_b_s30`), and P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction |
+| Seeds | 20 for `results/main11` and the base `results/modern` table; 30 for Route B clean 11-instance evaluation (`results/route_b/clean/`, 2-fold seed cross-fitting), modern Route B (`s30`/`route_b_s30`), and P0 main/SOTA/fixed-outline/hybrid/ablation; 20 for alpha/compaction; 30 for hybrid × Route B (`p0_gaps/hybrid`, clean 2-fold); 20 for modern `learn_auto` (3 budgets); 10 for fixed-outline Route B (`p0_gaps/fixed_outline`, clean fold-B) and `ariane_x4` (`p0_gaps/large_real`) |
 
 ## 9. Environment
 

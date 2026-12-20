@@ -204,3 +204,16 @@
       优于 `random_insert`（p=0.0033）；预算 1.0E/0.5E/0.25E 均显著优于 `static_swap`；
       eval-to-target 达到 static 最终代价的比例 69%、平均加速 2.16×；
       留一现代设计领域适配不稳定优于零样本。结果见 `results/modern/summary/`。
+- [x] P0 方法主线缺口（2026-12-20，`results/route_b/p0_gaps/`）：
+      ① Route B × `hybrid_swap`（clean folds，30 种子）：`hybrid_learn_insert` 0.769531 vs
+      `hybrid_swap` 0.770009（−0.000478，p=2.6e-4），但 `hybrid_random_insert` 0.769511
+      （−0.000498，p=9.1e-5），learn vs random p=0.935；静态 `learn_insert` 仍最优 0.768749。
+      ② 预算/规模自适应候选族（`--ranker-families auto` / `--ranker-refresh-min auto`）：
+      现代组 3 预算与 `learn_insert` 逐位一致，n500/n1000 与 `learn_swap_only` 逐位一致；
+      真实 532 宏 `ariane_x4` 全预算选 insert（0.699315 vs 0.701020，p=0.027），
+      0.25E 选 swap（0.823352 vs 0.828452，p=0.049），避免 0.25E insert-first 退化。
+      ③ 固定轮廓 Route B（util 0.5–0.8，11 实例 × 10 种子，fold-B clean）：配对 delta
+      0.50 −0.000786（p=0.0030）、0.60 +0.000038（p=0.541）、0.70 −0.000551（p=0.415）、
+      0.80 −0.001060（p=0.0056）；可行率不变（99.1%/100%），overflow≈0。
+      新增 `data/large/ariane_x4`、`scripts/analyze_route_b_p0.py` 与
+      `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`；95/95 测试通过，新增运行全部 legal。
