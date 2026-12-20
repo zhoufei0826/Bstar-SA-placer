@@ -217,3 +217,20 @@
       0.80 −0.001060（p=0.0056）；可行率不变（99.1%/100%），overflow≈0。
       新增 `data/large/ariane_x4`、`scripts/analyze_route_b_p0.py` 与
       `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`；95/95 测试通过，新增运行全部 legal。
+- [x] P1 统计、开销与消融（2026-12-20，`results/route_b/p1_gaps/`）：
+      ① 特征组与训练实例数消融：9 实例 × 20 种子候选日志（1,356,428 行）+ n200/n300 诊断日志
+      （629,696 行）；full_local_37 验证 AUC 0.933 / 诊断 0.868，drop_position 0.799/0.754、
+      drop_pair 0.821/0.762 最伤；训练实例数 3/6/9 的验证 AUC 0.775/0.899/0.933、未见
+      n200/n300 AUC 0.683/0.821/0.868；下游 n200/n300 压缩 full37 0.759059 vs static 0.762957，
+      drop_position/drop_pair/inst3 均退化至 0.7612–0.7618。
+      ② 50 种子复核：11 实例 550 对 learn_insert 0.769140 vs static_swap 0.769717
+      （−0.000577，p=1.35e-8），vs random_insert −0.000251（p=0.0304），vs hybrid_swap
+      −0.000400（p=0.341）；现代组 200 对 learn_insert 0.595604 vs static 0.596158
+      （−0.000554，p=1.28e-7），vs random_insert −0.000208（p=0.00163），vs hybrid_swap
+      −0.001096（p=0.097）。报告 `results/route_b/p1_gaps/s50_summary/S50_REPORT.md`。
+      ③ time-quality / refresh 开销：现代组 static 69.3s、learn_insert 80.2s（1.16×）；
+      eval-to-target 69% 达到、平均加速 2.16×；n200/n300 refresh=1000 省 27% 时间但 +0.00143
+      cost，现代组 refresh=1000 省 19% 时间仅 +0.00017 cost；报告
+      `results/route_b/p1_gaps/time_quality/TIME_QUALITY.md`。
+      ④ 领域适配：主文仅用零样本；留一 DA 降级为探索性附录
+      （`results/modern/route_b_da/DA_REPORT.md`），不进入主结果表。

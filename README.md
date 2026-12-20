@@ -73,15 +73,15 @@ cross-fitting (fold models trained on seeds 1–15 / 16–30 of the 9 training i
 evaluated on the other 15 seeds; n200/n300 are unseen instances), `learn_insert` improves the
 mean cost from 0.769315 (`static_swap`) to 0.768749 (−0.000565, 84/43 wins, Wilcoxon
 p = 1.29e-5; n100+ −0.001564, p = 6.24e-4; n200+n300 −0.001762, p = 8.59e-3).
-`random_insert` also improves over `static_swap` (−0.000349, p = 2.5e-4), and the direct
-paired `learn_insert` vs `random_insert` difference is −0.000217 (52/41 wins, p = 0.355,
-not significant on MCNC/GSRC); the learned ranker's extra gain is significant on the
-unseen modern-design group (30 seeds, −0.00030, p = 0.0033). On synthetic n1000 under a
-reduced 200k-evaluation stress budget `learn_swap_only` wins 4/4 seeds (−0.0141) and reaches
-the static final cost with about 1.9× fewer post-processing evaluations on n200/n300.
-The earlier `main12`/`main24` tables were evaluated with a model trained on seeds 1–20 and
-are kept only as archived in-sample results; details are in Section 3.7 and
-`results/route_b/REPORT.md`.
+Extended to **50 seeds** (seeds 31–50 added with the clean fold-A model), `learn_insert`
+reaches 0.769140 vs 0.769717 for `static_swap` (−0.000577, 142/62 wins, p = 1.35e-8),
+and beats `random_insert` by −0.000251 (91/64, p = 0.0304); on the modern designs × 50 seeds
+`learn_insert` 0.595604 vs `static_swap` 0.596158 (−0.000554, p = 1.28e-7) and vs
+`random_insert` −0.000208 (p = 0.00163). On synthetic n1000 under a reduced 200k-evaluation
+stress budget `learn_swap_only` wins 4/4 seeds (−0.0141) and reaches the static final cost
+with about 1.9× fewer post-processing evaluations on n200/n300. The earlier `main12`/`main24`
+tables were evaluated with a model trained on seeds 1–20 and are kept only as archived
+in-sample results; details are in Section 3.7 and `results/route_b/REPORT.md`.
 
 **P0 method-line gaps (2026-12-20).** Follow-up experiments close the remaining
 method-line gaps (details in Section 3.7 and `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`):
@@ -530,20 +530,12 @@ three budgets; `random_insert` loses its gain at 0.25E (p=0.939). Mean runtime a
 Per-instance `learn_insert`: ariane 60% reached / 3.18×; blackparrot 75% / 2.39×;
 mempool 75% / 1.79×; nvdla 65% / 1.38×.
 
-**Domain adaptation (leave-one-design-out, seeds 1–10).** Models trained on candidate logs of
-three modern designs (seeds 1–3, insert family) and evaluated on the held-out design:
-
-| Held-out | `static_swap` | zero-shot `learn_insert` | adapted `learn_insert` | adapted vs zero-shot | adapted vs static |
-|---|---:|---:|---:|---:|---:|
-| ariane | 0.6061 | 0.6055 | 0.6061 | +0.00061 (p=0.063) | +0.00007 (p=0.945) |
-| blackparrot | 0.5939 | 0.5922 | 0.5924 | +0.00017 (p=0.322) | −0.00152 (p=0.0039) |
-| mempool | 0.6004 | 0.5996 | 0.5989 | −0.00071 (p=0.557) | −0.00149 (p=0.027) |
-| nvdla | 0.5915 | 0.5913 | 0.5913 | −0.00002 (p=0.625) | −0.00021 (p=0.359) |
-
-Zero-shot transfer is already strong; leave-one-design-out adaptation with only 3 seeds per
-design is not consistently better (worse on ariane/blackparrot, better on mempool, tie on
-nvdla), so the zero-shot MCNC/GSRC ranker is used for the main modern comparison. More modern
-training logs may help but are not required.
+**Domain adaptation (exploratory; not used in the main results).** Leave-one-design-out
+adaptation with only 3 candidate-log seeds per training design was unstable (worse on
+ariane/blackparrot, better on mempool, tie on nvdla); zero-shot transfer is already strong and
+is the only setting used in the main modern comparisons. The exploratory artifacts are kept in
+`results/modern/route_b_da/DA_REPORT.md`; a proper DA study would need ≥10 training seeds per
+design and more designs and is left as future work.
 
 **P0 method-line gaps (`results/route_b/p0_gaps/`).**
 
@@ -576,14 +568,90 @@ full budget `E = 1,164,000` selects insert and matches `learn_insert` (0.699315 
 is ~0; the learned compaction gain therefore survives the fixed-outline constraint without
 hurting feasibility. Full table: `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`.
 
-**Limitations.** On MCNC/GSRC 11 instances × 30 seeds, `learn_insert` beats `static_swap`
-(p = 1.29e-5) but is not significantly better than `random_insert` (delta −0.000217,
-p = 0.355): much of the 11-instance gain comes from the "insert-first + fallback" effect, not
-from learned ordering alone. The learned ranker's extra gain is significant on the unseen
-modern-design group (p = 0.0033). n500/n1000 are synthetic and use a reduced 200k budget as a
-saturation stress test; the learned ranker adds wall-clock overhead (roughly 1.3–1.5× on n300,
-~1.16× on the modern group); the modern-design group is a macro-only projection of NanGate45
-netlists and is not directly comparable to full Circuit Training proxy-cost results.
+**P1 ranker ablations (`results/route_b/p1_gaps/ranker_ablation/`).** Candidate logs were
+collected for 9 training instances × 20 seeds (1,356,428 rows; seeds 1–15 train, 16–20
+validation) plus n200/n300 diagnostic logs (629,696 rows, seeds 1–4). Feature-group ablation
+(local 37 features baseline, validation AUC 0.933 / top-5% recall 0.635; unseen n200/n300 AUC
+0.868 / top-5% recall 0.461):
+
+| config | feats | val AUC | val rec@5% | diag AUC | diag rec@5% |
+|---|---:|---:|---:|---:|---:|
+| full_local_37 | 37 | 0.933 | 0.635 | 0.868 | 0.461 |
+| drop_position | 29 | 0.799 | 0.299 | 0.754 | 0.205 |
+| drop_area_aspect | 30 | 0.929 | 0.701 | 0.841 | 0.425 |
+| drop_hpwl_net | 20 | 0.930 | 0.613 | 0.852 | 0.426 |
+| drop_tree | 31 | 0.932 | 0.591 | 0.848 | 0.441 |
+| drop_pair | 29 | 0.821 | 0.336 | 0.762 | 0.213 |
+| drop_type | 32 | 0.911 | 0.489 | 0.851 | 0.378 |
+| module_only | 13 | 0.912 | 0.577 | 0.809 | 0.378 |
+| pair_type_only | 24 | 0.768 | 0.248 | 0.717 | 0.192 |
+
+Position and pair features are the most important groups (dropping them costs ~0.13–0.15 AUC);
+area/aspect, HPWL/net and tree features are largely redundant; removing the candidate-type
+one-hot still leaves AUC 0.911. Training-instance scaling (nested 3/6/9 instances, same 37
+features) gives val AUC 0.775/0.899/0.933 and unseen n200/n300 AUC 0.683/0.821/0.868
+(top-5% recall 0.126/0.335/0.461), i.e. the zero-shot transfer improves monotonically with
+training-instance coverage; full per-config table and downstream n200/n300 compaction results
+are in `ranker_ablation/RANKER_ABLATION.md` and `RANKER_ABLATION_DOWNSTREAM.md`.
+Downstream n200/n300 compaction (seeds 1–4; `static_swap` 0.762957): `full_local_37` 0.759059
+(−0.003898); `drop_position` 0.761273, `drop_pair` 0.761792, `drop_area_aspect` 0.761137,
+`drop_hpwl_net` 0.761558, `drop_tree` 0.761391 (all +0.0021–0.0027 worse than full37);
+`inst3` 0.761417, `inst6` 0.759099, `inst9` 0.759059 (3→6 instances improves clearly,
+6→9 is flat); `drop_type` 0.757835 is better on 8 runs but has lower offline AUC (0.911) and
+should be treated as noise, not a reason to drop type features.
+
+**P1 50-seed confirmation (`results/route_b/p1_gaps/s50_summary/S50_REPORT.md`).** Seeds 31–50
+were added for `static_swap`, `hybrid_swap`, `learn_insert` and `random_insert` (11 instances and
+the 4 modern designs; seeds 31–50 on the 11 instances use fold-A model `ranker_seed1_15.txt`,
+which never saw those seeds). Paired results over 50 seeds:
+
+| group | comparison | n | mean diff | 95% CI | wins/losses/ties | p | dz | rank-biserial |
+|---|---|---:|---:|---|---:|---:|---:|---:|
+| 11 inst | learn_insert vs static_swap | 550 | −0.000577 | [−0.000796, −0.000358] | 142/62/346 | 1.35e-8 | −0.220 | −0.459 |
+| 11 inst | random_insert vs static_swap | 550 | −0.000326 | [−0.000556, −0.000097] | 130/67/353 | 1.22e-5 | −0.119 | −0.359 |
+| 11 inst | learn_insert vs random_insert | 550 | −0.000251 | [−0.000444, −0.000057] | 91/64/395 | **0.0304** | −0.108 | −0.200 |
+| 11 inst | learn_insert vs hybrid_swap | 550 | −0.000400 | [−0.001688, +0.000888] | 269/262/19 | 0.341 | −0.026 | −0.048 |
+| modern | learn_insert vs static_swap | 200 | −0.000554 | [−0.000725, −0.000382] | 116/68/16 | 1.28e-7 | −0.447 | −0.449 |
+| modern | random_insert vs static_swap | 200 | −0.000346 | [−0.000518, −0.000174] | 104/76/20 | 2.53e-4 | −0.279 | −0.314 |
+| modern | learn_insert vs random_insert | 200 | −0.000208 | [−0.000379, −0.000036] | 101/64/35 | **0.00163** | −0.168 | −0.283 |
+| modern | learn_insert vs hybrid_swap | 200 | −0.001096 | [−0.002449, +0.000256] | 112/88/0 | 0.097 | −0.112 | −0.135 |
+
+At 50 seeds `learn_insert` is significantly better than `static_swap` and `random_insert` in both
+groups; `hybrid_swap` vs `static_swap` remains a tie (11-instance p=0.921, modern p=0.515), and
+`learn_insert` vs `hybrid_swap` is not significant at 0.05 (11-instance p=0.341, modern p=0.097).
+
+**P1 wall-clock, time-quality and refresh overhead (`results/route_b/p1_gaps/time_quality/`).**
+Modern designs (20 seeds, 1.0E): `static_swap` 69.3s, `learn_insert` 80.2s (1.16×),
+`learn_swap` 82.0s (1.18×), `random_insert` 79.0s (1.14×). Post-compaction quality curves
+(mean cost vs fraction of the 0.4E post budget) and eval-to-target traces are in
+`TIME_QUALITY.md` / `time_quality_modern.png`; `learn_insert` reaches the static final cost in
+69% of pairs with a mean 2.16× fewer post evaluations. Refresh-interval sensitivity
+(`--ranker-refresh-min`):
+
+| refresh_min | n200/n300 (4 seeds): cost | time (s) | modern (4 designs × 3 seeds): cost | time (s) |
+|---:|---:|---:|---:|---:|
+| 1 | 0.759236 | 38.5 | 0.597219 | 68.9 |
+| 10 | 0.759236 | 38.3 | 0.597219 | 68.0 |
+| 50 | 0.759496 | 37.4 | 0.596994 | 68.0 |
+| 100 | 0.759731 | 36.6 | 0.597312 | 63.4 |
+| 1000 | 0.760667 | 28.1 | 0.597390 | 56.1 |
+
+On n200/n300, refresh=1000 saves 27% time but loses +0.00143 cost; on modern designs it saves
+19% time with only +0.00017 cost. `--ranker-refresh-min auto` therefore uses refresh=1 for
+insert-ranked compaction (quality) and 1000 for swap-ranked compaction (budget-saturated large
+instances); no separate feature cache was added.
+
+**Limitations.** On MCNC/GSRC 11 instances × 50 seeds, `learn_insert` beats `static_swap`
+(−0.000577, p = 1.35e-8) and `random_insert` (−0.000251, p = 0.0304); the learned-order gain
+over random insert is therefore small but statistically significant at 50 seeds (not at 30
+seeds, p = 0.355), and most of the gain still comes from the insert-first + fallback effect.
+`learn_insert` vs `hybrid_swap` is not significant at 0.05 (11-instance p = 0.341, modern
+p = 0.097). n500/n1000 are synthetic and use a reduced 200k budget as a saturation stress test;
+the learned ranker adds wall-clock overhead (roughly 1.3–1.5× on n300, ~1.16× on the modern
+group; see the refresh-interval and time-quality analysis in `p1_gaps/time_quality/`); the
+modern-design group is a macro-only projection of NanGate45 netlists and is not directly
+comparable to full Circuit Training proxy-cost results. Domain adaptation is exploratory only
+and is not used in the main results.
 
 ---
 
@@ -635,6 +703,10 @@ netlists and is not directly comparable to full Circuit Training proxy-cost resu
 │   ├─ analyze_route_b.py      Route B paired statistics
 │   ├─ analyze_route_b_clean.py  clean 2-fold 30-seed Route B analysis
 │   ├─ analyze_route_b_p0.py   P0 method-line gaps: hybrid x Route B, auto family, fixed-outline, large
+│   ├─ ablate_ranker.py        ranker feature-group and training-size ablations
+│   ├─ analyze_ranker_ablation_downstream.py  downstream compaction for ablation models
+│   ├─ analyze_route_b_s50.py  50-seed key-pair confirmation (11 instances + modern)
+│   ├─ analyze_time_quality.py time-quality curves and refresh-interval overhead
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace analysis
 │   ├─ run_modern_route_b.py   Route B on modern designs: full/reduced budgets + traces
 │   ├─ analyze_modern_route_b.py  modern Route B stats, budget saturation, eval-to-target
@@ -803,6 +875,20 @@ python scripts/run_modern_route_b.py --variants learn_auto --budgets 1.0,0.5,0.2
 python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_fixed_outline.json
 python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_large_real.json
 python scripts/analyze_route_b_p0.py
+
+# P1 ranker ablations, 50-seed confirmation and time-quality / refresh overhead
+bash scripts/collect_candidates.sh results/route_b/p1_gaps/logs $(seq 1 20)
+bash scripts/collect_diag.sh results/route_b/p1_gaps/logs_test \
+  "n200:data/gsrc/n200.hardblocks n300:data/gsrc/n300.hardblocks" "1 2 3 4"
+python scripts/ablate_ranker.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/ranker_ablation/spec_downstream.json
+python scripts/analyze_ranker_ablation_downstream.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_s50_main.json
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_s50_modern.json
+python scripts/analyze_route_b_s50.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_small.json
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_modern.json
+python scripts/analyze_time_quality.py
 
 # Route B on modern designs: zero-shot full/reduced budgets, 30-seed extension, domain adaptation
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \

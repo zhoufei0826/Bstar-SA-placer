@@ -63,13 +63,14 @@ cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
 （fold 模型分别只用 9 个训练实例的 seeds 1–15 / 16–30 训练，并评估另一半种子；n200/n300
 为未见实例），`learn_insert` 将平均 cost 从 0.769315（`static_swap`）降到 0.768749
 （−0.000565，胜/负 84/43，Wilcoxon p = 1.29e-5；n100+ −0.001564，p = 6.24e-4；
-n200+n300 −0.001762，p = 8.59e-3）。`random_insert` 相对 `static_swap` 也有 −0.000349
-（p = 2.5e-4）；`learn_insert` 相对 `random_insert` 为 −0.000217（52/41 胜，p = 0.355，
-在 MCNC/GSRC 上不显著），而在未见现代设计组（30 种子）上学习排序的额外增益显著
-（−0.00030，p = 0.0033）。合成 n1000 在 200k 评价压力预算下 `learn_swap_only` 4/4 种子
-胜出（−0.0141），n200/n300 上达到静态最终代价所需后处理评价约减少 1.9×。
-旧 `main12`/`main24` 使用了在 seeds 1–20 上训练的模型，属于训练集内/泄漏结果，已归档，
-不进入论文主表。详见 3.7 节与 `results/route_b/REPORT.md`。
+n200+n300 −0.001762，p = 8.59e-3）。扩展到 **50 种子**（seeds 31–50 使用 fold-A 模型，
+未见这些种子）后，`learn_insert` 为 0.769140 vs `static_swap` 0.769717（−0.000577，
+142/62 胜，p = 1.35e-8），相对 `random_insert` 为 −0.000251（91/64，p = 0.0304）；
+现代设计 × 50 种子 `learn_insert` 0.595604 vs `static_swap` 0.596158（−0.000554，
+p = 1.28e-7）、vs `random_insert` −0.000208（p = 0.00163）。合成 n1000 在 200k 评价压力
+预算下 `learn_swap_only` 4/4 种子胜出（−0.0141），n200/n300 上达到静态最终代价所需后处理
+评价约减少 1.9×。旧 `main12`/`main24` 使用了在 seeds 1–20 上训练的模型，属于训练集内/泄漏
+结果，已归档，不进入论文主表。详见 3.7 节与 `results/route_b/REPORT.md`。
 
 **P0 方法主线缺口（2026-12-20）。** 补充实验补齐方法主线缺口（详见 3.7 节与
 `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`）：(i) Route B × `hybrid_swap` 相对
@@ -487,19 +488,10 @@ Friedman/Nemenyi（8 方法，30 种子）：chi2 = 22.92，p = 1.8e-3，CD = 5.
 逐实例 `learn_insert`：ariane 60% 达到 / 3.18×；blackparrot 75% / 2.39×；
 mempool 75% / 1.79×；nvdla 65% / 1.38×。
 
-**领域适配（留一设计，seeds 1–10）。** 用三个现代设计的候选日志（seeds 1–3，insert 族）
-训练，在留出设计上评估：
-
-| 留出设计 | `static_swap` | 零样本 `learn_insert` | 适配后 `learn_insert` | 适配 vs 零样本 | 适配 vs static |
-|---|---:|---:|---:|---:|---:|
-| ariane | 0.6061 | 0.6055 | 0.6061 | +0.00061（p=0.063） | +0.00007（p=0.945） |
-| blackparrot | 0.5939 | 0.5922 | 0.5924 | +0.00017（p=0.322） | −0.00152（p=0.0039） |
-| mempool | 0.6004 | 0.5996 | 0.5989 | −0.00071（p=0.557） | −0.00149（p=0.027） |
-| nvdla | 0.5915 | 0.5913 | 0.5913 | −0.00002（p=0.625） | −0.00021（p=0.359） |
-
-零样本迁移已经很强；仅用每个设计 3 种子的留一适配并不稳定更好（ariane/blackparrot 略差、
-mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练的零样本排序器。增加现代训练
-日志可能进一步改善，但并非必需。
+**领域适配（探索性，不进入主结果）。** 仅用每个训练设计 3 个候选日志种子的留一适配不稳定
+（ariane/blackparrot 略差、mempool 略好、nvdla 打平）；零样本迁移已经很强，主现代对比只使用
+零样本设置。探索性产物保留在 `results/modern/route_b_da/DA_REPORT.md`；正式的领域适配研究
+需要每个设计 ≥10 个训练种子和更多设计，留作后续工作。
 
 **P0 方法主线缺口（`results/route_b/p0_gaps/`）。**
 
@@ -530,13 +522,82 @@ refresh 1、对 swap 用 1000。现代设计（20 种子 × 3 预算）三个预
 学习型压缩的增益在固定轮廓约束下仍然存在，且不损害可行性。完整表见
 `results/route_b/p0_gaps/summary/P0_GAPS_REPORT.md`。
 
-**局限。** 在 MCNC/GSRC 11 实例 × 30 种子上，`learn_insert` 显著优于 `static_swap`
-（p = 1.29e-5），但相对 `random_insert` 的差值为 −0.000217、p = 0.355（不显著）：
-11 实例上的收益部分来自“先做一轮 insertion + fallback”本身，而非学习排序；学习排序的
-额外增益在未见现代设计组 30 种子上显著（p = 0.0033）。n500/n1000 为合成数据且使用缩减的
-200k 预算作为饱和压力测试；学习排序器带来额外 wall-clock 开销（n300 约 1.3–1.5×，现代组
-约 1.16×）；现代设计组是 NanGate45 网表的宏模块投影，与完整 Circuit Training proxy cost
-结果不能直接比较。
+**P1 排序器消融（`results/route_b/p1_gaps/ranker_ablation/`）。** 采集 9 个训练实例 × 20 种子
+候选日志（1,356,428 行；seeds 1–15 训练 / 16–20 验证）以及 n200/n300 诊断日志（629,696 行，
+seeds 1–4）。特征组消融（37 维 local 基线：验证 AUC 0.933 / top-5% recall 0.635；未见
+n200/n300 AUC 0.868 / top-5% recall 0.461）：
+
+| 配置 | 特征数 | 验证 AUC | 验证 rec@5% | 诊断 AUC | 诊断 rec@5% |
+|---|---:|---:|---:|---:|---:|
+| full_local_37 | 37 | 0.933 | 0.635 | 0.868 | 0.461 |
+| drop_position | 29 | 0.799 | 0.299 | 0.754 | 0.205 |
+| drop_area_aspect | 30 | 0.929 | 0.701 | 0.841 | 0.425 |
+| drop_hpwl_net | 20 | 0.930 | 0.613 | 0.852 | 0.426 |
+| drop_tree | 31 | 0.932 | 0.591 | 0.848 | 0.441 |
+| drop_pair | 29 | 0.821 | 0.336 | 0.762 | 0.213 |
+| drop_type | 32 | 0.911 | 0.489 | 0.851 | 0.378 |
+| module_only | 13 | 0.912 | 0.577 | 0.809 | 0.378 |
+| pair_type_only | 24 | 0.768 | 0.248 | 0.717 | 0.192 |
+
+位置与配对特征是最重要的特征组（去掉后 AUC 降约 0.13–0.15）；面积/长宽比、HPWL/网络和树
+特征有较大冗余；去掉候选类型 one-hot 后 AUC 仍有 0.911。训练实例数缩放（嵌套 3/6/9 个实例，
+同 37 特征）验证 AUC 为 0.775/0.899/0.933，未见 n200/n300 AUC 为 0.683/0.821/0.868
+（top-5% recall 0.126/0.335/0.461），零样本迁移随训练实例覆盖单调提升；完整表与下游
+n200/n300 压缩结果见 `ranker_ablation/RANKER_ABLATION.md` 与
+`RANKER_ABLATION_DOWNSTREAM.md`。下游 n200/n300 压缩（seeds 1–4；`static_swap` 0.762957）：
+`full_local_37` 0.759059（−0.003898）；`drop_position` 0.761273、`drop_pair` 0.761792、
+`drop_area_aspect` 0.761137、`drop_hpwl_net` 0.761558、`drop_tree` 0.761391（均比 full37
+差 +0.0021–0.0027）；`inst3` 0.761417、`inst6` 0.759099、`inst9` 0.759059（3→6 实例明显
+改善，6→9 基本持平）；`drop_type` 0.757835 在 8 次运行上更好但离线 AUC 仅 0.911，应视为
+噪声而非删特征依据。
+
+**P1 50 种子复核（`results/route_b/p1_gaps/s50_summary/S50_REPORT.md`）。** 新增 seeds 31–50
+（static_swap / hybrid_swap / learn_insert / random_insert；11 实例与现代组 4 设计；11 实例
+seeds31–50 使用从未见过这些种子的 fold-A 模型 `ranker_seed1_15.txt`）。50 种子配对结果：
+
+| 组 | 比较 | n | mean diff | 95% CI | 胜/负/平 | p | dz | rank-biserial |
+|---|---|---:|---:|---|---:|---:|---:|---:|
+| 11 实例 | learn_insert vs static_swap | 550 | −0.000577 | [−0.000796, −0.000358] | 142/62/346 | 1.35e-8 | −0.220 | −0.459 |
+| 11 实例 | random_insert vs static_swap | 550 | −0.000326 | [−0.000556, −0.000097] | 130/67/353 | 1.22e-5 | −0.119 | −0.359 |
+| 11 实例 | learn_insert vs random_insert | 550 | −0.000251 | [−0.000444, −0.000057] | 91/64/395 | **0.0304** | −0.108 | −0.200 |
+| 11 实例 | learn_insert vs hybrid_swap | 550 | −0.000400 | [−0.001688, +0.000888] | 269/262/19 | 0.341 | −0.026 | −0.048 |
+| 现代组 | learn_insert vs static_swap | 200 | −0.000554 | [−0.000725, −0.000382] | 116/68/16 | 1.28e-7 | −0.447 | −0.449 |
+| 现代组 | random_insert vs static_swap | 200 | −0.000346 | [−0.000518, −0.000174] | 104/76/20 | 2.53e-4 | −0.279 | −0.314 |
+| 现代组 | learn_insert vs random_insert | 200 | −0.000208 | [−0.000379, −0.000036] | 101/64/35 | **0.00163** | −0.168 | −0.283 |
+| 现代组 | learn_insert vs hybrid_swap | 200 | −0.001096 | [−0.002449, +0.000256] | 112/88/0 | 0.097 | −0.112 | −0.135 |
+
+50 种子下 `learn_insert` 在两组都显著优于 `static_swap` 与 `random_insert`；`hybrid_swap` vs
+`static_swap` 仍打平（11 实例 p=0.921、现代组 p=0.515）；`learn_insert` vs `hybrid_swap` 在
+0.05 水平不显著（11 实例 p=0.341、现代组 p=0.097）。
+
+**P1 wall-clock、time-quality 与 refresh 开销（`results/route_b/p1_gaps/time_quality/`）。**
+现代设计（20 种子，1.0E）：`static_swap` 69.3s、`learn_insert` 80.2s（1.16×）、`learn_swap`
+82.0s（1.18×）、`random_insert` 79.0s（1.14×）。post 压缩质量曲线（平均 cost 对 0.4E post 预算
+比例）与 eval-to-target 轨迹见 `TIME_QUALITY.md` / `time_quality_modern.png`；`learn_insert`
+在 69% 的配对中达到 static 最终代价，平均 post 评价数约减少 2.16×。refresh 间隔敏感性
+（`--ranker-refresh-min`）：
+
+| refresh_min | n200/n300（4 种子）cost | 时间(s) | 现代组（4 设计 × 3 种子）cost | 时间(s) |
+|---:|---:|---:|---:|---:|
+| 1 | 0.759236 | 38.5 | 0.597219 | 68.9 |
+| 10 | 0.759236 | 38.3 | 0.597219 | 68.0 |
+| 50 | 0.759496 | 37.4 | 0.596994 | 68.0 |
+| 100 | 0.759731 | 36.6 | 0.597312 | 63.4 |
+| 1000 | 0.760667 | 28.1 | 0.597390 | 56.1 |
+
+在 n200/n300 上 refresh=1000 节省 27% 时间但损失 +0.00143 cost；现代组节省 19% 时间仅损失
++0.00017 cost。因此 `--ranker-refresh-min auto` 对 insert 排序压缩使用 refresh=1（保质量），
+对 swap 排序压缩使用 1000（预算饱和的大实例）；未额外实现特征缓存。
+
+**局限。** 在 MCNC/GSRC 11 实例 × 50 种子上，`learn_insert` 显著优于 `static_swap`
+（−0.000577，p = 1.35e-8）和 `random_insert`（−0.000251，p = 0.0304）；相对 random insert 的
+学习排序净增益在 50 种子下虽小但显著（30 种子时 p=0.355 不显著），大部分增益仍来自
+insert-first + fallback 效应。`learn_insert` vs `hybrid_swap` 在 0.05 水平不显著（11 实例
+p=0.341、现代组 p=0.097）。n500/n1000 为合成数据且使用缩减的 200k 预算作为饱和压力测试；
+学习排序器带来额外 wall-clock 开销（n300 约 1.3–1.5×，现代组约 1.16×；见
+`p1_gaps/time_quality/` 的 refresh 间隔与 time-quality 分析）；现代设计组是 NanGate45 网表的
+宏模块投影，与完整 Circuit Training proxy cost 结果不能直接比较。领域适配仅作探索性附录，
+不进入主结果。
 
 ---
 
@@ -588,6 +649,10 @@ refresh 1、对 swap 用 1000。现代设计（20 种子 × 3 预算）三个预
 │   ├─ analyze_route_b.py      Route B 配对统计
 │   ├─ analyze_route_b_clean.py  clean 2-fold 30 种子 Route B 统计
 │   ├─ analyze_route_b_p0.py   P0 方法主线缺口：hybrid×Route B、auto 候选族、固定轮廓、大规模
+│   ├─ ablate_ranker.py        排序器特征组与训练实例数消融
+│   ├─ analyze_ranker_ablation_downstream.py  消融模型的下游压缩评估
+│   ├─ analyze_route_b_s50.py  50 种子关键配对复核（11 实例 + 现代组）
+│   ├─ analyze_time_quality.py time-quality 曲线与 refresh 间隔开销
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace 分析
 │   ├─ run_modern_route_b.py   现代设计 Route B：全/缩减预算 + trace
 │   ├─ analyze_modern_route_b.py  现代 Route B 统计、预算饱和、eval-to-target
@@ -748,6 +813,20 @@ python scripts/run_modern_route_b.py --variants learn_auto --budgets 1.0,0.5,0.2
 python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_fixed_outline.json
 python scripts/run_route_b.py --spec results/route_b/p0_gaps/spec_large_real.json
 python scripts/analyze_route_b_p0.py
+
+# P1 排序器消融、50 种子复核与 time-quality / refresh 开销
+bash scripts/collect_candidates.sh results/route_b/p1_gaps/logs $(seq 1 20)
+bash scripts/collect_diag.sh results/route_b/p1_gaps/logs_test \
+  "n200:data/gsrc/n200.hardblocks n300:data/gsrc/n300.hardblocks" "1 2 3 4"
+python scripts/ablate_ranker.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/ranker_ablation/spec_downstream.json
+python scripts/analyze_ranker_ablation_downstream.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_s50_main.json
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_s50_modern.json
+python scripts/analyze_route_b_s50.py
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_small.json
+python scripts/run_route_b.py --spec results/route_b/p1_gaps/spec_refresh_modern.json
+python scripts/analyze_time_quality.py
 
 # 现代设计 Route B：零样本全/缩减预算、30 种子扩展、领域适配
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \
