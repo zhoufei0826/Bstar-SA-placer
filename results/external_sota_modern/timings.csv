@@ -1,0 +1,25 @@
+method,instance,outline_util,seed,gen_time_s,note
+replace_style,ariane,0.5,1,5.322859287261963,nesterov lam=50 rotate_wide skyline_best
+replace_style,ariane,0.5,2,5.3266777992248535,nesterov lam=50 rotate_wide skyline_best
+replace_style,blackparrot,0.5,1,10.741048336029053,nesterov lam=50 rotate_wide skyline_best
+replace_style,blackparrot,0.5,2,10.690939903259277,nesterov lam=50 rotate_wide skyline_best
+replace_style,mempool,0.5,1,16.273253917694092,nesterov lam=50 rotate_wide skyline_best
+replace_style,mempool,0.5,2,16.280149221420288,nesterov lam=50 rotate_wide skyline_best
+replace_style,nvdla,0.5,1,6.677300691604614,nesterov lam=50 rotate_wide skyline_best
+replace_style,nvdla,0.5,2,6.730561256408691,nesterov lam=50 rotate_wide skyline_best
+dreamplace_style,ariane,0.5,1,0.9224512577056885,adam lam=10 rotate_wide skyline_best
+dreamplace_style,ariane,0.5,2,0.9338943958282471,adam lam=10 rotate_wide skyline_best
+dreamplace_style,blackparrot,0.5,1,6.626638889312744,adam lam=10 rotate_wide skyline_best
+dreamplace_style,blackparrot,0.5,2,6.671312093734741,adam lam=10 rotate_wide skyline_best
+dreamplace_style,mempool,0.5,1,12.31445598602295,adam lam=10 rotate_wide skyline_best
+dreamplace_style,mempool,0.5,2,12.230027675628662,adam lam=10 rotate_wide skyline_best
+dreamplace_style,nvdla,0.5,1,2.27003812789917,adam lam=10 rotate_wide skyline_best
+dreamplace_style,nvdla,0.5,2,2.4217045307159424,adam lam=10 rotate_wide skyline_best
+autodmp_style,ariane,0.5,1,8.67554521560669,best_of_8_configs idx=0
+autodmp_style,ariane,0.5,2,8.635925531387329,best_of_8_configs idx=5
+autodmp_style,blackparrot,0.5,1,50.386534452438354,best_of_8_configs idx=0
+autodmp_style,blackparrot,0.5,2,50.03854322433472,best_of_8_configs idx=1
+autodmp_style,mempool,0.5,1,91.81189012527466,best_of_8_configs idx=0
+autodmp_style,mempool,0.5,2,91.92589735984802,best_of_8_configs idx=5
+autodmp_style,nvdla,0.5,1,15.686882257461548,best_of_8_configs idx=0
+autodmp_style,nvdla,0.5,2,15.649957656860352,best_of_8_configs idx=2

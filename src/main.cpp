@@ -98,6 +98,9 @@ int main(int argc, char** argv) {
     try {
         SAConfig cfg;
         std::string instancePath, instanceName, outCsv, tracePath, placementPath, configPath, postTracePath;
+        std::string evalPlacementPath, evalAlgo = "external";
+        int evalSeed = 1;
+        bool printNormalizer = false;
         int seed = 1;
         bool quiet = false, doCheck = false;
         double outlineUtil = 0.0, outlinePen = 10.0;
@@ -230,6 +233,10 @@ int main(int argc, char** argv) {
             else if (a == "--trace") tracePath = need("--trace");
             else if (a == "--post-trace") postTracePath = need("--post-trace");
             else if (a == "--placement") placementPath = need("--placement");
+            else if (a == "--eval-placement") evalPlacementPath = need("--eval-placement");
+            else if (a == "--eval-algo") evalAlgo = need("--eval-algo");
+            else if (a == "--eval-seed") evalSeed = std::atoi(need("--eval-seed").c_str());
+            else if (a == "--print-normalizer") printNormalizer = true;
             else if (a == "--config") { (void)need("--config"); }
             else if (a == "--quiet") quiet = true;
             else if (a == "--check") doCheck = true;
@@ -263,6 +270,79 @@ int main(int argc, char** argv) {
             cw.useOutline = 1;
             cw.outlineW = cw.outlineH = side;
             cw.outlinePenalty = outlinePen;
+        }
+
+        if (printNormalizer) {
+            std::printf("%s,%d,%.9g,%.9g,%.9g,%.9g,%.9g\n", inst.name.c_str(), inst.n,
+                        nz.area0, nz.hpwl0, inst.refW, inst.refH, inst.totalArea);
+            return 0;
+        }
+
+        if (!evalPlacementPath.empty()) {
+            // Evaluate an externally produced placement with the repository's
+            // exact metrics and legality checker.  File format matches
+            // --placement output: "<name> <w> <h> <x> <y> <rot>".
+            std::ifstream ef(evalPlacementPath);
+            if (!ef) throw std::runtime_error("cannot open placement " + evalPlacementPath);
+            std::map<std::string, int> id;
+            for (int i = 0; i < inst.n; ++i) id[inst.mods[i].name] = i;
+            Placement pl;
+            pl.resize(inst.n);
+            std::vector<char> seen(inst.n, 0);
+            for (int i = 0; i < inst.n; ++i) {
+                pl.w[i] = inst.mods[i].w;
+                pl.h[i] = inst.mods[i].h;
+            }
+            std::string line;
+            while (std::getline(ef, line)) {
+                std::string s = trim(line);
+                if (s.empty() || s[0] == '#') continue;
+                std::istringstream is(s);
+                std::string name;
+                double w = 0, h = 0, x = 0, y = 0;
+                int rot = 0;
+                if (!(is >> name >> w >> h >> x >> y)) continue;
+                is >> rot;
+                auto it = id.find(name);
+                if (it == id.end()) continue;
+                const int m = it->second;
+                pl.x[m] = x; pl.y[m] = y;
+                if (w > 0 && h > 0) { pl.w[m] = w; pl.h[m] = h; }
+                else if (rot) { std::swap(pl.w[m], pl.h[m]); }
+                seen[m] = 1;
+            }
+            for (int i = 0; i < inst.n; ++i)
+                if (!seen[i]) throw std::runtime_error("placement missing module " + inst.mods[i].name);
+            double maxX = 0.0, maxY = 0.0;
+            for (int i = 0; i < inst.n; ++i) {
+                maxX = std::max(maxX, pl.x[i] + pl.w[i]);
+                maxY = std::max(maxY, pl.y[i] + pl.h[i]);
+            }
+            pl.W = maxX; pl.H = maxY;
+            const Metrics mt = computeMetrics(inst, pl, cw);
+            std::string legalNote = "legal";
+            std::string why;
+            if (!checkLegal(pl, &why)) legalNote = "ILLEGAL: " + why;
+            if (!quiet) {
+                std::printf("%-10s %-16s seed=%-3d area=%.2f (%.2fx%.2f) ws=%.4f hpwl=%.2f "
+                            "cost=%.6f %s\n", inst.name.c_str(), evalAlgo.c_str(), evalSeed,
+                            mt.area, mt.width, mt.height, mt.whitespace, mt.hpwl, mt.cost,
+                            legalNote.c_str());
+            }
+            if (!outCsv.empty()) {
+                const bool needHeader = !fileExists(outCsv);
+                FILE* f = std::fopen(outCsv.c_str(), "a");
+                if (!f) throw std::runtime_error("cannot append to " + outCsv);
+                if (needHeader)
+                    std::fprintf(f, "instance,algo,seed,n_modules,n_nets,area,width,height,"
+                                    "whitespace,hpwl,cost,legal\n");
+                std::fprintf(f, "%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s\n",
+                             inst.name.c_str(), evalAlgo.c_str(), evalSeed, inst.n,
+                             inst.numNets(), mt.area, mt.width, mt.height, mt.whitespace,
+                             mt.hpwl, mt.cost, legalNote.c_str());
+                std::fclose(f);
+            }
+            return 0;
         }
 
         RunResult res;

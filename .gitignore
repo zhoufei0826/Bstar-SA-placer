@@ -30,6 +30,8 @@ __pycache__/
 /results/route_b/hgb.pkl
 /results/route_b/p1_gaps/logs/
 /results/route_b/p1_gaps/logs_test/
+/results/external_sota/placements/
+/results/external_sota_modern/placements/
 
 # Leftover from the pre-refactor layout (binaries + scratch parts).
 /project/
