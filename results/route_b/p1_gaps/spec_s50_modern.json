@@ -1,0 +1,139 @@
+{
+ "outdir": "results/route_b/p1_gaps/s50_modern",
+ "parts": "results/route_b/p1_gaps/s50_modern/parts",
+ "workers": 15,
+ "runs": [
+  {
+   "name": "static_swap",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"
+  },
+  {
+   "name": "hybrid_swap",
+   "algo": "adaptive",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--reward best2 --prior 0.20,0.60,0.20 --adapt-start 0.4 --band 0.10 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full"
+  },
+  {
+   "name": "learn_insert",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt"
+  },
+  {
+   "name": "random_insert",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker random --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  }
+ ]
+}

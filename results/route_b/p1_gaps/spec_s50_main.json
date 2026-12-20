@@ -1,0 +1,87 @@
+{
+ "outdir": "results/route_b/p1_gaps/s50_main",
+ "parts": "results/route_b/p1_gaps/s50_main/parts",
+ "workers": 15,
+ "runs": [
+  {
+   "name": "learn_insert",
+   "algo": "static",
+   "instances": [
+    "apte",
+    "xerox",
+    "hp",
+    "ami33",
+    "ami49",
+    "n10",
+    "n30",
+    "n50",
+    "n100",
+    "n200",
+    "n300"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/clean/ranker_seed1_15.txt"
+  },
+  {
+   "name": "random_insert",
+   "algo": "static",
+   "instances": [
+    "apte",
+    "xerox",
+    "hp",
+    "ami33",
+    "ami49",
+    "n10",
+    "n30",
+    "n50",
+    "n100",
+    "n200",
+    "n300"
+   ],
+   "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker random --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 --ranker-rank-frac 0.25 --ranker-insert-top 100"
+  }
+ ]
+}
