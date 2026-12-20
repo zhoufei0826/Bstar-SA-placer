@@ -59,14 +59,17 @@ cost = alpha * (A / A0) + (1 - alpha) * (HPWL / HPWL0)
 `static_swap` 是总体最优配置。系统化退火后压缩是主要的质量杠杆，而自适应算子选择在先验良好
 且带概率带宽时可以达到静态水平。
 
-**学习型压缩（Route B）。** 在 11 实例 × 12 种子上，`learn_insert`（离线模型排序插入候选，
-随后接完整系统化 swap fallback）将平均 cost 从 0.770289（`static_swap`）降到 0.769514
-（−0.000775，胜 39/13，Wilcoxon p = 1.2e-4）。n200/n300 扩展到 24 种子后合并 delta 为
-−0.001880（p = 0.0106）；合成 n1000 在 200k 评价压力预算下 4/4 种子胜出（−0.0141），
-达到静态最终代价所需的后处理评价约减少 1.9×。在现代设计组（30 种子，使用 MCNC/GSRC
-训练的模型零样本迁移）上，`learn_insert` 0.5960 vs `static_swap` 0.5965（−0.000573，
-胜 72/38，p = 6.9e-6，2/4 实例 Holm 显著），并比 `random_insert` 好 −0.00030（p = 0.0033）。
-详见 3.7 节与 `results/route_b/REPORT.md`。
+**学习型压缩（Route B）。** 在 11 实例 × 30 种子、干净 2-fold 种子交叉拟合口径下
+（fold 模型分别只用 9 个训练实例的 seeds 1–15 / 16–30 训练，并评估另一半种子；n200/n300
+为未见实例），`learn_insert` 将平均 cost 从 0.769315（`static_swap`）降到 0.768749
+（−0.000565，胜/负 84/43，Wilcoxon p = 1.29e-5；n100+ −0.001564，p = 6.24e-4；
+n200+n300 −0.001762，p = 8.59e-3）。`random_insert` 相对 `static_swap` 也有 −0.000349
+（p = 2.5e-4）；`learn_insert` 相对 `random_insert` 为 −0.000217（52/41 胜，p = 0.355，
+在 MCNC/GSRC 上不显著），而在未见现代设计组（30 种子）上学习排序的额外增益显著
+（−0.00030，p = 0.0033）。合成 n1000 在 200k 评价压力预算下 `learn_swap_only` 4/4 种子
+胜出（−0.0141），n200/n300 上达到静态最终代价所需后处理评价约减少 1.9×。
+旧 `main12`/`main24` 使用了在 seeds 1–20 上训练的模型，属于训练集内/泄漏结果，已归档，
+不进入论文主表。详见 3.7 节与 `results/route_b/REPORT.md`。
 
 ---
 
@@ -179,17 +182,20 @@ SA 循环结束后恢复最优树，进入确定性爬山阶段，使用额外�
 候选排序器**，优先评估高价值压缩候选，再把剩余预算交给原有系统化 swap/insert
 （总预算与 `static_swap` 相同）。
 
-- **训练数据**：9 个实例（MCNC 5 + GSRC n10/n30/n50/n100）× 20 种子 = 180 次运行；
-  1,356,428 条候选评价，其中 586 条为正样本（0.043%）。通过 `--log-candidates` 记录
-  SA 最优状态与候选标签。
+- **训练数据（干净口径）**：9 个实例（MCNC 5 + GSRC n10/n30/n50/n100）× 30 种子 = 270 次
+  运行；2,028,518 条候选评价，882 条正样本（0.043%）。通过 `--log-candidates` 记录 SA 最优
+  状态与候选标签。采用 2-fold 种子交叉拟合训练两个模型：fold A 训练 seeds 1–15
+  （1,016,743 行 / 449 正例；验证 seeds 16–30：AUC 0.932，AP 0.0101，top-5% recall 0.624）；
+  fold B 训练 seeds 16–30（1,011,775 行 / 433 正例；验证 seeds 1–15：AUC 0.925，
+  AP 0.0087，top-5% recall 0.575）。
 - **特征**：41 维（模块面积/长宽比、HPWL 贡献、net degree、边界/叶子标记、位置、目标中心
   距离、树深度/子树比例、pair 距离、共享 net 比例、候选类型 one-hot）。部署模型使用 37 个
   局部/配对特征（去掉 whitespace、log n、布局长宽比与原始 cost，以改善跨规模泛化）。
 - **模型**：`HistGradientBoostingClassifier`（50 棵树，depth ≤ 4，15 leaves，
   `class_weight=balanced`），导出为紧凑文本树模型
-  `results/route_b/ranker_model_small.txt`，由 C++（`src/ranker.cpp`）直接推理。
-  验证集（seeds 16–20）：AUC 0.930，AP 0.0094，top-5% recall 0.635；未见规模 n200/n300：
-  AUC 0.845–0.888，top-5% recall 0.35–0.48，lift 7–10×。
+  `results/route_b/clean/ranker_seed1_15.txt` 与 `ranker_seed16_30.txt`，由 C++
+  （`src/ranker.cpp`）直接推理。旧 `results/route_b/ranker_model_small.txt` 在 seeds 1–20 上
+  训练，仅用于未见实例的现代设计组与合成 n500/n1000 零样本压力测试。
 - **候选表示**：以 module id（而非 tree node id）表示候选并维护 `nodeOf[module]`，避免同一次
   扫描中先前 swap 置换节点后候选身份错位。
 - **排序压缩**：hash-skip best-first —— 按模型分数排序候选并顺序评估；失败候选按
@@ -352,26 +358,31 @@ Friedman / Nemenyi（10 方法，N = 4）：chi2 = 31.26，p = 2.7e-4，CD = 6.7
 所有 Route B 运行与 `static_swap` 使用相同预算与 `--check`；ranked phase 之后接完整的
 系统化 swap/insert fallback。完整细节见 `results/route_b/REPORT.md`。
 
-**11 实例 × 12 种子（`main12`）。** `learn_insert`（离线模型排序 insertion 候选，
-`insertTop=100`、`rankFrac=0.25`、`topFrac=0.05`、`refresh=1`）：
+**干净口径：11 实例 × 30 种子（2-fold 种子交叉拟合）。** `learn_insert`（离线模型排序
+insertion 候选，`insertTop=100`、`rankFrac=0.25`、`topFrac=0.05`、`refresh=1`，随后接完整
+系统化 swap fallback）。fold A 模型用 seeds 1–15 训练、评估 seeds 16–30；fold B 模型用
+seeds 16–30 训练、评估 seeds 1–15；每个 (实例, 种子) 均由未见该种子的模型评估；n200/n300
+为未见实例。全部 330 次 `learn_insert` 与 330 次 `random_insert` 运行均 legal。
 
 | 分组 | `static_swap` | `learn_insert` | Delta | 胜/负 | Wilcoxon p |
 |---|---:|---:|---:|---:|---:|
-| 总体（132 对） | 0.770289 | **0.769514** | **−0.000775** | 39/13 | **1.2e-4** |
-| n100+（n100/n200/n300） | — | — | −0.001516 | — | 0.0135 |
-| small（其余 8 实例） | — | — | −0.000497 | 17/1 | 0.0012 |
+| 总体（330 对） | 0.769315 | **0.768749** | **−0.000565** | 84/43 | **1.29e-5** |
+| n100+（n100/n200/n300，90 对） | — | — | −0.001564 | 53/33 | 6.24e-4 |
+| n200+n300（60 对） | — | — | −0.001762 | 34/26 | 8.59e-3 |
+| small（其余 8 实例，240 对） | — | — | −0.000191 | 31/10 | 9.74e-4 |
 
-逐实例 delta：ami33 −0.00132（p=0.031）、n100 −0.00103（p=0.0098）、n200 −0.00212
-（p=0.151）、n300 −0.00140（p=0.339）、xerox −0.00182、hp −0.00052、ami49 −0.00021、
-apte −0.00021、n50 −0.00009、n10 +0.00020、n30 0.00000。全部 132 次运行 legal。
+`random_insert` vs `static_swap`：0.768966，delta −0.000349，胜/负 83/41，p = 2.5e-4。
+直接配对 `learn_insert` vs `random_insert`：delta −0.000217，胜/负 52/41，**p = 0.355**
+（不显著；n100+ −0.000412，p = 0.376；n200+n300 −0.000552，p = 0.389）。
+逐实例 `learn_insert` vs `static_swap` delta（30 种子）：apte −0.00007、xerox −0.00084、
+hp +0.00002、ami33 −0.00042（p=0.012）、ami49 −0.00016、n10 +0.00008、n30 −0.00006、
+n50 −0.00007（p=0.018）、n100 **−0.00117**（p=0.0022，Holm 0.024）、n200 **−0.00210**
+（p=0.020，Holm 0.162）、n300 −0.00143（p=0.191）。完整表见
+`results/route_b/clean/CLEAN_ANALYSIS.md`。
 
-**n200/n300 扩展到 24 种子（`main24`）。**
-
-| 实例 | n | `static_swap` | `learn_insert` | Delta | 胜/负 | p |
-|---|---:|---:|---:|---:|---:|---:|
-| n200 | 24 | 0.762337 | 0.760577 | **−0.001759** | 15/9 | 0.0646 |
-| n300 | 24 | 0.763074 | 0.761074 | **−0.002001** | 14/10 | 0.0894 |
-| 合并 | 48 | — | — | **−0.001880** | 29/19 | **0.0106** |
+旧 `main12`（11 实例 × 12 种子）与 `main24`（n200/n300 seeds 13–24）使用了在 seeds 1–20
+上训练的 `ranker_model_small.txt`，属于训练集内/泄漏结果，**已归档，不进入论文主表**；
+其中 n200/n300 因实例未见仍为实例级干净结果，但已被上面的 30 种子 clean 表取代。
 
 **合成大规模实例（`n500`/`n1000`，4 种子，200k 评价压力预算）。** 合成实例由
 `scripts/gen_synthetic_gsrc.py` 按 n300 的模块尺寸/net degree 分布重采样生成。
@@ -477,11 +488,13 @@ mempool 75% / 1.79×；nvdla 65% / 1.38×。
 mempool 略好、nvdla 打平），因此主现代对比使用 MCNC/GSRC 训练的零样本排序器。增加现代训练
 日志可能进一步改善，但并非必需。
 
-**局限。** n200/n300 单实例 12/24 种子的 p 值为 0.065/0.089（合并 48 对 p=0.0106）；
-`random insert` 也有收益，需要把学习排序器的增益与“先做一轮 insertion”的效应区分开；
-n500/n1000 为合成数据且使用缩减的 200k 预算作为饱和压力测试；学习排序器带来额外
-wall-clock 开销（n300 约 1.3–1.5×，现代组约 1.16×）；现代设计组是 NanGate45 网表的宏模块
-投影，与完整 Circuit Training proxy cost 结果不能直接比较。
+**局限。** 在 MCNC/GSRC 11 实例 × 30 种子上，`learn_insert` 显著优于 `static_swap`
+（p = 1.29e-5），但相对 `random_insert` 的差值为 −0.000217、p = 0.355（不显著）：
+11 实例上的收益部分来自“先做一轮 insertion + fallback”本身，而非学习排序；学习排序的
+额外增益在未见现代设计组 30 种子上显著（p = 0.0033）。n500/n1000 为合成数据且使用缩减的
+200k 预算作为饱和压力测试；学习排序器带来额外 wall-clock 开销（n300 约 1.3–1.5×，现代组
+约 1.16×）；现代设计组是 NanGate45 网表的宏模块投影，与完整 Circuit Training proxy cost
+结果不能直接比较。
 
 ---
 
@@ -530,6 +543,7 @@ wall-clock 开销（n300 约 1.3–1.5×，现代组约 1.16×）；现代设计
 │   ├─ eval_ranker.py          离线排序指标（AUC/AP/top-k）
 │   ├─ run_route_b.py          Route B 实验运行器（JSON spec）
 │   ├─ analyze_route_b.py      Route B 配对统计
+│   ├─ analyze_route_b_clean.py  clean 2-fold 30 种子 Route B 统计
 │   ├─ analyze_route_b_trace.py  Route B eval-to-target / post-trace 分析
 │   ├─ run_modern_route_b.py   现代设计 Route B：全/缩减预算 + trace
 │   ├─ analyze_modern_route_b.py  现代 Route B 统计、预算饱和、eval-to-target
@@ -656,19 +670,25 @@ python scripts/run_p0_all.py --stage all --workers 14
 python scripts/run_modern_all.py --seeds 1-20 --workers 14
 python scripts/analyze_modern.py
 
-# Route B 学习型压缩候选排序（单次运行）
+# Route B 学习型压缩候选排序（单次运行，clean fold 模型）
 ./bin/floorplan.exe --instance data/gsrc/n100.hardblocks --name n100 \
   --algo static --seed 1 --config config/default.conf --probs 0.20,0.60,0.20 \
   --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full \
-  --post-ranker learn --ranker-model results/route_b/ranker_model_small.txt \
+  --post-ranker learn --ranker-model results/route_b/clean/ranker_seed16_30.txt \
   --ranker-families 2 --ranker-top-frac 0.05 --ranker-refresh-min 1 \
   --ranker-rank-frac 0.25 --ranker-insert-top 100 --check
 
-# Route B 批量 spec 与排序器训练
-python scripts/run_route_b.py --spec results/route_b/spec_main12.json
+# Route B clean 批量 spec 与 2-fold 排序器训练
+python3 scripts/run_route_b.py --spec results/route_b/clean/spec_clean.json
 python scripts/train_ranker.py --logs-dir results/route_b/logs \
-  --out-model results/route_b/ranker_model_small.txt \
-  --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global --final-all-seeds
+  --out-model results/route_b/clean/ranker_seed1_15.txt \
+  --train-seeds 1-15 --val-seeds 16-30 \
+  --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global
+python scripts/train_ranker.py --logs-dir results/route_b/logs \
+  --out-model results/route_b/clean/ranker_seed16_30.txt \
+  --train-seeds 16-30 --val-seeds 1-15 \
+  --max-iter 50 --max-leaf-nodes 15 --max-depth 4 --lr 0.08 --drop-global
+python scripts/analyze_route_b_clean.py
 
 # 现代设计 Route B：零样本全/缩减预算、30 种子扩展、领域适配
 python scripts/run_modern_route_b.py --variants static_swap,learn_insert,learn_swap,random_insert \

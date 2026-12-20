@@ -190,8 +190,15 @@
 - [x] 学习型压缩候选排序（队友，2026-12-18）：`results/route_b/REPORT.md`；
       注意此处的 “Route B” 指离线监督候选排序器（HistGradientBoosting，导出 C++ 树模型）
       + 在线线性 logistic-SGD 消融，与第 2 节规划中的“路线 B（上下文 bandit）”命名不同。
-      main12 11 实例 12 种子 `learn_insert` 0.769514 vs `static_swap` 0.770289（p=1.2e-4）；
-      n200/n300 24 种子合并 p=0.0106；合成 n1000 压力测试 4/4 胜（−0.0141）。
+      **clean 口径（2026-12-18 修订）**：旧 main12/main24 使用在 seeds 1–20 上训练的模型评估
+      seeds 1–12/13–24，9 个训练实例存在训练集内评估，已归档为 in-sample 结果；
+      新主结果 `results/route_b/clean/` 采用 2-fold seed cross-fitting（fold A 训练 seeds 1–15
+      评估 16–30；fold B 训练 seeds 16–30 评估 1–15），11 实例 × 30 种子：
+      `learn_insert` 0.768749 vs `static_swap` 0.769315（delta −0.000565，84/43 胜，p=1.29e-5；
+      n100+ −0.001564 p=6.24e-4；n200+n300 −0.001762 p=8.59e-3）；
+      `random_insert` 0.768966（−0.000349，p=2.5e-4）；`learn_insert` vs `random_insert`
+      −0.000217，p=0.355（不显著；11 实例增益部分来自 insert-first，学习排序的额外增益在
+      现代设计组 30 种子显著 p=0.0033）。合成 n1000 压力测试 4/4 胜（−0.0141）。
 - [x] 现代设计组 × Route B/SOTA 对比矩阵（2026-12-18）：
       零样本 `learn_insert` 在 30 种子下 0.5960 vs `static_swap` 0.5965（p=6.9e-6，2/4 Holm 显著），
       优于 `random_insert`（p=0.0033）；预算 1.0E/0.5E/0.25E 均显著优于 `static_swap`；
