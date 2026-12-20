@@ -1,0 +1,87 @@
+{
+ "outdir": "results/route_b/p1_gaps/refresh_modern",
+ "parts": "results/route_b/p1_gaps/refresh_modern/parts",
+ "workers": 15,
+ "runs": [
+  {
+   "name": "refresh1",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt --ranker-refresh-min 1"
+  },
+  {
+   "name": "refresh10",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt --ranker-refresh-min 10"
+  },
+  {
+   "name": "refresh50",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt --ranker-refresh-min 50"
+  },
+  {
+   "name": "refresh100",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt --ranker-refresh-min 100"
+  },
+  {
+   "name": "refresh1000",
+   "algo": "static",
+   "instances": [
+    "ariane",
+    "blackparrot",
+    "mempool",
+    "nvdla"
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "extra": "--probs 0.20,0.60,0.20 --post-frac 0.4 --post-mode 1 --post-swap-frac 1.0 --post-components full --post-ranker learn --ranker-families 2 --ranker-top-frac 0.05 --ranker-rank-frac 0.25 --ranker-insert-top 100 --ranker-model results/route_b/ranker_model_small.txt --ranker-refresh-min 1000"
+  }
+ ]
+}
