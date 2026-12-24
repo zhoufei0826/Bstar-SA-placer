@@ -1,5 +1,12 @@
 # External-SOTA-style comparison (unified cost / legality)
 
+> **SUPERSEDED (2026-12-23).**  The official DREAMPlace / RePlAce / AutoDMP tools have
+> since been built and run; the authoritative external comparison now lives in
+> `../external_sota_official/` (see its `OFFICIAL_REPORT.md` and `ENVIRONMENT.md`).
+> This directory documents the earlier *analytical reimplementations*, which are kept
+> for reference only -- they are not official-tool results.
+
+
 External methods are reproducible analytical-placement reimplementations (RePlAce-style Nesterov WA+density, DREAMPlace-style Adam WA+density, AutoDMP-style per-design 8-config search); every placement is legalized and scored by `floorplan.exe --eval-placement` with the repository's exact cost and legality checker. Seeds 1-3 are external initializations; our results use 30 seeds (P0 static) or 10 seeds (Route B fixed-outline).
 
 ## Fixed-outline comparison (11 instances)

@@ -1,0 +1,2 @@
+tool,variant,instance,util,tag,seed,die_w,die_h,tool_wall_s,rc,dp_hpwl_last,dp_time_last,algo,cost_fixed,hpwl,area,width,height,whitespace,legal,feasible,overflow,cost_free,legal_free,placement
+dreamplace,smoke,n100,0.50,u50,1,616837,616000,13.915,0,2.608728E+05,6.914,dreamplace_smoke,0.335637,260569.391892,378840.0,616.0,615.0,0.330432,legal,True,0.0,0.914569,legal,placements/dreamplace_smoke_n100_u50_s1.txt

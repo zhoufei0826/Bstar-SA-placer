@@ -40,3 +40,7 @@ __pycache__/
 /results/modern/route_b_da/logs/
 /results/modern/route_b_da/folds/
 /results/modern/route_b_da/_parts/
+
+# Official external-SOTA comparison outputs (placements are regenerable).
+/results/external_sota_official/placements/
+/results/external_sota_official/parts/

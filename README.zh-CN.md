@@ -589,26 +589,44 @@ seeds31–50 使用从未见过这些种子的 fold-A 模型 `ranker_seed1_15.tx
 +0.00017 cost。因此 `--ranker-refresh-min auto` 对 insert 排序压缩使用 refresh=1（保质量），
 对 swap 排序压缩使用 1000（预算饱和的大实例）；未额外实现特征缓存。
 
-**外部 SOTA 风格分析布局基线（`results/external_sota/`）。** 官方 DREAMPlace / RePlAce /
-AutoDMP 二进制在本环境无法构建或运行（无 CUDA、无 CMake/Boost/Bison/MSVC 工具链、Docker
-daemon 不可用，且 AutoDMP 依赖 MacroPlacement 的 RTL/PDK 流程）。因此提供可复现的分析布局
-重实现：`replace_style`（Nesterov + WA + 高斯 bin 密度）、`dreamplace_style`（Adam + WA +
-高斯密度）、`autodmp_style`（每设计 8 配置搜索）；全部经 skyline 合法化，并用精确的
-`floorplan.exe --eval-placement` 评估（与本方法相同的 cost 与合法性标准）。固定轮廓 11 实例
-平均 cost：
+**外部 SOTA：官方工具结果（`results/external_sota_official/`）。** 三个工具已在用户态 WSL2
+环境内从官方源码构建并运行（RTX 4060 Laptop 8 GB、CUDA 11.8、torch 2.0.1+cu118；确切
+commit、全部兼容性补丁与基准转换见 `results/external_sota_official/ENVIRONMENT.md`）：
+官方 DREAMPlace（master `4adf954`）、RePlAce（OpenROAD `global_placement` v2.0-17598 与
+2020 年 standalone 二进制 `7c07cff` 两条官方路径）、AutoDMP（NVlabs `866a1cb`，内嵌
+DREAMPlace fork + 官方 MOBOHB tuner）。11 个基准经 `scripts/official_sota/bench.py` 转换为
+LEF/DEF 与 bookshelf——该转换精确复刻本仓库加载器（包括"模块名数字当坐标"的怪癖，使外部
+工具看到的单元与我们的评估器一致）；转换正确性由零误差的线长交叉验证锚定（n100 上
+`--term-mode fixed` 两条输入路径均完全一致）。所有布局都用 `floorplan.exe
+--eval-placement` 按同一 cost/合法性/可行率标准评分；外部工具优化各自目标、不共享我们的
+评估预算，因此只比较同一标准下的得分，运行时间单独报告。固定轮廓 11 实例平均 cost：
 
-| util | replace_style | dreamplace_style | autodmp_style | 本方法 static_swap | 本方法 learn_insert |
-|---|---:|---:|---:|---:|---:|
-| 0.50 | 0.6053 | 0.5460 | 0.5158 | **0.4382** | **0.4178** |
-| 0.60 | 0.6000 | 0.5503 | 0.5187 | **0.4347** | **0.4160** |
-| 0.70 | 0.6029 | 0.5582 | 0.5272 | **0.4332** | **0.4171** |
-| 0.80 | 0.6075 | 0.5596 | 0.5367 | **0.4316** | **0.4110** |
+| util | DREAMPlace 默认 | DREAMPlace bins512 | RePlAce (OpenROAD) | RePlAce (standalone) | 本方法 static_swap | 本方法 learn_insert |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.50 | 0.4919 | **0.4560** | 0.7079 | 0.5365 | **0.4382** | **0.4178** |
+| 0.60 | 0.5321 | **0.4681** | 0.6587 | 0.5287 | **0.4347** | **0.4160** |
+| 0.70 | 0.5120 | **0.4781** | 0.6030 | 0.5242 | **0.4332** | **0.4171** |
+| 0.80 | 0.5358 | **0.4839** | 0.5792 | 0.4825 | **0.4316** | **0.4110** |
 
-外部基线可行率 81.8–100%，本方法 99.1–100%；逐实例配对 Wilcoxon 在每个 util 均 p ≤ 0.003。
-外部 placement 的自由轮廓 cost（alpha=0.5）为 0.8987–0.9635，本方法为 0.7687–0.7700；现代
-设计上外部自由轮廓 cost 为 0.7090–0.7624，本方法为 0.5956–0.5968。注意：这些是分析布局
-重实现（不含官方 detailed placement 阶段），属于近似复现而非官方二进制；评估口径完全一致。
-详见 `results/external_sota/REPORT.md` 与 `results/external_sota/README.md`。
+要点：(i) 当前版 DREAMPlace 配 512×512 密度网格（AutoDMP 作为 base 配置发布的取值）是相当
+强的基线——在三个最大的 GSRC 实例（n100/n200/n300）上胜过我们的 `static_swap`，同时 97–100%
+的运行合法；工具默认的 bin 启发式在纯宏设计上退化为 2×2 网格，其密度权重更新发散（合法率
+58–82%）。(ii) RePlAce 在 ami49 与 n300 上直接发散（`GPL-0305`），2020 年 standalone 二进制
+在约一半实例上停滞；其全局布局用与分析重实现相同的 skyline 合法化器合法化。(iii) 官方
+AutoDMP fork（2023）在**全部 11 个基准**上、在所有测试过的配置下发散——base 配置（132 跑）、
+官方 tuner 对每个设计的搜索（单目标 BOHB，每设计 5 迭代，apte 另加 README 的 20 迭代预算）、
+以及 NVIDIA 迁移来的最优配置——均报告 `placement failed`、rsmt = inf；tuner 机制本身经
+兼容性修复后验证可用（ENVIRONMENT.md 有全部记录）。同一批外部布局的自由轮廓
+cost（alpha=0.5）为 0.89–1.02，本方法为 0.7687–0.7700。
+运行时间：外部工具每跑 2 秒–16 分钟（中位数 DREAMPlace ~32 秒、RePlAce ~3–92 秒），本方法
+`static_swap` 4.3 秒。
+
+**外部 SOTA 风格分析布局基线（`results/external_sota/`）——已被上面的官方结果取代，仅留作
+参考。** 在官方工具得以运行之前，曾构建可复现的分析布局重实现（`replace_style`、
+`dreamplace_style`、`autodmp_style`，全部经 skyline 合法化并用同一评估器）。其固定轮廓均值
+（0.50–0.80：replace_style 0.6053–0.6075、dreamplace_style 0.5460–0.5596、autodmp_style
+0.5158–0.5367）在定性上与官方结果一致，但**不是**官方工具数字；详见
+`results/external_sota/REPORT.md`。
 
 **局限。** 在 MCNC/GSRC 11 实例 × 50 种子上，`learn_insert` 显著优于 `static_swap`
 （−0.000577，p = 1.35e-8）和 `random_insert`（−0.000251，p = 0.0304）；相对 random insert 的

@@ -1,5 +1,12 @@
 # External-SOTA-style analytical placement comparison
 
+> **SUPERSEDED (2026-12-23).**  The official DREAMPlace / RePlAce / AutoDMP tools have
+> since been built and run; the authoritative external comparison now lives in
+> `../external_sota_official/` (see its `OFFICIAL_REPORT.md` and `ENVIRONMENT.md`).
+> This directory documents the earlier *analytical reimplementations*, which are kept
+> for reference only -- they are not official-tool results.
+
+
 ## Environment limitation (important)
 
 The official binaries of DREAMPlace / RePlAce / AutoDMP could not be built or run in

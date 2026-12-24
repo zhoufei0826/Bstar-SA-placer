@@ -641,29 +641,53 @@ On n200/n300, refresh=1000 saves 27% time but loses +0.00143 cost; on modern des
 insert-ranked compaction (quality) and 1000 for swap-ranked compaction (budget-saturated large
 instances); no separate feature cache was added.
 
-**External-SOTA-style analytical baselines (`results/external_sota/`).** Official
-DREAMPlace / RePlAce / AutoDMP binaries could not be built or run in this workspace (no CUDA,
-no CMake/Boost/Bison/MSVC toolchain, Docker daemon unavailable, and AutoDMP expects the
-MacroPlacement RTL/PDK flow). We therefore provide reproducible analytical-placement
-reimplementations: `replace_style` (Nesterov WA + Gaussian bin-density), `dreamplace_style`
-(Adam WA + Gaussian density), and `autodmp_style` (per-design best of 8 configs); all use
-skyline legalization and are scored by the exact `floorplan.exe --eval-placement` checker
-(same cost and legality as our solver). Fixed-outline 11-instance mean cost:
+**External SOTA: official-tool results (`results/external_sota_official/`).** The three
+tools were built and run from their official sources inside a user-space WSL2 environment
+(RTX 4060 Laptop 8 GB, CUDA 11.8, torch 2.0.1+cu118; exact commits, every compatibility
+patch and the benchmark conversion are documented in `results/external_sota_official/ENVIRONMENT.md`):
+official DREAMPlace (master `4adf954`), RePlAce via OpenROAD `global_placement`
+(v2.0-17598) and via the legacy standalone binary (`7c07cff`), and AutoDMP (NVlabs
+`866a1cb`, its vendored DREAMPlace fork plus the official MOBOHB tuner). The 11
+benchmarks were converted to LEF/DEF and bookshelf with `scripts/official_sota/bench.py`,
+which reproduces the repository loader exactly (including its module-name-as-coordinate
+quirk, so the external tools see the same cells our scorer sees); conversion correctness
+is pinned by an exact wirelength cross-check (`--term-mode fixed`, zero difference on
+n100 for both input paths). Every layout is scored by `floorplan.exe --eval-placement`
+under the identical cost/legality/feasibility standard; tools optimise their own
+objectives and get no share of our budget, so only the score under our standard is
+compared and runtime is reported separately. Fixed-outline 11-instance mean cost:
 
-| util | replace_style | dreamplace_style | autodmp_style | our static_swap | our learn_insert |
-|---|---:|---:|---:|---:|---:|
-| 0.50 | 0.6053 | 0.5460 | 0.5158 | **0.4382** | **0.4178** |
-| 0.60 | 0.6000 | 0.5503 | 0.5187 | **0.4347** | **0.4160** |
-| 0.70 | 0.6029 | 0.5582 | 0.5272 | **0.4332** | **0.4171** |
-| 0.80 | 0.6075 | 0.5596 | 0.5367 | **0.4316** | **0.4110** |
+| util | DREAMPlace default | DREAMPlace bins512 | RePlAce (OpenROAD) | RePlAce (standalone) | our static_swap | our learn_insert |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.50 | 0.4919 | **0.4560** | 0.7079 | 0.5365 | **0.4382** | **0.4178** |
+| 0.60 | 0.5321 | **0.4681** | 0.6587 | 0.5287 | **0.4347** | **0.4160** |
+| 0.70 | 0.5120 | **0.4781** | 0.6030 | 0.5242 | **0.4332** | **0.4171** |
+| 0.80 | 0.5358 | **0.4839** | 0.5792 | 0.4825 | **0.4316** | **0.4110** |
 
-External feasibility is 81.8–100% vs 99.1–100% for our solver; per-instance paired Wilcoxon
-p ≤ 0.003 at every util. Free-outline cost of the external placements (alpha=0.5) is
-0.8987–0.9635 vs 0.7687–0.7700 for our solver; on modern designs external free cost is
-0.7090–0.7624 vs 0.5956–0.5968. Caveat: these are analytical reimplementations without the
-official detailed-placement stages, so they approximate rather than replace the official
-tools; the evaluation standard is identical. Details: `results/external_sota/REPORT.md` and
-`results/external_sota/README.md`.
+Key readings: (i) current DREAMPlace with a 512×512 density grid (the setting AutoDMP
+ships as its base configuration) is a genuinely strong baseline — it beats our
+`static_swap` on the three largest GSRC instances (n100/n200/n300) while staying legal in
+97–100% of the runs; the tool-default bin heuristic instead degenerates to 2×2 bins on
+macro-only designs and its density-weight update diverges (58–82% legal). (ii) RePlAce
+diverges outright on ami49 and n300 (`GPL-0305`) and the 2020 standalone binary stalls on
+half the instances; its global placements are legalised with the same skyline packer the
+analytical study used. (iii) the official AutoDMP fork (2023) diverges on **all** 11
+benchmarks under every configuration tested — its base configuration (132 runs), the
+official tuner's own search on every design (single-objective BOHB, 5 iterations per
+design, plus the README's 20-iteration budget on apte), and NVIDIA's transferred best
+configuration — reporting `placement failed` with rsmt = inf; the tuner machinery itself
+was validated (evaluations run and log correctly after the compatibility fixes recorded
+in ENVIRONMENT.md). Free-outline cost of the same external layouts (alpha = 0.5) is
+0.89–1.02 vs 0.7687–0.7700 for our solver. Runtime: external tools need 2 s–16 min per
+run (medians: DREAMPlace ~32 s, RePlAce ~3–92 s) vs 4.3 s for `static_swap`.
+
+**External-SOTA-style analytical baselines (`results/external_sota/`) — superseded,
+kept for reference.** Before the official-tool runs above were possible, reproducible
+analytical reimplementations were built (`replace_style`, `dreamplace_style`,
+`autodmp_style`, all with skyline legalization and the exact evaluator). Their fixed
+outline means (0.50–0.80: replace_style 0.6053–0.6075, dreamplace_style 0.5460–0.5596,
+autodmp_style 0.5158–0.5367) bracket the official results qualitatively but are *not*
+official-tool numbers; details in `results/external_sota/REPORT.md`.
 
 **Limitations.** On MCNC/GSRC 11 instances × 50 seeds, `learn_insert` beats `static_swap`
 (−0.000577, p = 1.35e-8) and `random_insert` (−0.000251, p = 0.0304); the learned-order gain
