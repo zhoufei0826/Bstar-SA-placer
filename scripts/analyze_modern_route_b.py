@@ -336,7 +336,7 @@ def analyze_eval_to_target():
                 gain = sa_best - c
                 xs = np.concatenate([[0.0], ev, [budget]])
                 ys = np.concatenate([[gain[0]], gain, [gain[-1]]])
-                return float(np.trapezoid(ys, xs))
+                return float(getattr(np, "trapezoid", np.trapz)(ys, xs))
 
             rows.append({
                 "variant": variant, "instance": inst, "seed": seed,

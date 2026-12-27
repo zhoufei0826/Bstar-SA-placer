@@ -6,6 +6,14 @@ exported and scored by this repository's own evaluator.  The earlier
 `results/external_sota/` numbers are *analytical reimplementations* of the
 three tools and are kept for reference only.
 
+> **Measured before the GSRC loader fix (2026-12-26).** The benchmark
+> conversion (`scripts/official_sota/bench.py`, `sizes="cpp"`) was a port of
+> the pre-fix `src/instance.cpp` loader, so the tools saw the inflated
+> n50/n100/n200/n300 cells and were scored by the pre-fix evaluator; see the
+> note in `README.md` of this directory. Versions, patches and failure modes
+> below are unaffected by that correction; the scores are not comparable with
+> the post-fix results.
+
 ## Hardware / software stack
 
 | item | value |

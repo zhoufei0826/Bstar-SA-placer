@@ -5,7 +5,9 @@
 > `../external_sota_official/` (see its `OFFICIAL_REPORT.md` and `ENVIRONMENT.md`).
 > This directory documents the earlier *analytical reimplementations*, which are kept
 > for reference only -- they are not official-tool results.
-
+>
+> **Pre-fix data.** Measured before the GSRC loader fix of 2026-12-26 on the inflated
+> n50–n300 instances; not comparable with the corrected results elsewhere in `results/`.
 
 External methods are reproducible analytical-placement reimplementations (RePlAce-style Nesterov WA+density, DREAMPlace-style Adam WA+density, AutoDMP-style per-design 8-config search); every placement is legalized and scored by `floorplan.exe --eval-placement` with the repository's exact cost and legality checker. Seeds 1-3 are external initializations; our results use 30 seeds (P0 static) or 10 seeds (Route B fixed-outline).
 

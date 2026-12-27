@@ -125,9 +125,14 @@ def load_diag():
 
 
 def main() -> int:
+    global LOGS, DIAG
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--logs", default=LOGS,
+                    help="candidate logs of the 9 training instances (seeds 1-15/16-20 are used)")
+    ap.add_argument("--diag", default=DIAG, help="held-out diagnostic logs (n200/n300)")
     a = ap.parse_args()
+    LOGS, DIAG = a.logs, a.diag
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(os.path.join(a.out, "models"), exist_ok=True)
 

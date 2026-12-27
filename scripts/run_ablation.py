@@ -96,14 +96,24 @@ def merge_mode(mode: str) -> int:
 
 
 def main() -> int:
+    global RAW, PARTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 1))
     ap.add_argument("--seeds", type=int, default=30)
+    ap.add_argument("--instances", default="",
+                    help="comma-separated instance filter (default: all)")
+    ap.add_argument("--raw-dir", default="",
+                    help="override the raw output directory")
     a = ap.parse_args()
 
     if not os.path.exists(BIN):
         print(f"error: {BIN} not found", file=sys.stderr)
         return 1
+    if a.raw_dir:
+        RAW = a.raw_dir
+        PARTS = os.path.join(RAW, "parts")
+    inst_list = ([x for x in INSTANCES if x[0] in set(a.instances.split(","))]
+                 if a.instances else INSTANCES)
     os.makedirs(PARTS, exist_ok=True)
     for mode, _ in MODES:
         d = os.path.join(PARTS, mode)
@@ -113,7 +123,7 @@ def main() -> int:
 
     tasks = []
     for mode, comp in MODES:
-        for name, path in INSTANCES:
+        for name, path in inst_list:
             for seed in range(1, a.seeds + 1):
                 tasks.append((mode, comp, name, path, seed))
 

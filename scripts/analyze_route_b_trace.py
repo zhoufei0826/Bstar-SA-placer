@@ -53,7 +53,7 @@ def main():
             gain = sa_best - c
             xs = np.concatenate([[0.0], ev, [budget]])
             ys = np.concatenate([[gain[0]], gain, [gain[-1]]])
-            return float(np.trapezoid(ys, xs))
+            return float(getattr(np, "trapezoid", np.trapz)(ys, xs))
         rows.append({
             "instance": inst, "seed": int(seed),
             "static_final": target, "learn_final": c_l[-1],

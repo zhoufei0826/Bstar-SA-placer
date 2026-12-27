@@ -7,6 +7,21 @@ benchmark conversion and every compatibility patch), exported, and scored by
 `bin/floorplan.exe --eval-placement` -- the same cost/legality checker used
 for all of our own runs.
 
+> **Status: measured before the GSRC loader fix (2026-12-26).** `bench.py`
+> (`sizes="cpp"`) reproduces the C++ loader *as it was at the time*, i.e.
+> including the module-name-as-coordinate bug, and the `--eval-placement`
+> scoring used the same pre-fix binary. On n50/n100/n200/n300 every row here --
+> external tools, our `static_swap` rows and the scores -- was therefore
+> computed on the inflated pre-fix instances. The comparison is internally
+> consistent (all methods solved the same, incorrectly loaded, problem), but
+> those four instances are **not comparable** with the corrected results in the
+> other `results/` directories (MCNC and n10/n30 are unaffected). The tables
+> also predate two label corrections in `analyze_official.py` (fixed-outline
+> `static_swap` = no-compaction `static`; `static_swap_rb` = `static_swap`).
+> Before quoting these numbers next to post-fix results the three tools have to
+> be re-run on the corrected benchmarks (`bench.py`'s `cpp` path must follow the
+> fixed `loadGsrs` first); that re-run has not been done.
+
 * `ENVIRONMENT.md` -- hardware/software stack, tool versions and commits,
   conversion assumptions, compatibility patches, and every observed
   official-tool failure mode (recorded, not hidden).

@@ -7,14 +7,22 @@ only the tables are produced here.  Runs on the Windows Python (pandas/scipy).
 
 Reads
   results/external_sota_official/runs_<tool>_<variant>.csv
-  results/p0/fixed_outline/u{50..80}_static.csv              (static_swap, 30 seeds)
-  results/route_b/p0_gaps/fixed_outline/u{50..80}_{static_swap,learn_B}.csv
+  results/p0/fixed_outline/u{50..80}_static.csv              (static SA, no compaction, 30 seeds)
+  results/route_b/p0_gaps/fixed_outline/u{50..80}_{static_swap,learn_B}.csv  (10 seeds)
   results/main11/raw/variants/{static_swap,hybrid_swap}.csv   (free outline, seeds 1-20)
   results/p0/main30/{static_swap,hybrid_swap}.csv             (free outline, seeds 21-30)
   results/route_b/clean/learn_insert.csv                      (free outline, 30 seeds)
 Writes
   results/external_sota_official/OFFICIAL_REPORT.md, official_vs_ours_fixed.csv,
   official_runs_scored.csv
+
+The official-tool runs were made before the GSRC loader fix (2026-12-26):
+``bench.py``'s ``sizes="cpp"`` path is a port of the pre-fix ``loadGsrs``, so the
+external layouts on n50/n100/n200/n300 and their ``--eval-placement`` scores
+belong to the inflated pre-fix instances.  Do not regenerate OFFICIAL_REPORT.md
+until the tools have been re-run on the corrected benchmarks (``bench.py``'s
+``cpp`` path must follow the fixed loader first); otherwise the post-fix "ours"
+rows read from results/ would be compared with pre-fix external rows.
 """
 from __future__ import annotations
 
@@ -74,10 +82,10 @@ def load_ours_fixed():
         p = os.path.join(ROOT, "results/p0/fixed_outline", tag + "_static.csv")
         if os.path.exists(p):
             d = pd.read_csv(p)
-            d["method"] = "static_swap"
+            d["method"] = "static"  # static-tuned SA WITHOUT compaction
             d["util"] = u
             frames.append(d)
-        for name, m in [("static_swap", "static_swap_rb"), ("learn_B", "learn_insert")]:
+        for name, m in [("static_swap", "static_swap"), ("learn_B", "learn_insert")]:
             p = os.path.join(ROOT, "results/route_b/p0_gaps/fixed_outline", tag + "_" + name + ".csv")
             if os.path.exists(p):
                 d = pd.read_csv(p)
@@ -165,8 +173,9 @@ def main() -> int:
                 L.append("| %.2f | %s | %d | %d | %.1f%% | %.1f%% | %.4f | %.2f | %s | %s |"
                          % (u, m, len(e), int(e["scored"].sum()), leg, feas, c.mean(), tm,
                             cells[0], cells[1]))
-            for ref, label in [("static_swap", "our static_swap (30 seeds)"),
-                               ("learn_insert", "our learn_insert (fixed, Route B)")]:
+            for ref, label in [("static", "our static SA, no compaction (30 seeds)"),
+                               ("static_swap", "our static_swap (10 seeds)"),
+                               ("learn_insert", "our learn_insert (fixed, Route B; 10 seeds)")]:
                 o = ours_fixed[(ours_fixed["util"] == u) & (ours_fixed["method"] == ref)]
                 if len(o):
                     L.append("| %.2f | **%s** | %d | %d | %.1f%% | %.1f%% | %.4f | %.2f | - | - |"

@@ -30,6 +30,9 @@ __pycache__/
 /results/route_b/hgb.pkl
 /results/route_b/p1_gaps/logs/
 /results/route_b/p1_gaps/logs_test/
+/results/route_b/logs_a0fix/
+/results/a0fix/
+*.pre-a0fix
 /results/external_sota/placements/
 /results/external_sota_modern/placements/
 

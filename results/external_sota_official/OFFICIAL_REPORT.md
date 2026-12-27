@@ -2,6 +2,19 @@
 
 Every external layout was produced by the **official tool** (versions and commands in `ENVIRONMENT.md` and the README section) and scored by `bin/floorplan.exe --eval-placement` exactly like our own runs (fixed outline: `HPWL/HPWL0 + 10*overflow`, die side `sqrt((1+util)*A0)`; free outline: `0.5*A/A0 + 0.5*HPWL/HPWL0`).  The external tools optimise their own objectives (HPWL / density / PPA proxies) inside the given die and do not share our evaluation budget, so only cost, legality and feasibility are compared here; runtime is reported separately.
 
+> **Pre-fix data (2026-12-27).** This report was generated before the GSRC loader
+> fix and is kept unchanged as a record. On n50/n100/n200/n300 all rows -- the
+> external tools, the `ours` rows and the `--eval-placement` scoring -- used the
+> inflated module sizes of the pre-fix loader, so the table is internally
+> consistent but those four instances are not comparable with the corrected
+> results elsewhere in `results/`. Labels below predate two corrections now in
+> `analyze_official.py`: the fixed-outline row `our static_swap (30 seeds)` is
+> the no-compaction `static` SA (`u*_static.csv`), and `static_swap_rb` is
+> `static_swap`. Post-fix references: `static` (no compaction, 30 seeds) at util
+> 0.50/0.60/0.70/0.80 = 0.4100/0.4067/0.4050/0.4033; `static_swap` (full compaction,
+> 10 seeds) = 0.3929/0.3909/0.3912/0.3860. Do not regenerate this report before
+> the external tools are re-run on the corrected benchmarks.
+
 ## Fixed outline (11 instances, mean of per-instance seed means)
 
 | util | method | runs | scored | legal | feasible | mean cost | tool time (s) | vs static_swap | vs learn_insert |

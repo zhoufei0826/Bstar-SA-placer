@@ -5,7 +5,11 @@
 > `../external_sota_official/` (see its `OFFICIAL_REPORT.md` and `ENVIRONMENT.md`).
 > This directory documents the earlier *analytical reimplementations*, which are kept
 > for reference only -- they are not official-tool results.
-
+>
+> **Also pre-fix (2026-12-27).** These runs were made before the GSRC loader fix of
+> 2026-12-26, with the inflated n50–n300 instances and the pre-fix `--eval-placement`;
+> their scores are not comparable with the corrected results elsewhere in `results/`
+> (see `../external_sota_official/README.md`).
 
 ## Environment limitation (important)
 

@@ -188,7 +188,12 @@ void loadGsrs(const std::string& path, Instance& inst) {
         }
         if (tk.size() >= 2) {
             // name hardrectilinear 4 (x,y) (x,y) (x,y) (x,y)
-            auto nums = numbers(raw);
+            // Coordinates only: scanning the whole line would also pick up
+            // digits from the block name (e.g. "sb299") and the vertex count,
+            // extending the bounding box to max(name, coords).
+            auto lp = raw.find('(');
+            if (lp == std::string::npos) continue;
+            auto nums = numbers(raw.substr(lp));
             if (nums.size() < 4) continue;
             double xmin = nums[0], xmax = nums[0], ymin = nums[1], ymax = nums[1];
             for (size_t i = 0; i + 1 < nums.size(); i += 2) {

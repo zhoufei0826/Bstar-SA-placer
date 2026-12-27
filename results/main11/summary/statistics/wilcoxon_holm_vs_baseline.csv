@@ -1,0 +1,17 @@
+variant,ref,n_inst,n_sig,sig_instances
+static_ref,baseline,11,2,"n200,n300"
+static_post,baseline,11,2,"n200,n300"
+static_swap,baseline,11,3,"n100,n200,n300"
+adaptive_official,baseline,11,0,
+adaptive_best2,baseline,11,2,"n200,n300"
+adaptive_composite,baseline,11,3,"n30,n200,n300"
+adaptive_restart,baseline,11,2,"n200,n300"
+adaptive_post,baseline,11,3,"n100,n200,n300"
+adaptive_swap,baseline,11,3,"n100,n200,n300"
+adaptive_hybrid,baseline,11,2,"n200,n300"
+adaptive_hybrid_post,baseline,11,2,"n200,n300"
+adaptive_hybrid_c1_post,baseline,11,3,"n100,n200,n300"
+hybrid_swap,baseline,11,3,"n100,n200,n300"
+eps0,baseline,11,5,"ami33,n50,n100,n200,n300"
+sp,baseline,11,4,"n50,n100,n200,n300"
+parquet,baseline,11,6,"ami33,ami49,n50,n100,n200,n300"

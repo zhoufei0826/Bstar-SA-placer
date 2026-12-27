@@ -2,5 +2,5 @@
 
 | comparison | mean diff | 95% CI | dz | rank-biserial | wins/losses | p |
 |---|---:|---|---:|---:|---:|---:|
-| learn_insert vs random_insert | -0.00041 | [-0.00070, -0.00012] | -0.309 | -0.404 | 42/22 | 0.00492 |
-| learn_swap vs random_insert | +0.00034 | [+0.00005, +0.00064] | +0.255 | +0.347 | 29/46 | 0.00895 |
+| learn_insert vs random_insert | -0.00038 | [-0.00090, +0.00014] | -0.160 | -0.236 | 44/30 | 0.0772 |
+| learn_swap vs random_insert | +0.00075 | [+0.00026, +0.00124] | +0.336 | +0.485 | 26/52 | 0.000197 |

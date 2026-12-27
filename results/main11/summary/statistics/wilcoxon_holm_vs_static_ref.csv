@@ -1,0 +1,17 @@
+variant,ref,n_inst,n_sig,sig_instances
+baseline,static_ref,11,2,"n200,n300"
+static_post,static_ref,11,11,"apte,xerox,hp,ami33,ami49,n10,n30,n50,n100,n200,n300"
+static_swap,static_ref,11,11,"apte,xerox,hp,ami33,ami49,n10,n30,n50,n100,n200,n300"
+adaptive_official,static_ref,11,2,"n200,n300"
+adaptive_best2,static_ref,11,0,
+adaptive_composite,static_ref,11,1,n30
+adaptive_restart,static_ref,11,0,
+adaptive_post,static_ref,11,0,
+adaptive_swap,static_ref,11,2,"n200,n300"
+adaptive_hybrid,static_ref,11,0,
+adaptive_hybrid_post,static_ref,11,1,n300
+adaptive_hybrid_c1_post,static_ref,11,0,
+hybrid_swap,static_ref,11,2,"n200,n300"
+eps0,static_ref,11,6,"ami49,n30,n50,n100,n200,n300"
+sp,static_ref,11,0,
+parquet,static_ref,11,5,"ami49,n50,n100,n200,n300"
